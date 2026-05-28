@@ -30,6 +30,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Google tag (gtag.js) — falls back to the Celebration Finds GA4 measurement ID
+  // if NEXT_PUBLIC_GA_ID isn't set in the environment. Injected via Next.js's
+  // official GoogleAnalytics component to avoid duplicate raw <script> tags.
+  const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-XV3P3748YW";
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -86,9 +91,7 @@ export default function RootLayout({
         <ChatWidgetWrapper />
         <Analytics />
       </body>
-      {process.env.NEXT_PUBLIC_GA_ID && (
-        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-      )}
+      <GoogleAnalytics gaId={gaId} />
     </html>
   );
 }
