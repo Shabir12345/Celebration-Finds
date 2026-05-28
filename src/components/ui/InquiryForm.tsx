@@ -23,7 +23,6 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ onSubmit }) => {
   });
   
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
   const [focusedField, setFocusedField] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -70,42 +69,6 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ onSubmit }) => {
     hidden: { opacity: 0, y: 10 },
     visible: { opacity: 1, y: 0 }
   };
-
-  if (isSuccess) {
-    return (
-      <motion.div 
-        initial="hidden"
-        animate="visible"
-        variants={containerVariants}
-        className="w-full max-w-2xl mx-auto p-12 md:p-20 bg-[var(--color-bg-primary)] border border-[var(--color-accent-gold)]/20 shadow-elegant rounded-sm text-center flex flex-col items-center justify-center space-y-6"
-      >
-        <motion.div
-          initial={{ scale: 0, rotate: -20 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.2 }}
-          className="w-20 h-20 bg-[var(--color-brand-blush)] rounded-full flex items-center justify-center text-[var(--color-accent-gold)] mb-4"
-        >
-          <CheckCircle2 size={40} />
-        </motion.div>
-        
-        <h2 className="text-h2 font-serif text-[var(--color-text-primary)] leading-tight">
-          Your Note is in Flight
-        </h2>
-        
-        <p className="text-body-l text-[var(--color-text-secondary)] max-w-md">
-          Thank you for reaching out. We treat every celebration like our own and will be in touch within 24 hours.
-        </p>
-
-        <Button 
-          variant="ghost" 
-          onClick={() => setIsSuccess(false)}
-          className="mt-8 border-[var(--color-accent-gold)] text-[var(--color-accent-gold)] hover:bg-[var(--color-accent-gold)] hover:text-white"
-        >
-          Send another message
-        </Button>
-      </motion.div>
-    );
-  }
 
   return (
     <motion.div 
