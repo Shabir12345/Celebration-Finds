@@ -6,6 +6,59 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ---
 
+# ⚠️ DEPLOY SAFETY — READ THIS BEFORE EDITING OR PUSHING ANYTHING
+
+**Source of truth:** the GitHub repo, branch `main`.
+- Remote: `https://github.com/Shabir12345/Celebration-Finds.git`
+- Vercel **auto-deploys every push to `main`**. A bad or stale push goes live.
+- The code on `origin/main` is always newer/more correct than your assumptions. **Never trust this local folder until you've verified it matches `origin/main`.**
+
+**The hazard (this actually happened):** This local folder once lost its `.git` and became a *stale months-old snapshot*. Editing and pushing it would have silently reverted the entire live site to old code. Untracked snapshots look identical to the real repo — you cannot tell by reading files.
+
+**MANDATORY checklist before you make ANY change or push:**
+
+1. **Confirm git is wired up correctly:**
+   ```bash
+   git remote -v          # must show the Shabir12345/Celebration-Finds remote
+   git rev-parse --is-inside-work-tree   # must print "true"
+   ```
+   If this folder is NOT a git repo, STOP. Do not edit. Re-clone or re-attach the remote first — your local files may be stale.
+
+2. **Sync and confirm you are not behind:**
+   ```bash
+   git fetch origin
+   git status             # must NOT say "behind origin/main"
+   git log --oneline -10  # this is the REAL current state of the project
+   ```
+   If you are behind or diverged, `git pull` (or `git reset --hard origin/main` if you have no local work) **before** making changes. Do not layer edits on stale code.
+
+3. **To understand "what's current," read the git log — not the prose below.** Sections like "Current Site Status" can go stale. `git log` cannot lie. The most recent commits are the truth.
+
+4. **Build locally before pushing.** Run a production build and confirm it passes. Vercel imports every route during "Collecting page data," so a single module-load error fails the whole deploy.
+
+5. **Push only to `main`** when verified. After pushing, confirm the Vercel deploy goes green.
+
+**Bug pattern that caused a past outage — do not repeat:** Never instantiate an SDK client or `throw` at *module load* (top level of a file) based on an env var. Vercel imports every route at build time, so `new Resend(process.env.X)` / `new Stripe(...)` / `createClient(...)` at the top of a module crashes the build when that var isn't set during build. **Instantiate lazily / guard inside the request handler instead.**
+
+**Required environment variables** (must exist in Vercel → Project → Settings → Environment Variables):
+
+| Variable | Purpose | Missing → |
+|----------|---------|-----------|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase (orders, chat, auth) | build/runtime fails |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase public client | build/runtime fails |
+| `SUPABASE_SERVICE_ROLE_KEY` | Admin order creation (server only) | admin order API fails |
+| `STRIPE_SECRET_KEY` | Stripe payments | build/runtime fails |
+| `SANITY_API_WRITE_TOKEN` | Sanity CMS writes (blog, products) | CMS writes fail |
+| `GEMINI_API_KEY` | Chatbot (Gemini) | chat API returns 500 |
+| `REVALIDATE_SECRET` | `/api/revalidate` auth | revalidation rejected |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Sanity (default `vae4tg27`) | falls back to default |
+| `NEXT_PUBLIC_SANITY_DATASET` | Sanity (default `production`) | falls back to default |
+| `NEXT_PUBLIC_SITE_URL` | sitemap.xml / robots.txt URLs | wrong canonical URLs |
+| `NEXT_PUBLIC_GA_ID` | Google Analytics (optional) | analytics disabled |
+| `RESEND_API_KEY` | Inquiry emails (optional) | emails skipped (no crash) |
+
+---
+
 # Celebration Finds — Claude Website Manager Context
 
 Claude has full management access to this website. Read this file before taking any action on the codebase or CMS.
