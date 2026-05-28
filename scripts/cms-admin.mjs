@@ -131,6 +131,20 @@ async function run() {
       break;
     }
 
+    case 'create-blog-category': {
+      const { title, description } = args;
+      if (!title) throw new Error('title is required');
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const result = await client.create({
+        _type: 'blogCategory',
+        title,
+        slug: { _type: 'slug', current: slug },
+        description: description || '',
+      });
+      console.log(JSON.stringify({ success: true, id: result._id, slug }));
+      break;
+    }
+
     case 'list-blog-categories': {
       const items = await client.fetch(`*[_type == "blogCategory"] { _id, title, "slug": slug.current, description }`);
       console.log(JSON.stringify(items, null, 2));

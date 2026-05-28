@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useState } from "react";
 import { Plus } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -12,6 +13,7 @@ interface ProductCardProps {
   name: string;
   slug: string;
   price: number;
+  minQuantity?: number;
   category: string;
   image: any; // Accept sanity image object or string
   isFeatured?: boolean;
@@ -22,14 +24,16 @@ export default function ProductCard({
   name,
   slug,
   price,
+  minQuantity = 25,
   category,
   image,
   isFeatured = false,
 }: ProductCardProps) {
   const defaultImage = "https://images.unsplash.com/photo-1544465544-1b71aee9dfa3?auto=format&fit=crop&q=80";
-  const imageUrl = image 
+  const resolvedUrl = image
     ? (typeof image === "string" ? image : urlFor(image).width(600).url())
     : defaultImage;
+  const [imageUrl, setImageUrl] = useState(resolvedUrl);
 
   return (
     <motion.div
@@ -48,6 +52,7 @@ export default function ProductCard({
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-110"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+            onError={() => setImageUrl(defaultImage)}
           />
           {isFeatured && (
             <div className="absolute top-4 left-4 bg-[var(--color-brand-blush)] px-3 py-1 text-[10px] uppercase font-bold text-[var(--color-accent-navy)] tracking-widest shadow-lg">
@@ -70,9 +75,14 @@ export default function ProductCard({
           <p className="text-[10px] uppercase tracking-widest font-bold text-[var(--color-text-tertiary)] font-sans">
             {category}
           </p>
-          <p className="font-serif text-lg font-bold text-[var(--color-text-primary)]">
-            From ${(price || 0).toFixed(2)}
-          </p>
+          <div className="text-right">
+            <p className="font-serif text-lg font-bold text-[var(--color-text-primary)]">
+              From ${(price || 0).toFixed(2)}
+            </p>
+            <p className="text-[9px] font-medium text-[var(--color-text-tertiary)] tracking-wide">
+              per favor · {minQuantity} min.
+            </p>
+          </div>
         </div>
         <Link href={`/shop/${slug}`} className="block">
           <h3 className="font-serif text-2xl font-bold text-[var(--color-text-primary)] tracking-tight group-hover:text-[var(--color-accent-gold)] luxury-transition">

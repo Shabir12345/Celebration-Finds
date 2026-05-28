@@ -1,5 +1,6 @@
 import { client } from "@/lib/sanity";
 import { BLOG_POSTS_BY_CATEGORY_QUERY, BLOG_CATEGORIES_QUERY } from "@/lib/queries";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -48,6 +49,9 @@ export default async function CategoryPage({ params }: PageProps) {
       {/* Hero Section */}
       <section className="pt-40 pb-20 bg-slate-900 border-b border-white/5 relative overflow-hidden">
         <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
+          <div className="flex justify-center mb-6">
+            <Breadcrumb items={[{ label: "Blog", href: "/blog" }, { label: currentCategory.title }]} light />
+          </div>
           <div className="max-w-4xl mx-auto space-y-8">
             <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-secondary">
               Category Archive

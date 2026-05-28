@@ -46,9 +46,9 @@ export function usePricing(
       subtotal: subtotal || 0,
       quantityDiscount: tierRule
         ? {
-            label: `${tierRule.discount_pct}% bulk discount (${tierRule.min_qty}+ items)`,
-            amount: -discountAmount,
-          }
+          label: `${tierRule.discount_pct}% bulk discount (${tierRule.min_qty}+ items)`,
+          amount: -discountAmount,
+        }
         : undefined,
       total: Math.max(0, subtotal - discountAmount),
     };

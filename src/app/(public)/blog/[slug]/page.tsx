@@ -1,5 +1,6 @@
 import { client } from "@/lib/sanity";
 import { BLOG_POST_BY_SLUG_QUERY } from "@/lib/queries";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -64,6 +65,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
       {/* Header / Post Meta */}
       <section className="pt-40 pb-20 bg-slate-50 relative overflow-hidden">
         <div className="container mx-auto px-4 md:px-6 relative z-10 text-center space-y-12">
+          <Breadcrumb items={[{ label: "Blog", href: "/blog" }, { label: post.title }]} />
           <div className="space-y-6">
             <div className="flex items-center justify-center space-x-4">
               {post.categories?.map((cat: any) => (

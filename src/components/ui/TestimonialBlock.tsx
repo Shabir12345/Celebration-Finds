@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
 
 export interface TestimonialBlockProps {
   quote: string;
@@ -15,15 +14,15 @@ export const TestimonialBlock: React.FC<TestimonialBlockProps> = ({
   author,
   role,
 }) => {
-  // Add a very subtle parallax to the quotation mark background based on scroll
-  const { scrollYProgress } = useScroll();
-  const yOffset = useTransform(scrollYProgress, [0, 1], [-50, 50]);
 
   return (
     <section className="relative w-full py-24 md:py-32 px-6 flex items-center justify-center bg-[var(--color-bg-primary)] overflow-hidden">
-      {/* Massive Quotation Mark Background */}
+      {/* Decorative Quotation Mark */}
       <motion.div
-        style={{ y: yOffset }}
+        initial={{ opacity: 0, scale: 0.9 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2, ease: "easeOut" }}
         className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0"
       >
         <span className="text-[280px] md:text-[400px] leading-none font-serif text-[var(--color-brand-blush)] opacity-[0.15]">

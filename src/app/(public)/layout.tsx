@@ -1,7 +1,7 @@
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
-import CartDrawer from "@/components/shop/CartDrawer";
 import PageTransition from "@/components/layout/PageTransition";
+import CartDrawerWrapper from "@/components/shop/CartDrawerWrapper";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -13,7 +13,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         </PageTransition>
       </main>
       <SiteFooter />
-      <CartDrawer />
+      <CartDrawerWrapper />
     </>
   );
 }

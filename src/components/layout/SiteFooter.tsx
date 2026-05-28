@@ -71,13 +71,13 @@ export default function SiteFooter() {
               We believe that every celebration should have a little bit of magic. Our beautiful handmade gifts and premium party favors are made to turn your big days into happy, lifelong memories.
             </p>
             <div className="flex items-center space-x-5">
-              <Link href="#" className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-white/10 hover:border-white/30 transition-all duration-300" aria-label="Instagram">
+              <Link href="https://www.instagram.com/celebrationfinds" target="_blank" rel="noopener noreferrer" className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-white/10 hover:border-white/30 transition-all duration-300" aria-label="Instagram">
                 <Instagram className="w-4 h-4" />
               </Link>
-              <Link href="#" className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-white/10 hover:border-white/30 transition-all duration-300" aria-label="Facebook">
+              <Link href="https://www.facebook.com/profile.php?id=61588363525726" target="_blank" rel="noopener noreferrer" className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-white/10 hover:border-white/30 transition-all duration-300" aria-label="Facebook">
                 <Facebook className="w-4 h-4" />
               </Link>
-              <Link href="#" className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-white/10 hover:border-white/30 transition-all duration-300" aria-label="Mail">
+              <Link href="mailto:hello@celebrationfinds.com" className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-white/10 hover:border-white/30 transition-all duration-300" aria-label="Email us">
                 <Mail className="w-4 h-4" />
               </Link>
             </div>
@@ -139,9 +139,6 @@ export default function SiteFooter() {
             <div className="flex items-center gap-4">
               <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
               <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
-              <Link href="/admin/login" className="hover:text-white transition-colors flex items-center gap-1.5 opacity-40 hover:opacity-100 border-l border-white/10 pl-4">
-                Admin Login
-              </Link>
             </div>
           </div>
           <div className="flex items-center space-x-8">

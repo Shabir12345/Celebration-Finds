@@ -337,6 +337,9 @@ export default function InquiryFormClient() {
           </button>
         )}
       </div>
+      <p className="text-[9px] text-slate-400 text-center mt-3 font-medium">
+        🔒 Your information is private and never shared.
+      </p>
     </div>
   );
 }

@@ -50,7 +50,9 @@ export default function EventDetailModal({ event, onClose }: EventDetailModalPro
             <div className="relative w-full md:w-1/2 aspect-[4/3] md:aspect-auto shrink-0 bg-slate-900">
               <Image
                 src={
-                  event.coverImage?.asset?._ref
+                  event.main_image
+                    ? event.main_image
+                    : event.coverImage?.asset?._ref
                     ? `https://cdn.sanity.io/images/${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}/production/${event.coverImage.asset._ref
                         .replace("image-", "")
                         .replace(/-([a-z]+)$/, ".$1")}`

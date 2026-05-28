@@ -1,11 +1,12 @@
 import { client } from "@/lib/sanity";
 import { PORTFOLIO_ENTRIES_QUERY } from "@/lib/queries";
 import LookbookClientGrid from "@/components/portfolio/LookbookClientGrid";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Design Portfolio | Celebration Finds",
-  description: "Explore our archive of custom design works. A professional showcase for vendors, event planners, and business partners.",
+  title: "Design Portfolio & Lookbook | Celebration Finds",
+  description: "Browse our portfolio of bespoke custom party favors for weddings, baby showers, corporate events, and luxury galas across Toronto.",
 };
 
 // Revalidate every hour
@@ -14,7 +15,7 @@ export const revalidate = 3600;
 export default async function PortfolioPage() {
   let entries = [];
   try {
-    entries = await client.fetch(PORTFOLIO_ENTRIES_QUERY);
+    entries = await client.fetch(PORTFOLIO_ENTRIES_QUERY, {}, { next: { revalidate: 3600 } });
   } catch (error) {
     console.warn("Could not fetch portfolio entries from Sanity.", error);
   }
@@ -24,6 +25,7 @@ export default async function PortfolioPage() {
       {/* Editorial Hero Section */}
       <section className="pt-40 pb-24 border-b border-slate-50 bg-[#0F172A] text-white">
         <div className="container mx-auto px-4 md:px-6 flex flex-col items-center justify-center text-center space-y-8">
+          <Breadcrumb items={[{ label: "Portfolio" }]} light />
           <div className="space-y-4 max-w-4xl">
              <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-secondary">Design Archive</p>
              <h1 className="font-serif text-5xl md:text-8xl font-bold tracking-tighter leading-none">
@@ -82,8 +84,8 @@ export default async function PortfolioPage() {
                  >
                     Become a Partner
                  </a>
-                 <a 
-                    href="/demo-builder"
+                 <a
+                    href="/builder"
                     className="px-12 py-6 bg-white text-accent border border-slate-200 font-bold uppercase tracking-[0.2em] text-[10px] hover:border-accent transition-all shadow-sm hover:-translate-y-1"
                  >
                     Explore Customization

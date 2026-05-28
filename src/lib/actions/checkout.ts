@@ -2,6 +2,7 @@
 
 import { stripe } from "@/lib/stripe";
 import { CartItem } from "@/hooks/useCart";
+import { describeForStripe } from "@/lib/builder/cart";
 import { headers } from "next/headers";
 
 export async function createCheckoutSession(items: CartItem[]) {
@@ -12,24 +13,27 @@ export async function createCheckoutSession(items: CartItem[]) {
       throw new Error("Cart is empty");
     }
 
-    const line_items = items.map((item) => ({
-      price_data: {
-        currency: "usd",
-        product_data: {
-          name: item.productName,
-          images: [item.image],
-          description: Object.entries(item.customizations)
-            .map(([key, value]) => `${key}: ${value}`)
-            .join(", "),
-          metadata: {
-            productId: item.productId,
-            customizations: JSON.stringify(item.customizations),
+    const line_items = items.map((item) => {
+      const description = describeForStripe(item.customizations) || "Custom favor";
+      // Stripe caps product descriptions at 500 chars
+      const safeDescription = description.slice(0, 500);
+      return {
+        price_data: {
+          currency: "usd",
+          product_data: {
+            name: item.productName,
+            images: item.image ? [item.image] : undefined,
+            description: safeDescription,
+            metadata: {
+              productId: item.productId,
+              customizations: JSON.stringify(item.customizations).slice(0, 500),
+            },
           },
+          unit_amount: Math.round((item.price || 0) * 100),
         },
-        unit_amount: Math.round(item.price * 100), // Stripe expects cents
-      },
-      quantity: item.quantity,
-    }));
+        quantity: item.quantity,
+      };
+    });
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],

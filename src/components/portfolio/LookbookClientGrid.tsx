@@ -18,6 +18,9 @@ const FALLBACK_IMAGES: Record<string, string> = {
 };
 
 function resolveImageUrl(entry: PortfolioEntry): string {
+  if (entry.main_image) {
+    return entry.main_image;
+  }
   if (entry.coverImage?.asset?._ref) {
     const ref = entry.coverImage.asset._ref
       .replace("image-", "")
@@ -34,7 +37,6 @@ const DEMO_ENTRIES: PortfolioEntry[] = [
     title: "Organic Curve Collection",
     category: "sculpted",
     date: "2025-06-14",
-    coverImage: { asset: { _ref: "" } },
     description: "A signature exploration of natural textures. These hand-sculpted pieces were designed to catch light and add movement to minimalist spaces. Perfect for hotel lobby arrangements.",
     clientTestimonial: "Celebration Finds brought our vision to life with textures we didn't think were possible in custom gifting.",
     productsUsed: ["Ribbed Taper", "Textured Vessel", "Custom Seal"],
@@ -45,7 +47,6 @@ const DEMO_ENTRIES: PortfolioEntry[] = [
     title: "The Silver Mist Series",
     category: "luxe",
     date: "2025-11-02",
-    coverImage: { asset: { _ref: "" } },
     description: "Cold-pressed metallic finishes paired with deep charcoal pigments. This series was created for a major gala event but transitioned excellently into our permanent luxury wholesale line.",
     productsUsed: ["Metallic Pillar", "Gift Box", "Velvet Insert"],
     gridSpan: "1x1",
@@ -55,7 +56,6 @@ const DEMO_ENTRIES: PortfolioEntry[] = [
     title: "Clear & Concise Glassworks",
     category: "minimalist",
     date: "2025-08-20",
-    coverImage: { asset: { _ref: "" } },
     description: "Focusing on the beauty of simplicity. High-clarity glass etched with fine lines, designed for brands that value transparency and clean aesthetics.",
     clientTestimonial: "The perfect balance of branding and art. Our partners are still talking about these gifts.",
     productsUsed: ["Etched Glass Vessel", "Monogrammed Tag"],
@@ -66,7 +66,6 @@ const DEMO_ENTRIES: PortfolioEntry[] = [
     title: "Heritage Brand Integration",
     category: "branded",
     date: "2025-09-05",
-    coverImage: { asset: { _ref: "" } },
     description: "A comprehensive design suite for a boutique winery. We integrated their century-old logo into laser-engraved keepsakes and custom aromatic blends.",
     productsUsed: ["Engraved Wooden Lid", "Wine-Inspired Scent", "Custom Packaging"],
     gridSpan: "1x1",

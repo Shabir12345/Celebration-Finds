@@ -1,30 +1,31 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
+const TRUST_STATS = [
+  { value: "250+", label: "Orders Delivered" },
+  { value: "★ 4.9", label: "Average Rating" },
+  { value: "100%", label: "Handmade in Toronto" },
+  { value: "25+", label: "Min. Order · Ships Across Canada" },
+];
+
 export const TrustBanner = ({ className }: { className?: string }) => {
   return (
-    <div className={cn("w-full py-8 bg-[var(--color-bg-secondary)]/50 border-b border-[var(--color-border-subtle)]/50 overflow-hidden", className)}>
+    <div className={cn("w-full py-10 bg-[var(--color-bg-secondary)]/50 border-b border-[var(--color-border-subtle)]/50 overflow-hidden", className)}>
       <div className="container mx-auto px-6">
-        <p className="text-center text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--color-text-tertiary)] mb-6">
-          Recognized For Excellence By
+        <p className="text-center text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--color-text-tertiary)] mb-8">
+          Trusted by Brides &amp; Event Planners Across Canada
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-12 md:gap-24 opacity-60 grayscale filter hover:grayscale-0 transition-all duration-700">
-          
-          {/* Vogue Style Logo */}
-          <div className="font-serif text-2xl tracking-[0.1em] text-[var(--color-text-primary)] font-medium">VOGUE</div>
-          
-          {/* Brides Style Logo */}
-          <div className="font-serif text-2xl tracking-tighter text-[var(--color-text-primary)] font-light italic">Brides</div>
-          
-          {/* The Knot Style Logo */}
-          <div className="font-sans text-xl font-black tracking-[-0.05em] text-[var(--color-text-primary)]">the knot</div>
-          
-          {/* Harper's Bazaar Style Logo */}
-          <div className="font-serif text-xl tracking-[0.2em] text-[var(--color-text-primary)] font-bold uppercase">Harper's Bazaar</div>
-          
-          {/* Style Me Pretty Logo */}
-          <div className="font-serif text-xl tracking-tight text-[var(--color-text-primary)] italic">Style Me Pretty</div>
-
+        <div className="flex flex-wrap items-center justify-center gap-12 md:gap-20">
+          {TRUST_STATS.map((stat) => (
+            <div key={stat.value} className="flex flex-col items-center gap-1">
+              <span className="font-serif text-2xl font-bold text-[var(--color-accent-gold)]">
+                {stat.value}
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-text-tertiary)]">
+                {stat.label}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </div>

@@ -1,23 +1,28 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import ChatWidgetWrapper from "@/components/ui/ChatWidgetWrapper";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
+  preload: true,
 });
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
+  display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
-  title: "Celebration Finds | Custom Party Favours & Gifts",
-  description: "Bespoke, customizable party favours and gifts for weddings, baby showers, and corporate events. High-performance gifting made simple.",
+  title: "Celebration Finds | Custom Party Favors Toronto",
+  description: "Handmade custom party favors for weddings, baby showers, and corporate events. Made by hand in Toronto. Personalized candles, ribbon boxes, chocolate favors & more. Ships across Canada.",
 };
 
 export default function RootLayout({
@@ -29,18 +34,34 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: "Celebration Finds",
-    image: "https://celebrationfinds.com/logo.png",
+    description: "Handmade custom party favors for weddings, baby showers, birthdays, and corporate events. Founded by Khatira Noori in Toronto, Ontario. High-quality personalized favors at fair prices — the gap Canada's celebration market was missing.",
+    founder: {
+      "@type": "Person",
+      name: "Khatira Noori",
+      jobTitle: "Founder & Lead Designer",
+    },
+    image: "https://celebrationfinds.com/og-image.jpg",
     "@id": "https://celebrationfinds.com",
     url: "https://celebrationfinds.com",
-    telephone: "",
+    email: "hello@celebrationfinds.com",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "",
       addressLocality: "Toronto",
-      addressRegion: "ON",
-      postalCode: "",
+      addressRegion: "Ontario",
       addressCountry: "CA",
     },
+    areaServed: ["Toronto", "Greater Toronto Area", "Ontario", "Canada"],
+    priceRange: "$$$",
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "17:00",
+    },
+    sameAs: [
+      "https://www.instagram.com/celebrationfinds",
+      "https://www.facebook.com/profile.php?id=61588363525726",
+    ],
   };
 
   return (
@@ -49,6 +70,13 @@ export default function RootLayout({
       className={`${inter.variable} ${playfair.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preconnect" href="https://cdn.sanity.io" />
+        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://plus.unsplash.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://api.stripe.com" />
+        <link rel="dns-prefetch" href="https://va.vercel-scripts.com" />
+      </head>
       <body className="min-h-full flex flex-col font-sans overflow-x-hidden" suppressHydrationWarning>
         <script
           type="application/ld+json"
@@ -58,6 +86,9 @@ export default function RootLayout({
         <ChatWidgetWrapper />
         <Analytics />
       </body>
+      {process.env.NEXT_PUBLIC_GA_ID && (
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+      )}
     </html>
   );
 }

@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Input } from "./Input";
 import { Button } from "./Button";
 import { motion } from "framer-motion";
-import { Sparkles, Send, CheckCircle2, MessageSquareHeart } from "lucide-react";
+import { Sparkles, Send, MessageSquareHeart } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface InquiryFormProps {
@@ -12,6 +13,7 @@ export interface InquiryFormProps {
 }
 
 export const InquiryForm: React.FC<InquiryFormProps> = ({ onSubmit }) => {
+  const router = useRouter();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -39,8 +41,12 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ onSubmit }) => {
         });
         if (!response.ok) throw new Error("Failed to send inquiry");
       }
-      setIsSuccess(true);
       setFormData({ name: "", email: "", eventDate: "", guestCount: "", details: "" });
+      // GA4 conversion event
+      if (typeof window !== "undefined" && (window as any).gtag) {
+        (window as any).gtag("event", "generate_lead", { event_category: "Contact", event_label: "Homepage Form" });
+      }
+      router.push("/thank-you");
     } catch (error) {
       console.error(error);
     } finally {
@@ -158,7 +164,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ onSubmit }) => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
-          <motion.div variants={itemVariants}>
+          <motion.div variants={itemVariants} className="space-y-1">
             <Input
               id="inquiry-date"
               label="The Big Day"
@@ -168,6 +174,9 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ onSubmit }) => {
               value={formData.eventDate}
               onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })}
             />
+            <p className="text-[10px] text-[var(--color-text-tertiary)] pt-1">
+              We suggest contacting us at least 6 weeks before your event for bespoke orders.
+            </p>
           </motion.div>
           <motion.div variants={itemVariants}>
             <Input
@@ -205,7 +214,13 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ onSubmit }) => {
           </label>
         </motion.div>
 
-        <motion.div variants={itemVariants} className="pt-6 flex flex-col items-center">
+        <motion.div variants={itemVariants} className="pt-6 flex flex-col items-center gap-4">
+          {/* Trust badges */}
+          <div className="flex flex-wrap justify-center gap-4 text-[9px] font-bold uppercase tracking-widest text-[var(--color-text-tertiary)]">
+            {["🔒 Your information is private and never shared", "✋ Handmade in Toronto", "🌱 Eco-Friendly Materials"].map((b) => (
+              <span key={b}>{b}</span>
+            ))}
+          </div>
           <Button
             type="submit"
             size="lg"

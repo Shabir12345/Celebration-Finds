@@ -13,18 +13,20 @@ interface SanityProduct {
   name: string;
   slug: string;
   price: number;
+  minQuantity?: number;
+  image?: string;
   category?: string;
   tags?: string[];
-  images?: string[];
   description?: string;
   createdAt?: string;
 }
 
 interface ShopClientShellProps {
   products: SanityProduct[];
+  initialCategory?: string;
 }
 
-function ShopClientShellInner({ products }: ShopClientShellProps) {
+function ShopClientShellInner({ products, initialCategory }: ShopClientShellProps) {
   const {
     filterState,
     dispatch,
@@ -35,7 +37,7 @@ function ShopClientShellInner({ products }: ShopClientShellProps) {
     activeFilterCount,
     hasResults,
     reset,
-  } = useShopFilters(products);
+  } = useShopFilters(products, initialCategory);
 
   return (
     <div>
@@ -90,10 +92,8 @@ function ShopClientShellInner({ products }: ShopClientShellProps) {
                       id={product._id}
                       name={product.name}
                       price={product.price}
-                      image={
-                        product.images?.[0] ??
-                        "https://images.unsplash.com/photo-1544465544-1b71aee9dfa3?auto=format&fit=crop&q=80"
-                      }
+                      minQuantity={product.minQuantity}
+                      image={product.image ?? null}
                       category={product.category ?? ""}
                       slug={product.slug}
                     />
@@ -146,10 +146,10 @@ function ShopClientShellInner({ products }: ShopClientShellProps) {
 }
 
 // Wrapped in Suspense because useSearchParams() requires it in Next.js
-export default function ShopClientShell({ products }: ShopClientShellProps) {
+export default function ShopClientShell({ products, initialCategory }: ShopClientShellProps) {
   return (
     <Suspense>
-      <ShopClientShellInner products={products} />
+      <ShopClientShellInner products={products} initialCategory={initialCategory} />
     </Suspense>
   );
 }

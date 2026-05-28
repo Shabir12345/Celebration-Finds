@@ -7,7 +7,8 @@ export interface PortfolioEntry {
   title: string;
   category: DesignCategory;
   date: string;            // ISO date string
-  coverImage: {
+  main_image?: string;     // resolved URL from Sanity GROQ query
+  coverImage?: {
     asset: { _ref: string };
     alt?: string;
   };

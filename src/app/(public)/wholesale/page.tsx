@@ -3,6 +3,7 @@
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import InquiryFormClient from "@/components/inquiry/InquiryFormClient";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { motion } from "framer-motion";
 import { Layers, Zap, Heart, Truck } from "lucide-react";
 
@@ -41,6 +42,9 @@ export default function WholesalePage() {
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-slate-900/50" />
           
           <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
+              <div className="flex justify-center mb-6">
+                <Breadcrumb items={[{ label: "Partnerships & Wholesale" }]} light />
+              </div>
               <motion.div
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -120,7 +124,7 @@ export default function WholesalePage() {
 
                       <div className="p-8 bg-white border border-slate-100 shadow-sm space-y-2">
                            <p className="text-[10px] font-bold uppercase tracking-widest text-primary">Need a rapid quote?</p>
-                           <p className="font-serif text-lg font-bold text-accent tracking-tight underline">wholesale@celebrationfinds.ca</p>
+                           <p className="font-serif text-lg font-bold text-accent tracking-tight underline">wholesale@celebrationfinds.com</p>
                       </div>
                   </div>
 

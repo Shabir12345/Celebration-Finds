@@ -1,49 +1,35 @@
 import { groq } from "next-sanity";
 
+// Product images keyed by productType — used by the Gift Builder page
+export const BUILDER_PRODUCT_IMAGES_QUERY = groq`*[_type == "product" && defined(productType) && defined(images[0])] {
+  productType,
+  "imageUrl": images[0].asset->url
+}`;
+
 // All Products
 export const ALL_PRODUCTS_QUERY = groq`*[_type == "product"] {
   _id,
   name,
   "slug": slug.current,
   "price": priceBase,
-  "images": images[].asset->url,
+  minQuantity,
+  productType,
+  "image": images[0].asset->url,
   "category": category->name,
   isFeatured
 } | order(_createdAt desc)`;
 
-// Single Product with Customization Schema
+// Single Product
 export const PRODUCT_BY_SLUG_QUERY = groq`*[_type == "product" && slug.current == $slug][0] {
   _id,
   name,
   description,
   "price": priceBase,
+  productType,
+  minQuantity,
+  "pricingTiers": pricingTiers[] { minQty, discountPct },
   "images": images[].asset->url,
-  "category": category->name,
-  "customization_schema": customizationSchema-> {
-    schema_id,
-    "product_id": _id,
-    steps[] {
-      title,
-      description,
-      fields[] {
-        field_key,
-        field_type,
-        label,
-        placeholder,
-        is_required,
-        options[] {
-          value,
-          label,
-          icon,
-          hexColor,
-          priceModifier,
-          stockAvailable
-        },
-        validation,
-        display_order
-      }
-    }
-  }
+  "category": category->name
 }`;
 
 // Portfolio Entries
@@ -53,7 +39,6 @@ export const PORTFOLIO_ENTRIES_QUERY = groq`*[_type == "portfolioEntry"] {
   "slug": slug.current,
   category,
   "main_image": images[0].asset->url,
-  "gallery": images[].asset->url,
   description,
   "date": completionDate,
   clientType

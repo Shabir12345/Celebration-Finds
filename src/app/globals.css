@@ -66,4 +66,13 @@
     border-color: #D4AF37;
     box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
   }
+  /* GPU-accelerate animated elements */
+  .will-change-transform {
+    will-change: transform;
+  }
+  /* Skip below-fold section rendering until near viewport */
+  .below-fold {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 600px;
+  }
 }

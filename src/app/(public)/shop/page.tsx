@@ -1,6 +1,7 @@
 import { client } from "@/lib/sanity";
 import { ALL_PRODUCTS_QUERY } from "@/lib/queries";
 import ShopClientShell from "@/components/shop/ShopClientShell";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const revalidate = 3600;
 export default async function ShopPage() {
   let products: any[] = [];
   try {
-    products = await client.fetch(ALL_PRODUCTS_QUERY);
+    products = await client.fetch(ALL_PRODUCTS_QUERY, {}, { next: { revalidate: 3600 } });
   } catch (error) {
     console.warn("Could not fetch products from Sanity.", error);
   }
@@ -24,6 +25,7 @@ export default async function ShopPage() {
       {/* Editorial Hero */}
       <section className="pt-40 pb-20 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-secondary)]">
         <div className="container mx-auto px-4 md:px-6 flex flex-col items-center justify-center text-center space-y-8">
+          <Breadcrumb items={[{ label: "Shop" }]} />
           <div className="space-y-4 max-w-4xl">
             <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-[var(--color-accent-emerald)]">
               Made for You

@@ -128,18 +128,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         
         {/* Right Image Parallax Box */}
         <div className="w-full md:w-1/2 h-[60vh] md:h-auto relative overflow-hidden bg-[var(--color-bg-tertiary)]">
-          {mounted && (
-            <motion.div style={{ y: yOffset }} className="absolute inset-[-10%] w-[120%] h-[120%]">
-              <Image
-                src={imageUrl}
-                alt={headline}
-                fill
-                priority
-                className="object-cover object-center"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-            </motion.div>
-          )}
+          <motion.div style={mounted ? { y: yOffset } : {}} className="absolute inset-[-10%] w-[120%] h-[120%]">
+            <Image
+              src={imageUrl}
+              alt={headline}
+              fill
+              priority
+              className="object-cover object-center"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          </motion.div>
           {hasOverlay && <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-text-primary)]/40 via-transparent to-transparent mix-blend-multiply" />}
           
           {/* Glassmorphism Floating Detail Card */}
@@ -167,18 +165,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   // Fallback to Full Bleed
   return (
     <section className="relative w-full h-[95vh] flex items-center justify-center overflow-hidden bg-[var(--color-bg-primary)]">
-      {mounted && (
-        <motion.div style={{ y: yOffset }} className="absolute inset-0 w-full h-[120%]">
-          <Image 
-            src={imageUrl} 
-            alt={headline} 
-            fill 
-            priority
-            className="object-cover object-center" 
-            sizes="100vw"
-          />
-        </motion.div>
-      )}
+      <motion.div style={mounted ? { y: yOffset } : {}} className="absolute inset-0 w-full h-[120%]">
+        <Image 
+          src={imageUrl} 
+          alt={headline} 
+          fill 
+          priority
+          className="object-cover object-center" 
+          sizes="100vw"
+        />
+      </motion.div>
       
       {/* Luxurious Warm Overlay */}
       {hasOverlay && (

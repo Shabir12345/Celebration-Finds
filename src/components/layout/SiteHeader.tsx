@@ -7,6 +7,40 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 
+const ANNOUNCEMENTS = [
+  "Complimentary Expedited Shipping on Bespoke Orders Over $250",
+  "Accepting orders for events through October 2026 — production slots are limited.",
+];
+
+function AnnouncementBar() {
+  const [idx, setIdx] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setVisible(false);
+      setTimeout(() => {
+        setIdx((i) => (i + 1) % ANNOUNCEMENTS.length);
+        setVisible(true);
+      }, 400);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="w-full bg-[var(--color-accent-emerald)] text-white text-[10px] font-bold uppercase tracking-[0.2em] py-2 flex items-center justify-center gap-2 overflow-hidden">
+      <span className="text-[var(--color-accent-gold)]">✧</span>
+      <span
+        style={{ opacity: visible ? 1 : 0, transition: "opacity 0.4s ease" }}
+        className="text-center"
+      >
+        {ANNOUNCEMENTS[idx]}
+      </span>
+      <span className="text-[var(--color-accent-gold)]">✧</span>
+    </div>
+  );
+}
+
 const NAV_LINKS = [
   { name: "Shop", href: "/shop" },
   { name: "Portfolio", href: "/portfolio" },
@@ -41,11 +75,7 @@ export default function SiteHeader() {
       )}
     >
       {/* Announcement Bar */}
-      <div className="w-full bg-[var(--color-accent-emerald)] text-white text-[10px] font-bold uppercase tracking-[0.2em] py-2 flex items-center justify-center gap-2">
-        <span className="text-[var(--color-accent-gold)]">✧</span>
-        <span>Complimentary Expedited Shipping on Bespoke Orders Over $250</span>
-        <span className="text-[var(--color-accent-gold)]">✧</span>
-      </div>
+      <AnnouncementBar />
 
       <div className={cn(
         "container mx-auto px-4 md:px-6 flex items-center justify-between transition-all duration-500",

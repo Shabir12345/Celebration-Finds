@@ -1,13 +1,15 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ShoppingBag, Trash2, Undo2, AlertTriangle } from "lucide-react";
+import { X, ShoppingBag, Trash2, Undo2, AlertTriangle, Loader2 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { useState } from "react";
 import { useCart, CartItem } from "@/hooks/useCart";
 import { useUndoRemove } from "@/hooks/useUndoRemove";
 import { transitions } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { describeCartItem } from "@/lib/builder/cart";
+import { createCheckoutSession } from "@/lib/actions/checkout";
 
 const FREE_SHIPPING_THRESHOLD = 150;
 const STALE_PRICE_MS = 24 * 60 * 60 * 1000; // 24 hours
@@ -93,9 +95,25 @@ function CartItemRow({
 
         {/* Customization snippet */}
         {item.customizations && Object.keys(item.customizations).length > 0 && (
-          <p className="text-[10px] text-slate-400 truncate">
-            {Object.values(item.customizations).filter(Boolean).slice(0, 2).join(" · ")}
-          </p>
+          <ul className="space-y-1 pt-1">
+            {describeCartItem(item.customizations).slice(0, 4).map((line) => (
+              <li
+                key={line.key}
+                className="flex items-center gap-2 text-[10px] text-slate-500"
+              >
+                {line.swatch && (
+                  <span
+                    className="w-2.5 h-2.5 rounded-full border border-black/5 shrink-0"
+                    style={{ backgroundColor: line.swatch }}
+                  />
+                )}
+                <span className="truncate">
+                  <span className="text-slate-400 uppercase tracking-wider">{line.label}: </span>
+                  {line.display}
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
 
         <div className="flex items-center justify-between">
@@ -141,6 +159,22 @@ export default function CartDrawer() {
 
   const totalPrice = getTotalPrice();
   const now = Date.now();
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
+
+  const handleCheckout = async () => {
+    setIsCheckingOut(true);
+    setCheckoutError(null);
+    try {
+      const result = await createCheckoutSession(items);
+      if (result?.url) {
+        window.location.href = result.url;
+      }
+    } catch (err: any) {
+      setCheckoutError("Something went wrong. Please try again.");
+      setIsCheckingOut(false);
+    }
+  };
 
   const { remove, undo, pendingIds } = useUndoRemove<CartItem>(
     (id) => removeItem(id),
@@ -279,14 +313,22 @@ export default function CartDrawer() {
                   Taxes and shipping calculated at checkout
                 </p>
 
+                {checkoutError && (
+                  <p className="text-[10px] text-red-500 font-medium text-center">{checkoutError}</p>
+                )}
                 <button
-                  className="w-full py-5 bg-[#1A4338] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#1A4338]/90 transition-all shadow-xl hover:-translate-y-0.5"
-                  onClick={() => {
-                    setIsOpen(false);
-                    // TODO: navigate to /checkout or open Stripe checkout
-                  }}
+                  className="w-full py-5 bg-[#1A4338] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#1A4338]/90 transition-all shadow-xl hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  onClick={handleCheckout}
+                  disabled={isCheckingOut}
                 >
-                  Proceed to Checkout
+                  {isCheckingOut ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Redirecting...</span>
+                    </>
+                  ) : (
+                    "Proceed to Checkout"
+                  )}
                 </button>
 
                 <button

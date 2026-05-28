@@ -8,6 +8,15 @@ const supabase = createClient(
 
 const SETTINGS_ID = '00000000-0000-0000-0000-000000000001'
 
+const DEFAULT_SETTINGS = {
+  id: SETTINGS_ID,
+  bot_name: 'Celeste',
+  greeting_message: 'Your personal gifting assistant is ready to help.',
+  is_enabled: true,
+  include_products: true,
+  system_prompt: 'You are Celeste, a helpful gifting assistant for Celebration Finds.',
+}
+
 // GET — fetch current chatbot settings
 export async function GET() {
   try {
@@ -17,12 +26,14 @@ export async function GET() {
       .eq('id', SETTINGS_ID)
       .single()
 
-    if (error) throw error
+    if (error || !data) {
+      return NextResponse.json(DEFAULT_SETTINGS)
+    }
 
     return NextResponse.json(data)
   } catch (err) {
-    console.error('GET chatbot settings error:', err)
-    return NextResponse.json({ error: 'Failed to fetch settings' }, { status: 500 })
+    console.warn('GET chatbot settings: returning defaults', err)
+    return NextResponse.json(DEFAULT_SETTINGS)
   }
 }
 

@@ -103,7 +103,7 @@ const PAGE_SIZE = 12;
 
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 
-export function useShopFilters(products: SanityProduct[]) {
+export function useShopFilters(products: SanityProduct[], initialCategory?: string | null) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -112,8 +112,8 @@ export function useShopFilters(products: SanityProduct[]) {
 
   const [filterState, dispatch] = useReducer(filterReducer, {
     ...DEFAULT_FILTER_STATE,
-    // Initialise from URL params if present
-    category: searchParams.get("category") ?? null,
+    // Priority: URL param > initialCategory prop > null
+    category: searchParams.get("category") ?? initialCategory ?? null,
     sortBy: (searchParams.get("sort") as SortOption) ?? "newest",
     searchQuery: searchParams.get("q") ?? "",
     priceRange: [priceMin, priceMax],
