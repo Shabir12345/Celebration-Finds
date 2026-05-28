@@ -1,7 +1,29 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Lightweight Resend REST helper — avoids the `resend` SDK, whose constructor
+// throws at module load when RESEND_API_KEY is missing (which broke the build).
+async function sendInquiryEmail(payload: {
+  from: string;
+  to: string[];
+  subject: string;
+  html: string;
+  replyTo?: string;
+}) {
+  return fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+    },
+    body: JSON.stringify({
+      from: payload.from,
+      to: payload.to,
+      subject: payload.subject,
+      html: payload.html,
+      ...(payload.replyTo ? { reply_to: payload.replyTo } : {}),
+    }),
+  });
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -47,7 +69,7 @@ export async function POST(req: NextRequest) {
 
     if (process.env.RESEND_API_KEY) {
       emailPromises.push(
-        resend.emails.send({
+        sendInquiryEmail({
           from: "Celebration Finds <hello@celebrationfinds.com>",
           to: ["hello@celebrationfinds.com"],
           subject: `New Inquiry from ${name} — ${guestCount ? guestCount + " guests, " : ""}${eventDate || "date TBD"}`,
@@ -57,7 +79,7 @@ export async function POST(req: NextRequest) {
       );
 
       emailPromises.push(
-        resend.emails.send({
+        sendInquiryEmail({
           from: "Celebration Finds <hello@celebrationfinds.com>",
           to: [email],
           subject: `We received your inquiry, ${firstName} ✦`,
