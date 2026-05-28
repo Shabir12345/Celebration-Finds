@@ -43,9 +43,10 @@ interface SanityProduct {
   name: string;
   slug: string;
   price: number;
+  minQuantity?: number;
+  image?: string;
   category?: string;
   tags?: string[];
-  images?: string[];
   description?: string;
   createdAt?: string;
 }
