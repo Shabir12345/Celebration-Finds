@@ -8,10 +8,10 @@ import Link from 'next/link';
 interface Post {
   _id: string;
   title: string;
-  slug: string;
+  slug: string | null;
   mainImage: string | null;
   categories: { title: string; slug: string }[];
-  publishedAt: string;
+  publishedAt: string | null;
   excerpt: string | null;
 }
 
@@ -22,7 +22,7 @@ interface BlogPostGridProps {
 export default function BlogPostGrid({ posts }: BlogPostGridProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-9">
-      {posts.map((post, index) => (
+      {posts.filter((post) => post.slug).map((post, index) => (
         <motion.div
           key={post._id}
           initial={{ opacity: 0, y: 12 }}
@@ -57,13 +57,15 @@ export default function BlogPostGrid({ posts }: BlogPostGridProps) {
                   {post.excerpt}
                 </p>
               )}
-              <p className="text-[9px] text-[#8C8681] uppercase tracking-[0.15em]">
-                {new Date(post.publishedAt).toLocaleDateString('en-US', {
-                  month: 'short',
-                  day: 'numeric',
-                  year: 'numeric',
-                })}
-              </p>
+              {post.publishedAt && (
+                <p className="text-[9px] text-[#8C8681] uppercase tracking-[0.15em]">
+                  {new Date(post.publishedAt).toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                  })}
+                </p>
+              )}
             </div>
           </Link>
         </motion.div>
