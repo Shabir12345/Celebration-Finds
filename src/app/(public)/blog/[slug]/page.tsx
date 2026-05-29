@@ -1,3 +1,4 @@
+// src/app/(public)/blog/[slug]/page.tsx
 import { client } from "@/lib/sanity";
 import { BLOG_POST_BY_SLUG_QUERY } from "@/lib/queries";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -6,9 +7,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PortableTextContent from "@/components/ui/PortableTextContent";
+import BlogRelatedPosts from "@/components/blog/BlogRelatedPosts";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+function estimateReadTime(body: any[]): number {
+  if (!body) return 1;
+  const text = body
+    .filter((block) => block._type === "block")
+    .flatMap((block: any) => block.children ?? [])
+    .filter((child: any) => child._type === "span")
+    .map((span: any) => span.text ?? "")
+    .join(" ");
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -16,31 +30,28 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   let post = null;
   try {
     post = await client.fetch(BLOG_POST_BY_SLUG_QUERY, { slug });
-  } catch (error) {
-    console.warn("Could not fetch blog post metadata from Sanity.", error);
-  }
-  
+  } catch {}
   if (!post) return { title: "Blog Post | Celebration Finds" };
-
   return {
     title: `${post.metaTitle || post.title} | Celebration Finds`,
-    description: post.metaDescription || post.excerpt || "Read our latest blog post from Celebration Finds.",
+    description:
+      post.metaDescription ||
+      post.excerpt ||
+      "Read our latest blog post from Celebration Finds.",
   };
 }
 
 export default async function BlogPostDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  
-  let post = null;
+
+  let post: any = null;
   try {
     post = await client.fetch(BLOG_POST_BY_SLUG_QUERY, { slug });
-  } catch (error) {
-    console.warn(`Could not fetch blog post with slug: ${slug} from Sanity.`, error);
-  }
-  
-  if (!post) {
-    return notFound();
-  }
+  } catch {}
+
+  if (!post) return notFound();
+
+  const readTime = estimateReadTime(post.body);
 
   const blogPostLd = {
     "@context": "https://schema.org",
@@ -48,109 +59,120 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
     headline: post.title,
     image: post.mainImage || "",
     datePublished: post.publishedAt,
-    author: {
-      "@type": "Organization",
-      name: "Celebration Finds",
-    },
+    author: { "@type": "Organization", name: "Celebration Finds" },
     description: post.excerpt || post.metaDescription,
   };
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-[#FDFBF7] min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostLd) }}
       />
-      
-      {/* Header / Post Meta */}
-      <section className="pt-40 pb-20 bg-slate-50 relative overflow-hidden">
-        <div className="container mx-auto px-4 md:px-6 relative z-10 text-center space-y-12">
-          <Breadcrumb items={[{ label: "Blog", href: "/blog" }, { label: post.title }]} />
-          <div className="space-y-6">
-            <div className="flex items-center justify-center space-x-4">
-              {post.categories?.map((cat: any) => (
-                <Link
-                  key={cat.slug}
-                  href={`/blog/category/${cat.slug}`}
-                  className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary"
-                >
-                  {cat.title}
-                </Link>
-              ))}
-              <span className="text-slate-300">|</span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">
-                {new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
-              </span>
-            </div>
-            
-            <h1 className="font-serif text-4xl md:text-8xl font-bold text-accent tracking-tighter leading-none max-w-5xl mx-auto">
-              {post.title}
-            </h1>
-          </div>
-          
-          <div className="max-w-3xl mx-auto pt-4 relative aspect-[16/6] md:aspect-[21/9] overflow-hidden shadow-2xl">
-            {post.mainImage ? (
-              <Image
-                src={post.mainImage}
-                alt={post.title}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 1200px) 100vw, 1200px"
-              />
-            ) : (
-                <div className="w-full h-full bg-slate-900 border-b border-secondary/5 relative overflow-hidden text-center flex flex-col items-center justify-center font-serif italic text-slate-300">
-                    Celebration Finds
-                </div>
+
+      {/* ── Post Header ── */}
+      <section className="pt-40 pb-0 bg-[#F5F2EB]">
+        <div className="container mx-auto px-4 md:px-6 text-center space-y-6">
+          <Breadcrumb
+            items={[
+              { label: "Blog", href: "/blog" },
+              ...(post.categories?.[0]
+                ? [
+                    {
+                      label: post.categories[0].title,
+                      href: `/blog/category/${post.categories[0].slug}`,
+                    },
+                  ]
+                : []),
+              { label: post.title },
+            ]}
+          />
+          <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-[#D4AF37]">
+            ✦ {post.categories?.[0]?.title ?? "Story"}
+          </p>
+          <h1 className="font-serif text-4xl md:text-6xl font-bold text-[#2D2B2A] tracking-tight leading-tight max-w-3xl mx-auto">
+            {post.title}
+          </h1>
+          <p className="text-[#8C8681] text-[10px] uppercase tracking-[0.2em]">
+            {new Date(post.publishedAt).toLocaleDateString("en-US", {
+              month: "long",
+              day: "numeric",
+              year: "numeric",
+            })}
+            {" · "}
+            {readTime} min read
+            {post.categories?.[0] && (
+              <>{" · "}{post.categories[0].title}</>
             )}
+          </p>
+          {/* Hero Image */}
+          <div className="max-w-3xl mx-auto pt-6">
+            <div className="relative w-full aspect-[21/9] overflow-hidden rounded-t-sm bg-[#EBE6DF]">
+              {post.mainImage && (
+                <Image
+                  src={post.mainImage}
+                  alt={post.title}
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="(max-width: 1200px) 100vw, 900px"
+                />
+              )}
+              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#F5F2EB] to-transparent pointer-events-none" />
+            </div>
           </div>
         </div>
-        <div className="absolute top-0 right-0 w-1/4 h-full bg-primary/5 -skew-x-12 transform translate-x-1/2 opacity-20" />
       </section>
 
-      {/* Content Section */}
-      <section className="py-24 md:py-32 container mx-auto px-4 md:px-6">
-        <div className="max-w-3xl mx-auto space-y-16">
+      {/* ── Article Body ── */}
+      <section className="py-16 md:py-24">
+        <div className="max-w-2xl mx-auto px-4 md:px-6">
           <PortableTextContent value={post.body} />
-          
-          <div className="pt-20 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-12">
-            <div className="space-y-4">
-              <h4 className="font-serif text-2xl font-bold text-accent">Like this story?</h4>
-              <p className="text-sm text-slate-500 font-medium">Keep exploring more celebration stories or find inspiration for your own event.</p>
-            </div>
-            <div className="flex items-center space-x-6">
-                <Link 
-                    href="/blog" 
-                    className="px-10 py-5 border-2 border-accent text-accent font-bold uppercase tracking-widest text-[10px] hover:bg-accent hover:text-white transition-all shadow-xl"
-                >
-                    Back to Blog
-                </Link>
-                <Link 
-                    href="/portfolio" 
-                    className="px-10 py-5 bg-primary text-white font-bold uppercase tracking-widest text-[10px] hover:bg-accent transition-all shadow-xl"
-                >
-                    View Lookbook
-                </Link>
-            </div>
+        </div>
+      </section>
+
+      {/* ── Related Posts + Shop CTA + Back ── */}
+      <div className="container mx-auto px-4 md:px-6 pb-24">
+        <BlogRelatedPosts
+          currentPostId={post._id}
+          categories={post.categories ?? []}
+        />
+
+        {/* Shop CTA */}
+        <div className="mt-20 bg-[#1A4338] px-8 md:px-16 py-16 text-center relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-48 h-48 rounded-full bg-[#D4AF37]/10 translate-x-1/3 -translate-y-1/3 pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-32 h-32 rounded-full bg-white/5 -translate-x-1/3 translate-y-1/3 pointer-events-none" />
+          <div className="relative z-10 space-y-5">
+            <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-[#D4AF37]">
+              ✦ Ready to Create Yours?
+            </p>
+            <h3 className="font-serif text-3xl md:text-4xl font-bold text-white leading-tight">
+              Make Every Guest Feel{" "}
+              <em className="italic text-[#D4AF37]">Truly Celebrated.</em>
+            </h3>
+            <p className="text-white/70 text-sm leading-relaxed max-w-md mx-auto">
+              Browse our full collection of handmade custom favors — soy candles, chocolate cards,
+              ribbon boxes, and more. Each piece made by hand in our Toronto studio.
+            </p>
+            <Link
+              href="/shop"
+              className="inline-block mt-4 bg-[#D4AF37] text-white text-[9px] font-bold uppercase tracking-[0.3em] px-10 py-4 hover:bg-white hover:text-[#1A4338] transition-colors"
+            >
+              Shop the Collection
+            </Link>
           </div>
         </div>
-      </section>
-      
-      {/* Footer CTA */}
-      <section className="bg-slate-900 py-32 text-white">
-        <div className="container mx-auto px-4 md:px-6 text-center space-y-12">
-            <h2 className="font-serif text-4xl md:text-6xl font-bold tracking-tight">Designing your next big <span className="italic text-secondary">moment?</span></h2>
-            <p className="text-slate-400 font-medium max-w-2xl mx-auto">From custom candles to elegant favors, we're here to help you create unforgettable gifts.</p>
-            <div className="pt-4">
-                <Link 
-                    href="/shop" 
-                    className="px-12 py-7 bg-secondary text-white font-bold uppercase tracking-widest text-[11px] hover:bg-white hover:text-secondary transition-all shadow-2xl"
-                >
-                    Discover the Collection
-                </Link>
-            </div>
+
+        {/* Back to Blog */}
+        <div className="mt-12 text-center">
+          <Link
+            href="/blog"
+            className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#5C5856] border-b border-[#E5DFD5] pb-0.5 hover:text-[#2D2B2A] transition-colors"
+          >
+            ← Back to The Celebration Journal
+          </Link>
         </div>
-      </section>
+      </div>
     </div>
   );
 }
