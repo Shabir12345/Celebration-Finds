@@ -9,6 +9,8 @@ import { notFound } from "next/navigation";
 import PortableTextContent from "@/components/ui/PortableTextContent";
 import BlogRelatedPosts from "@/components/blog/BlogRelatedPosts";
 
+export const revalidate = 3600;
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }

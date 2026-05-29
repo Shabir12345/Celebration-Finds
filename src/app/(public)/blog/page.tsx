@@ -140,13 +140,15 @@ export default async function BlogPage() {
                   <span className="inline-block text-[9px] font-bold uppercase tracking-[0.3em] text-[#1A4338] border-b border-[#1A4338] pb-0.5">
                     Read the Story →
                   </span>
-                  <p className="text-[#8C8681] text-[9px] uppercase tracking-[0.15em]">
-                    {new Date(featuredPost.publishedAt).toLocaleDateString("en-US", {
-                      month: "long",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
-                  </p>
+                  {featuredPost.publishedAt && (
+                    <p className="text-[#8C8681] text-[9px] uppercase tracking-[0.15em]">
+                      {new Date(featuredPost.publishedAt).toLocaleDateString("en-US", {
+                        month: "long",
+                        day: "numeric",
+                        year: "numeric",
+                      })}
+                    </p>
+                  )}
                 </div>
               </Link>
               <div className="mt-16 border-b border-[#E5DFD5]" />
