@@ -8,6 +8,7 @@ import type { ProductType } from "@/lib/builder/types";
 import { Metadata } from "next";
 import Image from "next/image";
 import { FAQSection } from "@/components/ui/FAQSection";
+import { absoluteUrl } from "@/lib/site";
 
 export const revalidate = 3600;
 
@@ -37,6 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${product?.name || "Bespoke Gift"} | Celebration Finds`,
     description: product?.description || "Handcrafted, fully customizable party favours and gifts.",
+    alternates: { canonical: `/shop/${slug}` },
   };
 }
 
@@ -78,7 +80,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       priceCurrency: "CAD",
       price: basePrice,
       availability: "https://schema.org/InStock",
-      url: `https://celebrationfinds.com/shop/${slug}`,
+      url: absoluteUrl(`/shop/${slug}`),
       seller: { "@type": "Organization", name: "Celebration Finds" },
     },
   };
@@ -113,19 +115,19 @@ export default async function ProductDetailPage({ params }: PageProps) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://celebrationfinds.com",
+        item: absoluteUrl("/"),
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Shop",
-        item: "https://celebrationfinds.com/shop",
+        item: absoluteUrl("/shop"),
       },
       {
         "@type": "ListItem",
         position: 3,
         name: productName,
-        item: `https://celebrationfinds.com/shop/${slug}`,
+        item: absoluteUrl(`/shop/${slug}`),
       },
     ],
   };

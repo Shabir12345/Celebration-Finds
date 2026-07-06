@@ -6,6 +6,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 export const metadata: Metadata = {
   title: "Our Story | Celebration Finds",
   description: "Celebration Finds is a Toronto-based, female-founded studio crafting handmade custom party favors and luxury gifts for life's most meaningful moments.",
+  alternates: { canonical: "/about" },
 };
 
 const PROCESS_STEPS = [

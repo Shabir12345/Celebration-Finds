@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronRight, Home } from "lucide-react";
+import { SITE_URL } from "@/lib/site";
 
 export interface BreadcrumbItem {
   label: string;
@@ -11,8 +12,6 @@ interface BreadcrumbProps {
   /** Light mode (white text) for dark hero sections */
   light?: boolean;
 }
-
-const SITE_URL = "https://celebrationfinds.com";
 
 export function Breadcrumb({ items, light = false }: BreadcrumbProps) {
   const all: BreadcrumbItem[] = [{ label: "Home", href: "/" }, ...items];

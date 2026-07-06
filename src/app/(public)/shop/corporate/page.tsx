@@ -10,6 +10,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Corporate Gift Favors | Branded & Luxury | Celebration Finds",
   description: "Premium branded corporate favors and gift sets for events, galas, and VIP clients. Custom logo personalization. Toronto-based. Bulk pricing available.",
+  alternates: { canonical: "/shop/corporate" },
 };
 
 const FAQ = [

@@ -1,8 +1,8 @@
 import { MetadataRoute } from 'next';
 import { client } from '@/lib/sanity';
+import { SITE_URL as siteUrl } from '@/lib/site';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://celebrationfinds.com';
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: siteUrl,                          lastModified: new Date(), changeFrequency: 'weekly',  priority: 1.0 },

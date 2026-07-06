@@ -10,6 +10,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Custom Wedding Favors Toronto | Handmade & Personalized | Celebration Finds",
   description: "Handcrafted custom wedding favors made in Toronto. Personalized candles, chocolate cards, perfume favors & more. Minimum 25 items. Ships across Canada.",
+  alternates: { canonical: "/shop/weddings" },
 };
 
 const FAQ = [

@@ -40,6 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       post.metaDescription ||
       post.excerpt ||
       "Read our latest blog post from Celebration Finds.",
+    alternates: { canonical: `/blog/${slug}` },
   };
 }
 

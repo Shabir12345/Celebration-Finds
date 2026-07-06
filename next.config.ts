@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Pin the workspace root to this project so Turbopack doesn't pick a stray
+  // parent-directory lockfile as the root (which breaks module resolution).
+  turbopack: {
+    root: import.meta.dirname,
+  },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion", "@sanity/ui"],
   },

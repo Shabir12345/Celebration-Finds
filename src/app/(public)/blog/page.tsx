@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "The Celebration Journal | Wedding & Event Inspiration",
   description:
     "Inspiration, ideas, and gifting guides for weddings, baby showers, birthdays, and corporate events from the Celebration Finds design team.",
+  alternates: { canonical: "/blog" },
 };
 
 export default async function BlogPage() {

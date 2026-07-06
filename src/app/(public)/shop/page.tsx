@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Shop All Gifts | Celebration Finds",
   description:
     "See our beautiful collection of custom party favors. Soft, elegant, and ready for your big day.",
+  alternates: { canonical: "/shop" },
 };
 
 export const revalidate = 3600;

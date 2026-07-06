@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import ChatWidgetWrapper from "@/components/ui/ChatWidgetWrapper";
+import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -21,8 +22,30 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Celebration Finds | Custom Party Favors Toronto",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Celebration Finds | Custom Party Favors Toronto",
+    template: "%s | Celebration Finds",
+  },
   description: "Handmade custom party favors for weddings, baby showers, and corporate events. Made by hand in Toronto. Personalized candles, ribbon boxes, chocolate favors & more. Ships across Canada.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Celebration Finds",
+    locale: "en_CA",
+    url: SITE_URL,
+    title: "Celebration Finds | Custom Party Favors Toronto",
+    description: "Handmade custom party favors for weddings, baby showers, and corporate events. Made by hand in Toronto. Ships across Canada.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Celebration Finds — handmade custom party favors" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Celebration Finds | Custom Party Favors Toronto",
+    description: "Handmade custom party favors for weddings, baby showers, and corporate events. Made by hand in Toronto.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function RootLayout({
@@ -45,9 +68,9 @@ export default function RootLayout({
       name: "Khatira Noori",
       jobTitle: "Founder & Lead Designer",
     },
-    image: "https://celebrationfinds.com/og-image.jpg",
-    "@id": "https://celebrationfinds.com",
-    url: "https://celebrationfinds.com",
+    image: `${SITE_URL}/og-image.jpg`,
+    "@id": SITE_URL,
+    url: SITE_URL,
     email: "hello@celebrationfinds.com",
     address: {
       "@type": "PostalAddress",

@@ -10,6 +10,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Custom Baby Shower Favors Canada | Personalized & Handmade | Celebration Finds",
   description: "Adorable custom baby shower favors — personalized candles, ribbon boxes, and keepsake gifts. Handmade in Toronto. Order for your next celebration.",
+  alternates: { canonical: "/shop/baby-showers" },
 };
 
 const FAQ = [

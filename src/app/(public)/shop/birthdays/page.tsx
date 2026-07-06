@@ -10,6 +10,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Birthday Party Favors | Custom & Personalized | Celebration Finds",
   description: "Make every birthday memorable with custom party favors. Personalized candles, gift boxes, and more. Handcrafted in Toronto. Minimum 25 items.",
+  alternates: { canonical: "/shop/birthdays" },
 };
 
 const FAQ = [

@@ -7,6 +7,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Design Portfolio & Lookbook | Celebration Finds",
   description: "Browse our portfolio of bespoke custom party favors for weddings, baby showers, corporate events, and luxury galas across Toronto.",
+  alternates: { canonical: "/portfolio" },
 };
 
 // Revalidate every hour
