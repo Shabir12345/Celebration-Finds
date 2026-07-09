@@ -5,7 +5,15 @@
       "mcp__claude_ai_Google_Drive__create_file",
       "mcp__claude_ai_Google_Drive__list_recent_files",
       "mcp__claude_ai_Google_Drive__read_file_content",
-      "mcp__claude_ai_Google_Drive__download_file_content"
+      "mcp__claude_ai_Google_Drive__download_file_content",
+      "Bash(Select-Object -Last 40)",
+      "Bash(NEXT_PUBLIC_SUPABASE_URL=https://dummy.supabase.co NEXT_PUBLIC_SUPABASE_ANON_KEY=dummy-anon-key SUPABASE_SERVICE_ROLE_KEY=dummy-service-key STRIPE_SECRET_KEY=sk_test_dummy NEXT_PUBLIC_SANITY_PROJECT_ID=vae4tg27 NEXT_PUBLIC_SANITY_DATASET=production npm run build)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "mcp__google-search-console__list_properties",
+      "mcp__google-search-console__get_performance_overview",
+      "mcp__google-search-console__get_search_analytics"
     ]
   }
 }

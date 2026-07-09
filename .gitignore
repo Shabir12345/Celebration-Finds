@@ -46,3 +46,7 @@ next-env.d.ts
 
 # brainstorm visual companion mockups
 .superpowers/
+
+# machine-specific MCP config + GSC server (contains OAuth client secret)
+.mcp.json
+mcp-gsc/

@@ -368,6 +368,22 @@ async function run() {
       break;
     }
 
+    case 'add-portfolio-image': {
+      const { portfolioId, assetId } = args;
+      if (!portfolioId || !assetId) throw new Error('portfolioId and assetId are required');
+      const imageObj = {
+        _type: 'image',
+        _key: `img_${Date.now()}`,
+        asset: { _type: 'reference', _ref: assetId },
+      };
+      await client.patch(portfolioId)
+        .setIfMissing({ images: [] })
+        .append('images', [imageObj])
+        .commit();
+      console.log(JSON.stringify({ success: true }));
+      break;
+    }
+
     case 'mark-drive-processed': {
       // Records a Google Drive file ID as processed so it won't be re-uploaded.
       // args: { driveFileId, productId, productName, assetId }
