@@ -80,8 +80,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           )}
           {badge && (
             <span className={cn(
-              "absolute top-3 left-3 backdrop-blur-sm px-3 py-1 text-[10px] uppercase tracking-widest font-bold shadow-sm z-10",
-              badge === "Best Seller" ? "bg-[var(--color-accent-gold)] text-white" :
+              "absolute top-3 left-3 backdrop-blur-sm px-3 py-1 text-xs uppercase tracking-widest font-bold shadow-sm z-10",
+              badge === "Best Seller" ? "bg-[var(--color-accent-gold-text)] text-white" :
               badge === "Low Stock" ? "bg-[var(--color-status-error)] text-white animate-pulse" :
               badge === "Limited Edition" ? "bg-[var(--color-accent-navy)] text-white" :
               "bg-white/90 text-[var(--color-text-primary)]"
@@ -149,8 +149,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {/* Badge */}
         {badge && (
           <span className={cn(
-            "absolute top-4 left-4 backdrop-blur-md px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] font-bold shadow-lg luxury-transition",
-            badge === "Best Seller" ? "bg-[var(--color-accent-gold)] text-white" :
+            "absolute top-4 left-4 backdrop-blur-md px-3 py-1.5 text-xs uppercase tracking-[0.2em] font-bold shadow-lg luxury-transition",
+            badge === "Best Seller" ? "bg-[var(--color-accent-gold-text)] text-white" :
             badge === "Low Stock" ? "bg-[var(--color-status-error)] text-white animate-pulse" :
             badge === "Limited Edition" ? "bg-[var(--color-accent-navy)] text-white" :
             "bg-white/90 text-[var(--color-text-primary)]"

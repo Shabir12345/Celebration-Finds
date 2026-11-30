@@ -38,7 +38,7 @@ export function FontPicker({ options, value, onChange, sample = "Sarah & Mark" }
             >
               {sample}
             </span>
-            <span className="shrink-0 text-[10px] uppercase tracking-widest text-[var(--color-text-tertiary)]">
+            <span className="shrink-0 text-xs uppercase tracking-widest text-[var(--color-text-tertiary)]">
               {f.name}
             </span>
           </motion.button>

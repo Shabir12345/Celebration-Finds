@@ -43,7 +43,7 @@ export function FieldRenderer({
         <div className="space-y-1">
           <label className="font-serif text-base text-[var(--color-text-primary)]">
             {field.label}
-            {field.required && <span className="text-[var(--color-accent-gold)] ml-1">*</span>}
+            {field.required && <span className="text-[var(--color-accent-gold-text)] ml-1">*</span>}
           </label>
           {field.description && (
             <p className="text-[12px] text-[var(--color-text-secondary)] leading-snug">{field.description}</p>
@@ -54,7 +54,7 @@ export function FieldRenderer({
       <div>{renderControl(field, value, strValue, minQuantity, pricingTiers, onChange, onBlur)}</div>
 
       {error && field.type !== "text" && field.type !== "monogram" && field.type !== "message" && field.type !== "card_text" && (
-        <p className="text-[11px] text-[var(--color-status-error)]">{error}</p>
+        <p className="text-xs text-[var(--color-status-error)]">{error}</p>
       )}
     </div>
   );

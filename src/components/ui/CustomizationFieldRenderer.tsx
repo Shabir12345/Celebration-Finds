@@ -38,7 +38,7 @@ export const CustomizationFieldRenderer: React.FC<CustomizationFieldRendererProp
     <div className="flex flex-col space-y-4 py-8 border-b border-[var(--color-border-subtle)] last:border-b-0">
       <div className="flex flex-col space-y-1">
         <label className="text-h4 font-serif text-[var(--color-text-primary)]">
-          {field.title} {field.required && <span className="text-[var(--color-accent-gold)]">*</span>}
+          {field.title} {field.required && <span className="text-[var(--color-accent-gold-text)]">*</span>}
         </label>
         {field.description && (
           <p className="text-body-m text-[var(--color-text-secondary)] max-w-lg">

@@ -1,12 +1,12 @@
 "use server";
 
-import { stripe } from "@/lib/stripe";
+import { getStripe } from "@/lib/stripe";
 import { supabase } from "@/lib/supabase";
 
 export async function confirmOrder(sessionId: string) {
   try {
     // 1. Fetch the Stripe session to verify payment
-    const session = await stripe.checkout.sessions.retrieve(sessionId, {
+    const session = await getStripe().checkout.sessions.retrieve(sessionId, {
       expand: ["line_items", "line_items.data.price.product"],
     });
 

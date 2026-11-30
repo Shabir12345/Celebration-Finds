@@ -38,7 +38,7 @@ export default function FeaturedCategories() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div className="space-y-4 max-w-xl">
-            <div className="flex items-center space-x-2 text-[10px] font-bold uppercase tracking-widest text-primary">
+            <div className="flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-primary">
               <span>Collection Overview</span>
               <span className="w-8 h-px bg-primary/30" />
             </div>
@@ -73,7 +73,7 @@ export default function FeaturedCategories() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
               
               <div className="absolute inset-0 p-8 flex flex-col justify-end text-white">
-                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-secondary mb-2 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-secondary mb-2 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
                   {cat.tagline}
                 </p>
                 <h3 className="font-serif text-3xl md:text-4xl font-bold tracking-tight mb-4 group-hover:text-secondary transition-colors">

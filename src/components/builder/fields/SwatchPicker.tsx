@@ -53,7 +53,7 @@ export function SwatchPicker({ options, value, onChange }: Props) {
                 />
               )}
             </span>
-            <span className="text-[11px] text-[var(--color-text-secondary)] tracking-wide max-w-[5rem] text-center leading-tight">
+            <span className="text-xs text-[var(--color-text-secondary)] tracking-wide max-w-[5rem] text-center leading-tight">
               {c.name}
             </span>
           </motion.button>

@@ -36,10 +36,10 @@ export default function ColorSwatchPicker({
             {label} {required && <span className="text-primary">*</span>}
           </label>
           {description && (
-            <p className="text-[11px] text-slate-400 font-medium">{description}</p>
+            <p className="text-xs text-slate-600 font-medium">{description}</p>
           )}
         </div>
-        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+        <span className="text-xs font-bold uppercase tracking-widest text-slate-600">
           {selectedOption?.label || "None selected"}
         </span>
       </div>
@@ -111,7 +111,7 @@ export default function ColorSwatchPicker({
                 </button>
 
                 {/* Tooltip label on hover */}
-                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-slate-800 text-white text-[10px] font-bold rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-slate-800 text-white text-xs font-bold rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                   {opt.label}
                 </span>
               </div>
@@ -123,7 +123,7 @@ export default function ColorSwatchPicker({
           <motion.p
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-[11px] font-medium text-red-500"
+            className="text-xs font-medium text-red-500"
           >
             {error}
           </motion.p>

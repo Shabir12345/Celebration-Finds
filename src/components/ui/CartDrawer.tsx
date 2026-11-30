@@ -163,7 +163,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               {/* Cart Upsells (Only show if cart has items) */}
               {items.length > 0 && (
                 <div className="mt-8 pt-8 border-t border-[var(--color-border-subtle)] border-dashed">
-                  <h4 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-text-tertiary)] mb-4">Pairs Perfectly With</h4>
+                  <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-text-tertiary)] mb-4">Pairs Perfectly With</h4>
                   <div className="bg-[var(--color-bg-secondary)] p-4 rounded-sm flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 bg-white rounded-sm border border-[var(--color-border-subtle)] overflow-hidden">
@@ -195,12 +195,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 
                 {/* Trust Badges */}
                 <div className="flex items-center justify-center gap-6 mt-4 opacity-70">
-                  <div className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-widest text-[var(--color-text-secondary)]">
+                  <div className="flex items-center gap-1.5 text-xs uppercase font-bold tracking-widest text-[var(--color-text-secondary)]">
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
                     Secure
                   </div>
                   <div className="w-1 h-1 rounded-full bg-[var(--color-border-subtle)]" />
-                  <div className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-widest text-[var(--color-text-secondary)]">
+                  <div className="flex items-center gap-1.5 text-xs uppercase font-bold tracking-widest text-[var(--color-text-secondary)]">
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                     Guarantee
                   </div>

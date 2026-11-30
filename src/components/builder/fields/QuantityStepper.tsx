@@ -83,7 +83,7 @@ export function QuantityStepper({ value, onChange, minQuantity, tiers }: Props) 
           <Plus className="w-4 h-4" />
         </button>
 
-        <p className="text-[11px] uppercase tracking-widest text-[var(--color-text-tertiary)]">
+        <p className="text-xs uppercase tracking-widest text-[var(--color-text-tertiary)]">
           pieces · min {minQuantity}
         </p>
       </div>
@@ -91,7 +91,7 @@ export function QuantityStepper({ value, onChange, minQuantity, tiers }: Props) 
       {/* Discount milestone chips */}
       {chips.length > 0 && (
         <div className="space-y-2">
-          <p className="text-[10px] uppercase tracking-widest text-[var(--color-text-tertiary)]">
+          <p className="text-xs uppercase tracking-widest text-[var(--color-text-tertiary)]">
             Quick select
           </p>
           <div className="flex flex-wrap gap-2">
@@ -118,11 +118,11 @@ export function QuantityStepper({ value, onChange, minQuantity, tiers }: Props) 
                 >
                   <span className="text-sm font-semibold tabular-nums">{q}</span>
                   {tier?.discountPct ? (
-                    <span className={cn("text-[9px] font-bold uppercase tracking-wider mt-0.5", isActive ? "text-white/80" : "text-[var(--color-accent-emerald)]")}>
+                    <span className={cn("text-xs font-bold uppercase tracking-wider mt-0.5", isActive ? "text-white/80" : "text-[var(--color-accent-emerald)]")}>
                       {tier.discountPct}% off
                     </span>
                   ) : (
-                    <span className={cn("text-[9px] uppercase tracking-wider mt-0.5", isActive ? "text-white/70" : "text-[var(--color-text-tertiary)]")}>
+                    <span className={cn("text-xs uppercase tracking-wider mt-0.5", isActive ? "text-white/70" : "text-[var(--color-text-tertiary)]")}>
                       min order
                     </span>
                   )}
@@ -134,7 +134,7 @@ export function QuantityStepper({ value, onChange, minQuantity, tiers }: Props) 
       )}
 
       {/* Live discount status */}
-      <div className="text-[11px] uppercase tracking-widest space-y-1">
+      <div className="text-xs uppercase tracking-widest space-y-1">
         {activeTier && activeTier.discountPct > 0 && (
           <p className="text-[var(--color-accent-emerald)] font-bold">
             ✨ {activeTier.discountPct}% bulk discount active

@@ -45,7 +45,7 @@ const TESTIMONIALS: Testimonial[] = [
 const StarRating = () => (
   <div className="flex items-center gap-0.5 mb-4">
     {[...Array(5)].map((_, i) => (
-      <span key={i} className="text-[var(--color-accent-gold)] text-lg">★</span>
+      <span key={i} className="text-[var(--color-accent-gold-text)] text-lg">★</span>
     ))}
   </div>
 );
@@ -59,7 +59,7 @@ export function TestimonialsSection() {
       <div className="max-w-[1440px] mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
-          <span className="text-xs font-semibold tracking-[0.3em] uppercase text-[var(--color-accent-gold)] mb-4 block">
+          <span className="text-xs font-semibold tracking-[0.3em] uppercase text-[var(--color-accent-gold-text)] mb-4 block">
             Client Love
           </span>
           <h2 className="text-h2 font-serif text-[var(--color-text-primary)] mb-4">
@@ -87,7 +87,7 @@ export function TestimonialsSection() {
               </p>
               <div className="pt-4 border-t border-[var(--color-border-subtle)]">
                 <p className="font-semibold text-sm text-[var(--color-text-primary)]">{t.name}</p>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-text-tertiary)] mt-0.5">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-text-tertiary)] mt-0.5">
                   {t.role} · {t.eventType}
                 </p>
               </div>

@@ -10,15 +10,24 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+export async function generateStaticParams() {
+  try {
+    const slugs: string[] = await client.fetch(`*[_type == "blogCategory" && defined(slug.current)].slug.current`);
+    return slugs.map((slug) => ({ slug }));
+  } catch {
+    return [];
+  }
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const categories = await client.fetch(BLOG_CATEGORIES_QUERY);
   const category = categories.find((c: any) => c.slug === slug);
   
-  if (!category) return { title: "Category | Celebration Finds" };
+  if (!category) return { title: "Category not found", robots: { index: false } };
 
   return {
-    title: `${category.title} Stories | Celebration Finds`,
+    title: `${category.title} Stories`,
     description: `Explore all our blog posts in the ${category.title} category only at Celebration Finds.`,
   };
 }
@@ -53,13 +62,13 @@ export default async function CategoryPage({ params }: PageProps) {
             <Breadcrumb items={[{ label: "Blog", href: "/blog" }, { label: currentCategory.title }]} light />
           </div>
           <div className="max-w-4xl mx-auto space-y-8">
-            <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-secondary">
+            <p className="text-xs font-bold uppercase tracking-[0.4em] text-secondary">
               Category Archive
             </p>
             <h1 className="font-serif text-5xl md:text-8xl font-bold text-white tracking-tighter leading-none">
               <span className="italic text-secondary">{currentCategory.title}</span> Stories.
             </h1>
-            <p className="font-sans text-sm md:text-lg text-slate-400 max-w-2xl mx-auto font-medium tracking-wide leading-relaxed">
+            <p className="font-sans text-sm md:text-lg text-slate-600 max-w-2xl mx-auto font-medium tracking-wide leading-relaxed">
               {currentCategory.description || `Exploring all things ${currentCategory.title.toLowerCase()}. Find inspiration for your next special occasion.`}
             </p>
           </div>
@@ -72,7 +81,7 @@ export default async function CategoryPage({ params }: PageProps) {
         <div className="container mx-auto px-4 md:px-6 flex items-center justify-start md:justify-center space-x-8 whitespace-nowrap">
           <Link 
             href="/blog" 
-            className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400 hover:text-accent transition-colors pb-1"
+            className="text-xs font-bold uppercase tracking-[0.3em] text-slate-600 hover:text-accent transition-colors pb-1"
           >
             All Stories
           </Link>
@@ -80,10 +89,10 @@ export default async function CategoryPage({ params }: PageProps) {
             <Link 
               key={category._id}
               href={`/blog/category/${category.slug}`}
-              className={`text-[10px] font-bold uppercase tracking-[0.3em] pb-1 transition-all ${
+              className={`text-xs font-bold uppercase tracking-[0.3em] pb-1 transition-all ${
                 category.slug === slug 
                   ? "text-accent border-b-2 border-secondary" 
-                  : "text-slate-400 hover:text-accent transition-colors"
+                  : "text-slate-600 hover:text-accent transition-colors"
               }`}
             >
               {category.title}
@@ -112,7 +121,7 @@ export default async function CategoryPage({ params }: PageProps) {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                   ) : (
-                    <div className="w-full h-full bg-slate-100 flex items-center justify-center font-serif italic text-slate-300">
+                    <div className="w-full h-full bg-slate-100 flex items-center justify-center font-serif italic text-slate-600">
                       Celebration Finds
                     </div>
                   )}
@@ -121,10 +130,10 @@ export default async function CategoryPage({ params }: PageProps) {
                 
                 <div className="space-y-4">
                   <div className="flex items-center space-x-3">
-                    <span className="text-[9px] font-bold uppercase tracking-widest text-primary bg-primary/5 px-2 py-1">
+                    <span className="text-xs font-bold uppercase tracking-widest text-primary bg-primary/5 px-2 py-1">
                         {currentCategory.title}
                     </span>
-                    <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400">
+                    <span className="text-xs font-bold uppercase tracking-widest text-slate-600">
                       {new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                     </span>
                   </div>
@@ -138,7 +147,7 @@ export default async function CategoryPage({ params }: PageProps) {
                   </p>
                   
                   <div className="pt-2">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-accent border-b border-accent/20 group-hover:border-primary transition-all group-hover:text-primary">
+                    <span className="text-xs font-bold uppercase tracking-[0.3em] text-accent border-b border-accent/20 group-hover:border-primary transition-all group-hover:text-primary">
                       Read Article
                     </span>
                   </div>
@@ -153,7 +162,7 @@ export default async function CategoryPage({ params }: PageProps) {
             <div className="pt-8">
               <Link
                 href="/blog"
-                className="px-10 py-5 bg-accent text-white font-bold uppercase tracking-widest text-[10px] hover:bg-primary transition-all shadow-xl"
+                className="px-10 py-5 bg-accent text-white font-bold uppercase tracking-widest text-xs hover:bg-primary transition-all shadow-xl"
               >
                 Back to all Stories
               </Link>

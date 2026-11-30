@@ -97,7 +97,7 @@ export function CandlePreview({ values }: Props) {
                 key={bottom}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="text-[10px] mt-1 italic"
+                className="text-xs mt-1 italic"
                 style={{ color: "#5C5856" }}
               >
                 {bottom}
@@ -128,7 +128,7 @@ export function CandlePreview({ values }: Props) {
           className="absolute bottom-4 right-4 bg-white/85 backdrop-blur-md px-3 py-2 border rounded-sm"
           style={{ borderColor: `${accent}55` }}
         >
-          <p className="text-[9px] uppercase tracking-widest font-bold" style={{ color: accent }}>
+          <p className="text-xs uppercase tracking-widest font-bold" style={{ color: accent }}>
             Scent note
           </p>
           <p className="font-serif text-sm italic text-[var(--color-text-primary)]">{scent.name}</p>

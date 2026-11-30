@@ -65,7 +65,7 @@ export default function LiveOrderSummary({
 
       {/* Header */}
       <div className="space-y-1">
-        <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-slate-400">
+        <p className="text-xs font-bold uppercase tracking-[0.3em] text-slate-600">
           Your Selection
         </p>
         <h3 className="font-serif text-xl font-medium text-slate-800 leading-snug">
@@ -86,7 +86,7 @@ export default function LiveOrderSummary({
                 exit="exit"
                 className="space-y-0.5"
               >
-                <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400">
+                <p className="text-xs font-bold uppercase tracking-widest text-slate-600">
                   {s.label}
                 </p>
                 <p className="text-sm font-medium text-slate-700 italic leading-snug">
@@ -95,7 +95,7 @@ export default function LiveOrderSummary({
               </motion.div>
             ))
           ) : (
-            <p className="text-xs text-slate-300 font-medium italic">
+            <p className="text-xs text-slate-600 font-medium italic">
               Your selections will appear here…
             </p>
           )}
@@ -145,7 +145,7 @@ export default function LiveOrderSummary({
         {/* Divider */}
         <div className="border-t border-slate-200 pt-3">
           <div className="flex justify-between items-baseline">
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
+            <span className="text-xs font-bold uppercase tracking-widest text-slate-600">
               Total ({pricing.quantity} items)
             </span>
             <motion.span
@@ -158,7 +158,7 @@ export default function LiveOrderSummary({
               ${Number(pricing.total || 0).toFixed(2)}
             </motion.span>
           </div>
-          <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400 mt-1">
+          <p className="text-xs font-bold uppercase tracking-widest text-slate-600 mt-1">
             ${Number(pricing.unitPrice || 0).toFixed(2)} per item · 25 item minimum
           </p>
         </div>

@@ -51,21 +51,21 @@ export default function PortfolioCard({
         transition={{ duration: 0.3 }}
         className="absolute inset-0 bg-black/50 backdrop-blur-[2px] flex flex-col items-center justify-center gap-3 p-6"
       >
-        <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-secondary">
+        <span className="text-xs font-bold uppercase tracking-[0.3em] text-secondary">
           {DESIGN_CATEGORY_LABELS[event.category]}
         </span>
         <h3 className="font-serif text-2xl md:text-3xl text-white text-center leading-tight">
           {event.title}
         </h3>
         {event.date && (
-          <span className="text-[10px] text-white/60 font-medium">
+          <span className="text-xs text-white/60 font-medium">
             {new Date(event.date).toLocaleDateString("en-CA", {
               year: "numeric",
               month: "long",
             })}
           </span>
         )}
-        <div className="mt-2 px-6 py-3 border border-white/40 text-white text-[10px] font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-colors">
+        <div className="mt-2 px-6 py-3 border border-white/40 text-white text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-colors">
           View Design
         </div>
       </motion.div>

@@ -39,13 +39,13 @@ export default function TextEngravingInput({
             {required && <span className="text-primary">*</span>}
           </label>
           {description && (
-            <p className="text-[11px] text-slate-400 font-medium">{description}</p>
+            <p className="text-xs text-slate-600 font-medium">{description}</p>
           )}
         </div>
         <span
           className={cn(
-            "text-[10px] font-bold uppercase tracking-widest transition-colors",
-            isAtLimit ? "text-red-500" : "text-slate-400"
+            "text-xs font-bold uppercase tracking-widest transition-colors",
+            isAtLimit ? "text-red-500" : "text-slate-600"
           )}
         >
           {value.length} / {maxLength}
@@ -66,7 +66,7 @@ export default function TextEngravingInput({
           placeholder={placeholder}
           maxLength={maxLength}
           className={cn(
-            "w-full bg-white border px-4 py-4 transition-all outline-none font-sans text-slate-800 placeholder:text-slate-300",
+            "w-full bg-white border px-4 py-4 transition-all outline-none font-sans text-slate-800 placeholder:text-slate-600",
             error
               ? "border-red-400 focus:border-red-500 ring-1 ring-red-200"
               : "border-slate-200 focus:border-amber-400 focus:ring-1 focus:ring-amber-200"
@@ -86,7 +86,7 @@ export default function TextEngravingInput({
             id={`${label}-error`}
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-[11px] font-medium text-red-500"
+            className="text-xs font-medium text-red-500"
           >
             {error}
           </motion.p>
@@ -99,7 +99,7 @@ export default function TextEngravingInput({
             animate={{ opacity: 1, y: 0 }}
             className="p-5 bg-[#FDFBF7] border border-slate-100 flex flex-col items-center justify-center min-h-[90px]"
           >
-            <p className="text-[9px] text-slate-400 uppercase tracking-[0.3em] mb-3 font-bold">
+            <p className="text-xs text-slate-600 uppercase tracking-[0.3em] mb-3 font-bold">
               Engraving Preview
             </p>
             <p

@@ -50,7 +50,7 @@ export default function LoginForm({ redirectTo = "/account" }: LoginFormProps) {
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Email */}
       <div className="space-y-1.5">
-        <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+        <label className="text-xs font-bold uppercase tracking-widest text-slate-500">
           Email Address <span className="text-[#1A4338]">*</span>
         </label>
         <input
@@ -69,12 +69,12 @@ export default function LoginForm({ redirectTo = "/account" }: LoginFormProps) {
       {/* Password */}
       <div className="space-y-1.5">
         <div className="flex justify-between">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+          <label className="text-xs font-bold uppercase tracking-widest text-slate-500">
             Password <span className="text-[#1A4338]">*</span>
           </label>
           <Link
             href="/account/forgot-password"
-            className="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-[#1A4338] transition-colors"
+            className="text-xs font-bold uppercase tracking-widest text-slate-600 hover:text-[#1A4338] transition-colors"
           >
             Forgot Password?
           </Link>
@@ -94,7 +94,7 @@ export default function LoginForm({ redirectTo = "/account" }: LoginFormProps) {
           <button
             type="button"
             onClick={() => setShowPw((s) => !s)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-700"
           >
             {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
@@ -103,7 +103,7 @@ export default function LoginForm({ redirectTo = "/account" }: LoginFormProps) {
 
       {/* Error */}
       {error && (
-        <p className="text-[11px] text-red-500 font-medium bg-red-50 border border-red-100 px-4 py-3">
+        <p className="text-xs text-red-500 font-medium bg-red-50 border border-red-100 px-4 py-3">
           {error}
         </p>
       )}
@@ -112,7 +112,7 @@ export default function LoginForm({ redirectTo = "/account" }: LoginFormProps) {
       <button
         type="submit"
         disabled={loading}
-        className="w-full h-14 bg-[#1A4338] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#1A4338]/90 transition-all shadow-lg disabled:opacity-60 flex items-center justify-center gap-2"
+        className="w-full h-14 bg-[#1A4338] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1A4338]/90 transition-all shadow-lg disabled:opacity-60 flex items-center justify-center gap-2"
       >
         {loading && <Loader2 className="w-4 h-4 animate-spin" />}
         {loading ? "Signing in…" : "Sign In"}

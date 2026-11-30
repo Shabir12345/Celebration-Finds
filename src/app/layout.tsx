@@ -9,7 +9,9 @@ import { SITE_URL } from "@/lib/site";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  display: "swap",
+  // "optional": body text never re-paints when the web font arrives late, which
+  // was pushing Largest Contentful Paint back by ~3 s on mobile.
+  display: "optional",
   preload: true,
 });
 
@@ -27,10 +29,7 @@ export const metadata: Metadata = {
     default: "Celebration Finds | Custom Party Favors Toronto",
     template: "%s | Celebration Finds",
   },
-  description: "Handmade custom party favors for weddings, baby showers, and corporate events. Made by hand in Toronto. Personalized candles, ribbon boxes, chocolate favors & more. Ships across Canada.",
-  alternates: {
-    canonical: "/",
-  },
+  description: "Personalized perfume, chocolate and candle favors for weddings, showers and celebrations. Free design proof in 24 hours. Handmade in the GTA, shipped across Canada.",
   openGraph: {
     type: "website",
     siteName: "Celebration Finds",
@@ -38,13 +37,11 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: "Celebration Finds | Custom Party Favors Toronto",
     description: "Handmade custom party favors for weddings, baby showers, and corporate events. Made by hand in Toronto. Ships across Canada.",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Celebration Finds — handmade custom party favors" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Celebration Finds | Custom Party Favors Toronto",
     description: "Handmade custom party favors for weddings, baby showers, and corporate events. Made by hand in Toronto.",
-    images: ["/og-image.jpg"],
   },
 };
 
@@ -68,7 +65,8 @@ export default function RootLayout({
       name: "Khatira Noori",
       jobTitle: "Founder & Lead Designer",
     },
-    image: `${SITE_URL}/og-image.jpg`,
+    image: `${SITE_URL}/opengraph-image`,
+    logo: `${SITE_URL}/icon`,
     "@id": SITE_URL,
     url: SITE_URL,
     email: "hello@celebrationfinds.com",
@@ -79,7 +77,7 @@ export default function RootLayout({
       addressCountry: "CA",
     },
     areaServed: ["Toronto", "Greater Toronto Area", "Ontario", "Canada"],
-    priceRange: "$$$",
+    priceRange: "$$",
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -100,9 +98,6 @@ export default function RootLayout({
     >
       <head>
         <link rel="preconnect" href="https://cdn.sanity.io" />
-        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://plus.unsplash.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://api.stripe.com" />
         <link rel="dns-prefetch" href="https://va.vercel-scripts.com" />
       </head>
       <body className="min-h-full flex flex-col font-sans overflow-x-hidden" suppressHydrationWarning>
@@ -112,7 +107,8 @@ export default function RootLayout({
         />
         {children}
         <ChatWidgetWrapper />
-        <Analytics />
+        {/* Vercel Analytics only exists on Vercel deployments */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
       <GoogleAnalytics gaId={gaId} />
     </html>

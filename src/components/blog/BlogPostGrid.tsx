@@ -43,8 +43,8 @@ export default function BlogPostGrid({ posts }: BlogPostGridProps) {
             </div>
             <div className="flex flex-col gap-3">
               <p
-                className={`text-[9px] font-bold uppercase tracking-[0.3em] ${
-                  index % 2 === 0 ? 'text-[#D4AF37]' : 'text-[#1A4338]'
+                className={`text-xs font-bold uppercase tracking-[0.3em] ${
+                  index % 2 === 0 ? 'text-[var(--color-accent-gold-text)]' : 'text-[#1A4338]'
                 }`}
               >
                 ✦ {post.categories?.[0]?.title ?? 'Story'}
@@ -58,7 +58,7 @@ export default function BlogPostGrid({ posts }: BlogPostGridProps) {
                 </p>
               )}
               {post.publishedAt && (
-                <p className="text-[9px] text-[#8C8681] uppercase tracking-[0.15em]">
+                <p className="text-xs text-[#8C8681] uppercase tracking-[0.15em]">
                   {new Date(post.publishedAt).toLocaleDateString('en-US', {
                     month: 'short',
                     day: 'numeric',

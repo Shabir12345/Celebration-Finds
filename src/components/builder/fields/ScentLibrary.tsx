@@ -42,9 +42,9 @@ export function ScentLibrary({ options, value, onChange }: Props) {
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">
                 <p className="font-serif text-base text-[var(--color-text-primary)] leading-tight">{s.name}</p>
-                <p className="text-[11px] text-[var(--color-text-tertiary)]">{s.notes}</p>
+                <p className="text-xs text-[var(--color-text-tertiary)]">{s.notes}</p>
               </div>
-              <span className="shrink-0 text-[9px] font-bold uppercase tracking-widest text-[var(--color-accent-emerald)] bg-[var(--color-bg-secondary)] px-2 py-1 rounded-sm">
+              <span className="shrink-0 text-xs font-bold uppercase tracking-widest text-[var(--color-accent-emerald)] bg-[var(--color-bg-secondary)] px-2 py-1 rounded-sm">
                 {FAMILY_LABELS[s.family]}
               </span>
             </div>

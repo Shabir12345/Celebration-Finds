@@ -63,7 +63,7 @@ export default function InquiryForm() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Name */}
                 <div className="space-y-2">
-                    <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Full Name *</label>
+                    <label className="text-xs font-bold uppercase tracking-widest text-slate-600">Full Name *</label>
                     <input 
                         {...register("name", { required: true })}
                         className={cn(
@@ -76,7 +76,7 @@ export default function InquiryForm() {
 
                 {/* Email */}
                 <div className="space-y-2">
-                    <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Email Address *</label>
+                    <label className="text-xs font-bold uppercase tracking-widest text-slate-600">Email Address *</label>
                     <input 
                         {...register("email", { required: true, pattern: /^\S+@\S+$/i })}
                         className={cn(
@@ -89,7 +89,7 @@ export default function InquiryForm() {
 
                 {/* Company (Optional) */}
                 <div className="space-y-2">
-                    <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Company / Organization</label>
+                    <label className="text-xs font-bold uppercase tracking-widest text-slate-600">Company / Organization</label>
                     <input 
                         {...register("company")}
                         className="w-full bg-slate-50 border-b-2 border-slate-100 p-4 focus:border-primary focus:bg-white outline-none transition-all font-sans"
@@ -99,7 +99,7 @@ export default function InquiryForm() {
 
                 {/* Event Type */}
                 <div className="space-y-2">
-                    <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Event Type *</label>
+                    <label className="text-xs font-bold uppercase tracking-widest text-slate-600">Event Type *</label>
                     <select 
                         {...register("eventType", { required: true })}
                         className={cn(
@@ -118,7 +118,7 @@ export default function InquiryForm() {
 
                 {/* Event Date (Optional) */}
                 <div className="space-y-2">
-                    <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Event Date</label>
+                    <label className="text-xs font-bold uppercase tracking-widest text-slate-600">Event Date</label>
                     <input 
                         type="date"
                         {...register("eventDate")}
@@ -128,7 +128,7 @@ export default function InquiryForm() {
 
                 {/* Guest Count (Mapped to quantity for now) */}
                 <div className="space-y-2">
-                    <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Estimated Guest Count</label>
+                    <label className="text-xs font-bold uppercase tracking-widest text-slate-600">Estimated Guest Count</label>
                     <select 
                         {...register("quantity")}
                         className="w-full bg-slate-50 border-b-2 border-slate-100 p-4 focus:border-primary focus:bg-white outline-none transition-all font-sans appearance-none"
@@ -144,7 +144,7 @@ export default function InquiryForm() {
 
             {/* Message */}
             <div className="space-y-2">
-                <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Tell us more about your vision *</label>
+                <label className="text-xs font-bold uppercase tracking-widest text-slate-600">Tell us more about your vision *</label>
                 <textarea 
                     {...register("message", { required: true })}
                     rows={4}
@@ -158,10 +158,10 @@ export default function InquiryForm() {
 
             {/* File Upload Placeholder */}
             <div className="p-8 border-2 border-dashed border-slate-100 rounded-lg flex flex-col items-center justify-center space-y-4 text-center group/upload hover:border-primary/30 transition-colors cursor-pointer bg-slate-50/50">
-                <FileUp className="w-8 h-8 text-slate-300 group-hover/upload:text-primary transition-colors" />
+                <FileUp className="w-8 h-8 text-slate-600 group-hover/upload:text-primary transition-colors" />
                 <div className="space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-accent">Attach Mood Board or Brief</p>
-                    <p className="text-[9px] text-slate-400 font-medium">PDF, JPG, PNG (Max 10MB)</p>
+                    <p className="text-xs font-bold uppercase tracking-widest text-accent">Attach Mood Board or Brief</p>
+                    <p className="text-xs text-slate-600 font-medium">PDF, JPG, PNG (Max 10MB)</p>
                 </div>
             </div>
 

@@ -8,7 +8,7 @@ import { Metadata } from "next";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Custom Wedding Favors Toronto | Handmade & Personalized | Celebration Finds",
+  title: "Custom Wedding Favors Toronto & GTA",
   description: "Handcrafted custom wedding favors made in Toronto. Personalized candles, chocolate cards, perfume favors & more. Minimum 25 items. Ships across Canada.",
   alternates: { canonical: "/shop/weddings" },
 };
@@ -57,7 +57,7 @@ export default async function WeddingFavorsPage() {
         <div className="container mx-auto px-4 md:px-6 flex flex-col items-center justify-center text-center space-y-6">
           <Breadcrumb items={[{ label: "Shop", href: "/shop" }, { label: "Wedding Favors" }]} />
           <div className="space-y-4 max-w-3xl">
-            <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold)]">Wedding Favors</p>
+            <p className="text-xs font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold-text)]">Wedding Favors</p>
             <h1 className="font-serif text-5xl md:text-7xl font-bold text-[var(--color-text-primary)] tracking-tighter leading-none">
               Custom Wedding Favors Toronto
             </h1>
@@ -118,7 +118,7 @@ export default async function WeddingFavorsPage() {
             <p className="text-sm text-[var(--color-text-secondary)]">
               We create fully custom wedding favors for every aesthetic and budget. Tell us about your vision.
             </p>
-            <Link href="/#inquiry" className="inline-block px-8 py-3 bg-[var(--color-text-primary)] text-white text-[11px] font-bold uppercase tracking-widest hover:bg-[var(--color-accent-gold)] transition-all">
+            <Link href="/#inquiry" className="inline-block px-8 py-3 bg-[var(--color-text-primary)] text-white text-xs font-bold uppercase tracking-widest hover:bg-[var(--color-accent-gold)] transition-all">
               Get in Touch →
             </Link>
           </div>

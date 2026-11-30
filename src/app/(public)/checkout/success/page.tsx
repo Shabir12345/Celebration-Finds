@@ -48,7 +48,7 @@ export default function SuccessPage() {
         <Loader2 className="w-12 h-12 text-primary animate-spin" />
         <div className="text-center space-y-2">
           <p className="font-serif text-2xl font-bold text-accent">Personalizing Your Order...</p>
-          <p className="text-xs text-slate-400 uppercase tracking-widest font-bold">Verifying Secure Transaction</p>
+          <p className="text-xs text-slate-600 uppercase tracking-widest font-bold">Verifying Secure Transaction</p>
         </div>
       </div>
     );
@@ -65,13 +65,13 @@ export default function SuccessPage() {
           <p className="text-sm text-slate-500 font-medium leading-relaxed">
             We're having trouble verifying your payment details. Don't worry, if you completed the Stripe payment, your order is being processed. 
           </p>
-          <p className="text-xs text-slate-400 font-bold uppercase tracking-widest">
+          <p className="text-xs text-slate-600 font-bold uppercase tracking-widest">
             Check your email for confirmation.
           </p>
         </div>
         <Link 
           href="/"
-          className="px-10 py-4 bg-accent text-white text-[10px] font-bold uppercase tracking-[.2em] shadow-xl hover:bg-primary transition-all"
+          className="px-10 py-4 bg-accent text-white text-xs font-bold uppercase tracking-[.2em] shadow-xl hover:bg-primary transition-all"
         >
           Return Home
         </Link>
@@ -122,14 +122,14 @@ export default function SuccessPage() {
             className="relative z-10 pt-10"
           >
              <div className="h-px w-20 bg-secondary/30 mb-6" />
-             <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-secondary">Est. Delivery: 10-14 Days</p>
+             <p className="text-xs font-bold uppercase tracking-[0.4em] text-secondary">Est. Delivery: 10-14 Days</p>
           </motion.div>
         </div>
 
         {/* Details Column */}
         <div className="md:w-1/2 p-12 space-y-10 flex flex-col justify-center">
             <div className="space-y-1">
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Order Reference</p>
+              <p className="text-xs font-bold text-slate-600 uppercase tracking-widest">Order Reference</p>
               <p className="font-sans text-lg font-bold text-accent tracking-widest">#{orderId || 'PENDING'}</p>
             </div>
 
@@ -151,14 +151,14 @@ export default function SuccessPage() {
               <div className="pt-10 flex flex-col gap-4">
                   <Link 
                     href="/shop"
-                    className="flex items-center justify-center space-x-3 w-full py-4 bg-accent text-white text-[10px] font-bold uppercase tracking-[.2em] shadow-xl hover:bg-primary transition-all group"
+                    className="flex items-center justify-center space-x-3 w-full py-4 bg-accent text-white text-xs font-bold uppercase tracking-[.2em] shadow-xl hover:bg-primary transition-all group"
                   >
                     <span>Continue Shopping</span>
                     <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
                   </Link>
                   <Link 
                     href="/portfolio"
-                    className="flex items-center justify-center space-x-3 w-full py-4 border border-slate-200 text-accent text-[10px] font-bold uppercase tracking-[.2em] hover:bg-slate-50 transition-all"
+                    className="flex items-center justify-center space-x-3 w-full py-4 border border-slate-200 text-accent text-xs font-bold uppercase tracking-[.2em] hover:bg-slate-50 transition-all"
                   >
                     <span>Visit Lookbook</span>
                   </Link>

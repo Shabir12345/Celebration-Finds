@@ -83,7 +83,7 @@ export function HomeBuilderTeaser() {
           {/* Controls */}
           <div className="space-y-8">
             <div>
-              <p className="text-[10px] uppercase tracking-widest font-bold text-[var(--color-text-tertiary)] mb-3">
+              <p className="text-xs uppercase tracking-widest font-bold text-[var(--color-text-tertiary)] mb-3">
                 Palette
               </p>
               <div className="grid grid-cols-3 gap-2">
@@ -110,7 +110,7 @@ export function HomeBuilderTeaser() {
                             : { backgroundColor: p.ribbon.hex }
                         }
                       />
-                      <span className="text-[11px] text-[var(--color-text-primary)] truncate">{p.name}</span>
+                      <span className="text-xs text-[var(--color-text-primary)] truncate">{p.name}</span>
                     </button>
                   );
                 })}
@@ -119,7 +119,7 @@ export function HomeBuilderTeaser() {
 
             {(productType === "perfume_roller" || productType === "candle") && (
               <div>
-                <p className="text-[10px] uppercase tracking-widest font-bold text-[var(--color-text-tertiary)] mb-3">
+                <p className="text-xs uppercase tracking-widest font-bold text-[var(--color-text-tertiary)] mb-3">
                   Scent
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -131,7 +131,7 @@ export function HomeBuilderTeaser() {
                         type="button"
                         onClick={() => setScentId(s.id)}
                         className={cn(
-                          "px-3 py-1.5 rounded-full text-[11px] tracking-wide border bg-white luxury-transition",
+                          "px-3 py-1.5 rounded-full text-xs tracking-wide border bg-white luxury-transition",
                           active
                             ? "border-[var(--color-accent-emerald)] text-[var(--color-text-primary)]"
                             : "border-[var(--color-border-subtle)] text-[var(--color-text-secondary)] hover:border-[var(--color-text-secondary)]",
@@ -147,7 +147,7 @@ export function HomeBuilderTeaser() {
 
             <Link
               href={builderHref}
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[var(--color-text-primary)] text-white text-[11px] font-bold uppercase tracking-widest rounded-md luxury-transition shadow-sm hover:brightness-110"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[var(--color-text-primary)] text-white text-xs font-bold uppercase tracking-widest rounded-md luxury-transition shadow-sm hover:brightness-110"
             >
               <span>Launch Full Builder</span>
               <ChevronRight className="w-4 h-4" />

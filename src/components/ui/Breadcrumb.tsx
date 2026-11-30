@@ -29,9 +29,9 @@ export function Breadcrumb({ items, light = false }: BreadcrumbProps) {
 
   const textBase = light
     ? "text-white/60 hover:text-white"
-    : "text-slate-400 hover:text-slate-700";
-  const textCurrent = light ? "text-white/90" : "text-slate-600";
-  const chevronColor = light ? "text-white/30" : "text-slate-300";
+    : "text-slate-600 hover:text-slate-900";
+  const textCurrent = light ? "text-white/90" : "text-slate-800";
+  const chevronColor = light ? "text-white/30" : "text-slate-600";
 
   return (
     <>
@@ -39,13 +39,13 @@ export function Breadcrumb({ items, light = false }: BreadcrumbProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1 text-[11px] font-medium">
+      <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1 text-sm font-medium">
         {all.map((item, i) => {
           const isLast = i === all.length - 1;
           return (
             <span key={i} className="flex items-center gap-1">
               {i === 0 && (
-                <Home className={`w-3 h-3 ${light ? "text-white/50" : "text-slate-400"}`} aria-hidden />
+                <Home className={`w-3 h-3 ${light ? "text-white/50" : "text-slate-600"}`} aria-hidden />
               )}
               {item.href && !isLast ? (
                 <Link href={item.href} className={`${textBase} transition-colors`}>

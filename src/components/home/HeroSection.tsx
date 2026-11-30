@@ -27,7 +27,7 @@ export default function HeroSection() {
           >
             <div className="flex items-center justify-center space-x-3 mb-6">
                 <span className="h-px w-8 bg-primary/60" />
-                <p className="font-sans text-[10px] md:text-xs font-bold uppercase tracking-[0.5em] text-white/80">
+                <p className="font-sans text-xs md:text-xs font-bold uppercase tracking-[0.5em] text-white/80">
                   Custom Handcrafted Favours
                 </p>
                 <span className="h-px w-8 bg-primary/60" />
@@ -42,7 +42,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="font-sans text-sm md:text-xl text-slate-200/90 max-w-2xl mx-auto font-medium tracking-wide leading-relaxed"
+            className="font-sans text-sm md:text-xl text-slate-600/90 max-w-2xl mx-auto font-medium tracking-wide leading-relaxed"
           >
             Curating bespoke party favours that transform your most precious moments into lifelong memories. Handcrafted with love for your special day.
           </motion.p>
@@ -55,7 +55,7 @@ export default function HeroSection() {
           >
             <Link 
               href="/shop"
-              className="group relative px-12 py-5 bg-white text-accent font-bold uppercase tracking-[0.2em] text-[10px] hover:bg-primary hover:text-white transition-all duration-300 shadow-2xl overflow-hidden"
+              className="group relative px-12 py-5 bg-white text-accent font-bold uppercase tracking-[0.2em] text-xs hover:bg-primary hover:text-white transition-all duration-300 shadow-2xl overflow-hidden"
             >
               <span className="relative z-10">Shop Collection</span>
               <div className="absolute inset-0 bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
@@ -63,7 +63,7 @@ export default function HeroSection() {
             
             <Link 
               href="/portfolio"
-              className="px-12 py-5 bg-transparent border border-white/30 text-white font-bold uppercase tracking-[0.2em] text-[10px] hover:bg-white/10 hover:border-white transition-all duration-300 backdrop-blur-sm"
+              className="px-12 py-5 bg-transparent border border-white/30 text-white font-bold uppercase tracking-[0.2em] text-xs hover:bg-white/10 hover:border-white transition-all duration-300 backdrop-blur-sm"
             >
               The Lookbook
             </Link>
@@ -77,7 +77,7 @@ export default function HeroSection() {
         transition={{ repeat: Infinity, duration: 2 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-4 opacity-50"
       >
-        <span className="text-[10px] uppercase tracking-[0.4em] text-white">Scroll</span>
+        <span className="text-xs uppercase tracking-[0.4em] text-white">Scroll</span>
         <div className="w-px h-12 bg-gradient-to-b from-white to-transparent" />
       </motion.div>
     </section>

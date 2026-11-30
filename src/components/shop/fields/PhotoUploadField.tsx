@@ -46,7 +46,7 @@ export default function PhotoUploadField({
           {label} {required && <span className="text-primary">*</span>}
         </label>
         {description && (
-          <p className="text-[11px] text-slate-400 font-medium">{description}</p>
+          <p className="text-xs text-slate-600 font-medium">{description}</p>
         )}
       </div>
 
@@ -75,14 +75,14 @@ export default function PhotoUploadField({
               {isDragging ? (
                 <ImageIcon className="w-10 h-10 text-[#1A4338]" />
               ) : (
-                <Upload className="w-10 h-10 text-slate-300" />
+                <Upload className="w-10 h-10 text-slate-600" />
               )}
             </motion.div>
             <div className="text-center space-y-1">
               <p className="text-sm font-semibold text-slate-600">
                 {isDragging ? "Drop your photo here" : "Drag & drop your photo"}
               </p>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-600">
                 or <span className="text-[#1A4338] font-bold">browse files</span> · JPG, PNG, WebP · Max {maxSizeMb}MB
               </p>
             </div>
@@ -124,7 +124,7 @@ export default function PhotoUploadField({
                   <p className="text-white text-xs font-bold">Upload failed.</p>
                   <button
                     onClick={clearUpload}
-                    className="px-4 py-2 bg-white text-red-700 text-[10px] font-bold uppercase tracking-widest"
+                    className="px-4 py-2 bg-white text-red-700 text-xs font-bold uppercase tracking-widest"
                   >
                     Try Again
                   </button>
@@ -136,7 +136,7 @@ export default function PhotoUploadField({
             {upload.uploadStatus === "done" && (
               <button
                 onClick={clearUpload}
-                className="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-2 bg-white/90 backdrop-blur-sm text-slate-700 text-[10px] font-bold uppercase tracking-widest shadow-md hover:bg-white transition-colors"
+                className="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-2 bg-white/90 backdrop-blur-sm text-slate-700 text-xs font-bold uppercase tracking-widest shadow-md hover:bg-white transition-colors"
               >
                 <X className="w-3 h-3" />
                 Replace
@@ -149,7 +149,7 @@ export default function PhotoUploadField({
           <motion.p
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-[11px] font-medium text-red-500 mt-2"
+            className="text-xs font-medium text-red-500 mt-2"
           >
             {error}
           </motion.p>

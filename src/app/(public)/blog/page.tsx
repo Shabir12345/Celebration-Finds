@@ -10,7 +10,7 @@ import BlogPostGrid from "@/components/blog/BlogPostGrid";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "The Celebration Journal | Wedding & Event Inspiration",
+  title: "Wedding & Party Favor Ideas Blog",
   description:
     "Inspiration, ideas, and gifting guides for weddings, baby showers, birthdays, and corporate events from the Celebration Finds design team.",
   alternates: { canonical: "/blog" },
@@ -39,7 +39,7 @@ export default async function BlogPage() {
         <div className="container mx-auto px-4 md:px-6 space-y-8">
           <Breadcrumb items={[{ label: "Blog" }]} />
           <div className="space-y-5 max-w-3xl">
-            <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-[#D4AF37]">
+            <p className="text-xs font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold-text)]">
               ✦ The Celebration Journal
             </p>
             <h1 className="font-serif text-5xl md:text-7xl font-bold text-[#2D2B2A] tracking-tight leading-none">
@@ -59,7 +59,7 @@ export default async function BlogPage() {
         <div className="container mx-auto px-4 md:px-6 flex items-center gap-8 whitespace-nowrap">
           <Link
             href="/blog"
-            className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#2D2B2A] border-b-2 border-[#D4AF37] pb-1"
+            className="text-xs font-bold uppercase tracking-[0.3em] text-[#2D2B2A] border-b-2 border-[#D4AF37] pb-1"
           >
             All Stories
           </Link>
@@ -67,7 +67,7 @@ export default async function BlogPage() {
             <Link
               key={cat._id}
               href={`/blog/category/${cat.slug}`}
-              className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#8C8681] hover:text-[#2D2B2A] transition-colors pb-1"
+              className="text-xs font-bold uppercase tracking-[0.3em] text-[#8C8681] hover:text-[#2D2B2A] transition-colors pb-1"
             >
               {cat.title}
             </Link>
@@ -87,7 +87,7 @@ export default async function BlogPage() {
             </p>
             <Link
               href="/admin/studio"
-              className="inline-block text-[9px] font-bold uppercase tracking-[0.3em] text-[#1A4338] border-b border-[#1A4338] pb-1"
+              className="inline-block text-xs font-bold uppercase tracking-[0.3em] text-[#1A4338] border-b border-[#1A4338] pb-1"
             >
               Open Studio →
             </Link>
@@ -98,7 +98,7 @@ export default async function BlogPage() {
           {/* ── Featured Post ── */}
           {featuredPost && (
             <section className="py-16">
-              <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-[#D4AF37] mb-8 flex items-center gap-4">
+              <p className="text-xs font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold-text)] mb-8 flex items-center gap-4">
                 ✦ Featured Story
                 <span className="flex-1 h-px bg-[#E5DFD5]" aria-hidden="true" />
               </p>
@@ -127,7 +127,7 @@ export default async function BlogPage() {
                 </div>
                 {/* Content */}
                 <div className="space-y-5">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#D4AF37]">
+                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-[var(--color-accent-gold-text)]">
                     ✦ {featuredPost.categories?.[0]?.title ?? "Story"}
                   </p>
                   <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#2D2B2A] leading-tight tracking-tight group-hover:text-[#1A4338] transition-colors">
@@ -138,11 +138,11 @@ export default async function BlogPage() {
                       {featuredPost.excerpt}
                     </p>
                   )}
-                  <span className="inline-block text-[9px] font-bold uppercase tracking-[0.3em] text-[#1A4338] border-b border-[#1A4338] pb-0.5">
+                  <span className="inline-block text-xs font-bold uppercase tracking-[0.3em] text-[#1A4338] border-b border-[#1A4338] pb-0.5">
                     Read the Story →
                   </span>
                   {featuredPost.publishedAt && (
-                    <p className="text-[#8C8681] text-[9px] uppercase tracking-[0.15em]">
+                    <p className="text-[#8C8681] text-xs uppercase tracking-[0.15em]">
                       {new Date(featuredPost.publishedAt).toLocaleDateString("en-US", {
                         month: "long",
                         day: "numeric",
@@ -159,7 +159,7 @@ export default async function BlogPage() {
           {/* ── Post Grid ── */}
           {gridPosts.length > 0 && (
             <section className="py-16 pb-24">
-              <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#8C8681] mb-8">
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#8C8681] mb-8">
                 More Stories
               </p>
               <BlogPostGrid posts={gridPosts} />

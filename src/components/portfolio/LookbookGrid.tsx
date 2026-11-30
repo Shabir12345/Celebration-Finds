@@ -39,7 +39,7 @@ export default function LookbookGrid({ entries }: LookbookGridProps) {
             sizes="(max-width: 768px) 50vw, 25vw"
           />
           <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-3 gap-1">
-            <span className="text-[9px] font-bold uppercase tracking-widest text-white/70">
+            <span className="text-xs font-bold uppercase tracking-widest text-white/70">
               {entry.eventType}
             </span>
             <span className="font-serif text-base text-white text-center leading-tight">

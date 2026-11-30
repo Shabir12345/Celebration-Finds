@@ -42,7 +42,7 @@ export default async function BlogRelatedPosts({
 
   return (
     <div className="mt-20 border-t border-[#E5DFD5] pt-16">
-      <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-[#D4AF37] mb-8 flex items-center gap-4">
+      <p className="text-xs font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold-text)] mb-8 flex items-center gap-4">
         ✦ More Stories You&apos;ll Love
         <span className="flex-1 h-px bg-[#E5DFD5]" aria-hidden="true" />
       </p>

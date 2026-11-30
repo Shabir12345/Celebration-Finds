@@ -23,7 +23,7 @@ export default function ScentSelector({
         <label className="text-xs font-bold uppercase tracking-widest text-slate-500">
           {label} {required && <span className="text-primary">*</span>}
         </label>
-        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+        <span className="text-xs font-bold uppercase tracking-widest text-slate-600">
           {options.find(o => o.value === value)?.label || "No scent selected"}
         </span>
       </div>

@@ -39,7 +39,7 @@ export function TextField({
           textarea && "resize-none",
         )}
       />
-      <div className="flex items-start justify-between gap-3 text-[11px] min-h-[14px]">
+      <div className="flex items-start justify-between gap-3 text-xs min-h-[14px]">
         <span className={cn(hasError ? "text-[var(--color-status-error)]" : "text-[var(--color-text-tertiary)]")}>
           {hasError ? error : helper}
         </span>

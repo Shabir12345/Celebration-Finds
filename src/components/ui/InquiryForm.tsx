@@ -80,7 +80,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ onSubmit }) => {
     >
       {/* Decorative Elements */}
       <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
-        <Sparkles size={120} className="text-[var(--color-accent-gold)]" />
+        <Sparkles size={120} className="text-[var(--color-accent-gold-text)]" />
       </div>
 
       <div className="text-center mb-12 relative z-10">
@@ -90,7 +90,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ onSubmit }) => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.3 }}
         >
-          <MessageSquareHeart size={32} className="text-[var(--color-accent-gold)]" />
+          <MessageSquareHeart size={32} className="text-[var(--color-accent-gold-text)]" />
         </motion.div>
         <h2 className="text-h2 font-serif text-[var(--color-text-primary)] mb-4 tracking-tight">
           Say Hello
@@ -137,7 +137,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ onSubmit }) => {
               value={formData.eventDate}
               onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })}
             />
-            <p className="text-[10px] text-[var(--color-text-tertiary)] pt-1">
+            <p className="text-xs text-[var(--color-text-tertiary)] pt-1">
               We suggest contacting us at least 6 weeks before your event for bespoke orders.
             </p>
           </motion.div>
@@ -169,7 +169,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ onSubmit }) => {
             className={cn(
               "absolute left-0 cursor-text luxury-transition font-sans pointer-events-none",
               focusedField === "details" || formData.details !== ""
-                ? "-top-3 text-[12px] font-medium text-[var(--color-accent-gold)]"
+                ? "-top-3 text-[12px] font-medium text-[var(--color-accent-gold-text)]"
                 : "top-6 text-[16px] text-[var(--color-text-tertiary)] peer-placeholder-shown:top-6 peer-placeholder-shown:text-[16px]"
             )}
           >
@@ -179,7 +179,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ onSubmit }) => {
 
         <motion.div variants={itemVariants} className="pt-6 flex flex-col items-center gap-4">
           {/* Trust badges */}
-          <div className="flex flex-wrap justify-center gap-4 text-[9px] font-bold uppercase tracking-widest text-[var(--color-text-tertiary)]">
+          <div className="flex flex-wrap justify-center gap-4 text-xs font-bold uppercase tracking-widest text-[var(--color-text-tertiary)]">
             {["🔒 Your information is private and never shared", "✋ Handmade in Toronto", "🌱 Eco-Friendly Materials"].map((b) => (
               <span key={b}>{b}</span>
             ))}

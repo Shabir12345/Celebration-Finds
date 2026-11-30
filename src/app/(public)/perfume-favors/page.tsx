@@ -1,0 +1,216 @@
+import { Suspense } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { FAQSection } from "@/components/ui/FAQSection";
+import { DESIGNS, FAVORS, PERFUME_PACKS } from "@/lib/catalog";
+import { faqJsonLd } from "@/lib/faq";
+import { absoluteUrl } from "@/lib/site";
+import KeyedOrderForm from "./KeyedOrderForm";
+
+// Landing page for the perfume favor: the page Google Ads and the Merchant
+// Center feed point to. Everything a buyer needs is on one page: price per
+// piece, plain vs. name-on-bottle, minimum, volume pricing and the order form.
+
+const perfume = FAVORS[0];
+const vinylPrice = perfume.fromPrice + 1;
+const gallery = DESIGNS.filter((d) => d.favor === "perfume").slice(0, 8);
+
+export const metadata: Metadata = {
+  title: { absolute: "Personalized Perfume Favors from $5.50 | Celebration Finds" },
+  description: `Custom perfume bottle favors with your names and date, from $${perfume.fromPrice.toFixed(2)} each (min ${perfume.minQuantity}). Add the name on the bottle for $${vinylPrice.toFixed(2)}. Free design proof in 24 hours.`,
+  alternates: { canonical: "/perfume-favors" },
+  openGraph: {
+    title: "Personalized Perfume Favors | Celebration Finds",
+    description: "Keepsake perfume favors on a custom card. Free design proof in 24 hours.",
+    url: absoluteUrl("/perfume-favors"),
+    images: [{ url: perfume.image.src, width: perfume.image.width, height: perfume.image.height, alt: perfume.image.alt }],
+  },
+};
+
+const FAQ = [
+  {
+    question: "How much are perfume favors?",
+    answer: `$${perfume.fromPrice.toFixed(2)} each with a custom printed card, or $${vinylPrice.toFixed(2)} each with the name written on the bottle in vinyl lettering, for orders of ${perfume.minQuantity} to 100. Orders over 100 get volume pricing.`,
+  },
+  {
+    question: "What is the minimum order?",
+    answer: `${perfume.minQuantity} perfume favors. Most customers order 50 to 150 for weddings and 25 to 60 for showers.`,
+  },
+  {
+    question: "Do I pay before I see my design?",
+    answer: "No. We send a free design proof within 24 hours. A 50% deposit confirms your order once you love it, and the balance is due at pick-up or before shipping.",
+  },
+  {
+    question: "Which events are perfume favors good for?",
+    answer: "Weddings, Nikah and engagement parties, bridal and baby showers, bachelorettes, birthdays and Eid. The card can carry names, a date, a thank-you line or a short verse.",
+  },
+  {
+    question: "How long does it take and do you ship?",
+    answer: "Two to three weeks is ideal. Pick up is free in the GTA and we ship across Ontario and Canada.",
+  },
+];
+
+export default function PerfumeFavorsPage() {
+  const productLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: perfume.name,
+    description: perfume.description,
+    image: gallery.map((d) => d.image.src),
+    brand: { "@type": "Brand", name: "Celebration Finds" },
+    category: "Party favors",
+    offers: PERFUME_PACKS.map((p) => ({
+      "@type": "Offer",
+      name: p.title,
+      sku: `cf-perfume-${p.id}`,
+      priceCurrency: "CAD",
+      price: p.total.toFixed(2),
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+      url: absoluteUrl(`/perfume-favors?pack=${p.id}`),
+      eligibleQuantity: { "@type": "QuantitativeValue", value: p.qty, unitText: "favors" },
+    })),
+  };
+
+  const plain = PERFUME_PACKS.filter((p) => !p.vinyl);
+  const vinyl = PERFUME_PACKS.filter((p) => p.vinyl);
+
+  return (
+    <div className="bg-[var(--color-bg-primary)]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ)) }} />
+
+      {/* Hero */}
+      <section className="pt-28 md:pt-36 pb-12 px-4 md:px-6 max-w-[1200px] mx-auto">
+        <Breadcrumb items={[{ label: "Shop", href: "/shop" }, { label: "Perfume Favors" }]} />
+        <div className="mt-6 grid lg:grid-cols-2 gap-10 items-center">
+          <div className="space-y-6">
+            <h1 className="font-serif text-4xl md:text-6xl text-[var(--color-text-primary)] tracking-tight leading-[1.05]">
+              Personalized perfume favors
+            </h1>
+            <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed">
+              A keepsake glass perfume bottle, tied with ribbon on a card printed with your names and date. Handmade in
+              the GTA for weddings, showers and every celebration.
+            </p>
+            <div className="grid grid-cols-2 gap-3 max-w-md">
+              <div className="rounded-xl bg-white border border-[var(--color-border-subtle)] p-4">
+                <p className="text-sm text-[var(--color-text-secondary)]">Printed card</p>
+                <p className="font-serif text-3xl text-[var(--color-text-primary)]">${perfume.fromPrice.toFixed(2)}</p>
+                <p className="text-sm text-[var(--color-text-secondary)]">per favor</p>
+              </div>
+              <div className="rounded-xl bg-white border-2 border-[var(--color-accent-emerald)] p-4">
+                <p className="text-sm text-[var(--color-text-secondary)]">+ Name on bottle</p>
+                <p className="font-serif text-3xl text-[var(--color-text-primary)]">${vinylPrice.toFixed(2)}</p>
+                <p className="text-sm text-[var(--color-text-secondary)]">per favor</p>
+              </div>
+            </div>
+            <p className="text-sm text-[var(--color-text-secondary)]">
+              Minimum {perfume.minQuantity} · Free design proof in 24 hours · No payment until you approve
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a href="#order" className="inline-flex justify-center rounded-full bg-[var(--color-accent-emerald)] text-white font-semibold px-8 py-4 hover:opacity-90">
+                Get my free design proof
+              </a>
+              <a href="#pricing" className="inline-flex justify-center rounded-full border border-[var(--color-text-primary)] text-[var(--color-text-primary)] font-semibold px-8 py-4 hover:bg-white">
+                See pack prices
+              </a>
+            </div>
+          </div>
+          <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[var(--color-bg-tertiary)]">
+            <Image src={perfume.image.src} alt={perfume.image.alt} fill priority fetchPriority="high" sizes="(max-width: 1024px) 100vw, 560px" className="object-cover" />
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="py-16 px-4 md:px-6 bg-white border-y border-[var(--color-border-subtle)] scroll-mt-24">
+        <div className="max-w-[1000px] mx-auto">
+          <h2 className="font-serif text-3xl md:text-4xl text-[var(--color-text-primary)] mb-2">Pack prices</h2>
+          <p className="text-[var(--color-text-secondary)] mb-8">
+            Any quantity from {perfume.minQuantity} works. These are our most popular sizes. Prices in CAD.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-sm sm:text-base">
+              <caption className="sr-only">Perfume favor pack prices</caption>
+              <thead>
+                <tr className="border-b border-[var(--color-border-subtle)]">
+                  <th scope="col" className="py-3 pr-4 font-semibold">Pack</th>
+                  <th scope="col" className="py-3 pr-4 font-semibold">Printed card</th>
+                  <th scope="col" className="py-3 pr-4 font-semibold">+ Name on bottle</th>
+                </tr>
+              </thead>
+              <tbody>
+                {plain.map((p, i) => (
+                  <tr key={p.id} className="border-b border-[var(--color-border-subtle)]">
+                    <th scope="row" className="py-4 pr-3 font-semibold">{p.qty} favors</th>
+                    <td className="py-4 pr-3">
+                      <Link href={`/perfume-favors?pack=${p.id}#order`} className="text-[var(--color-accent-emerald)] font-semibold underline underline-offset-4">
+                        ${p.total.toFixed(2)}
+                      </Link>
+                      <span className="block text-sm text-[var(--color-text-secondary)]">${p.unit.toFixed(2)} each</span>
+                    </td>
+                    <td className="py-4 pr-3">
+                      <Link href={`/perfume-favors?pack=${vinyl[i].id}#order`} className="text-[var(--color-accent-emerald)] font-semibold underline underline-offset-4">
+                        ${vinyl[i].total.toFixed(2)}
+                      </Link>
+                      <span className="block text-sm text-[var(--color-text-secondary)]">${vinyl[i].unit.toFixed(2)} each</span>
+                    </td>
+                  </tr>
+                ))}
+                <tr>
+                  <th scope="row" className="py-4 pr-3 font-semibold">101–199 favors</th>
+                  <td className="py-4 pr-3" colSpan={2}>5% off per favor</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-4 pr-3 font-semibold">200+ favors</th>
+                  <td className="py-4 pr-3" colSpan={2}>10% off per favor</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul className="mt-8 grid sm:grid-cols-2 gap-2 text-[var(--color-text-secondary)]">
+            {perfume.includes.map((x) => (
+              <li key={x}>✓ {x}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section className="py-16 px-4 md:px-6 max-w-[1200px] mx-auto" aria-labelledby="designs">
+        <h2 id="designs" className="font-serif text-3xl md:text-4xl text-[var(--color-text-primary)] mb-2">Designs we&apos;ve made</h2>
+        <p className="text-[var(--color-text-secondary)] mb-8">Pick one in the form below and we&apos;ll recreate it with your names and colours.</p>
+        <ul className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {gallery.map((d) => (
+            <li key={d.id} className="relative aspect-square rounded-xl overflow-hidden bg-[var(--color-bg-secondary)]">
+              <Image src={d.image.src} alt={d.image.alt} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover" />
+              <span className="absolute bottom-0 inset-x-0 bg-black/60 text-white text-sm px-3 py-1.5">{d.occasion}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Order form */}
+      <section id="order" className="py-16 px-4 md:px-6 bg-[var(--color-bg-secondary)] scroll-mt-24">
+        <div className="max-w-[1200px] mx-auto">
+          <h2 className="font-serif text-3xl md:text-4xl text-[var(--color-text-primary)] mb-2">Order your perfume favors</h2>
+          <p className="text-[var(--color-text-secondary)] mb-10">Takes about 2 minutes. You&apos;ll get a free design proof within 24 hours.</p>
+          <Suspense fallback={<div className="min-h-[900px]" aria-hidden="true" />}>
+            <KeyedOrderForm />
+          </Suspense>
+        </div>
+      </section>
+
+      <section className="py-16 px-4 md:px-6 max-w-[1000px] mx-auto">
+        <FAQSection title="Perfume favor questions" items={FAQ} />
+        <p className="text-center mt-8 text-[var(--color-text-secondary)]">
+          Looking for something else? See our{" "}
+          <Link href="/order?favor=chocolate" className="underline text-[var(--color-accent-emerald)]">chocolate</Link> and{" "}
+          <Link href="/order?favor=candle" className="underline text-[var(--color-accent-emerald)]">candle</Link> favors.
+        </p>
+      </section>
+    </div>
+  );
+}

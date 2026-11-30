@@ -9,7 +9,7 @@ export default function RootLoading() {
         <h2 className="font-serif text-2xl font-bold text-accent tracking-tighter">
           Celebration<span className="text-primary italic font-medium">Finds</span>
         </h2>
-        <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">Curating Moments...</p>
+        <p className="text-xs font-bold uppercase tracking-[0.3em] text-slate-600">Curating Moments...</p>
       </div>
     </div>
   );

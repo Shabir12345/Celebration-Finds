@@ -1,9 +1,48 @@
 "use server";
 
-import { stripe } from "@/lib/stripe";
+import { getStripe } from "@/lib/stripe";
 import { CartItem } from "@/hooks/useCart";
 import { describeForStripe } from "@/lib/builder/cart";
 import { headers } from "next/headers";
+import { client } from "@/lib/sanity";
+import { resolveSchema } from "@/lib/builder/resolveSchema";
+import { computePrice, resolveAddons } from "@/lib/builder/pricing";
+import { getPreset } from "@/lib/builder/presets";
+import type { BuilderValues, ProductType } from "@/lib/builder/types";
+
+type PricedProduct = { basePrice?: number; minQuantity?: number; pricingTiers?: { minQty: number; discountPct: number }[] } | null;
+
+async function loadProduct(productId: string): Promise<PricedProduct> {
+  if (!productId || productId.includes(" ")) return null;
+  try {
+    return await client.fetch(
+      `*[_type == "product" && _id == $id][0]{ "basePrice": priceBase, minQuantity, "pricingTiers": pricingTiers[]{ minQty, discountPct } }`,
+      { id: productId },
+    );
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Price a cart line on the server. The browser's price is never trusted: it is
+ * recomputed from the CMS product (or the preset) plus the selected add-ons.
+ */
+async function priceLine(item: CartItem) {
+  const productType = (item.customizations?.productType as ProductType | undefined) ?? "perfume_roller";
+  const product = await loadProduct(item.productId);
+  const schema = resolveSchema({
+    productType,
+    basePrice: product?.basePrice ?? undefined,
+    minQuantity: product?.minQuantity ?? undefined,
+    pricingTiers: product?.pricingTiers ?? undefined,
+  });
+  const quantity = Math.max(schema.minQuantity, Math.floor(Number(item.quantity) || 0));
+  const fields = getPreset(productType).steps.flatMap((s) => s.fields);
+  const addons = resolveAddons(fields, (item.customizations ?? {}) as BuilderValues, quantity);
+  const price = computePrice(schema.basePrice, quantity, schema.pricingTiers, addons);
+  return { quantity, unitAmount: Math.round((price.total / price.quantity) * 100) };
+}
 
 export async function createCheckoutSession(items: CartItem[]) {
   try {
@@ -13,37 +52,40 @@ export async function createCheckoutSession(items: CartItem[]) {
       throw new Error("Cart is empty");
     }
 
-    const line_items = items.map((item) => {
-      const description = describeForStripe(item.customizations) || "Custom favor";
-      // Stripe caps product descriptions at 500 chars
-      const safeDescription = description.slice(0, 500);
-      return {
-        price_data: {
-          currency: "usd",
-          product_data: {
-            name: item.productName,
-            images: item.image ? [item.image] : undefined,
-            description: safeDescription,
-            metadata: {
-              productId: item.productId,
-              customizations: JSON.stringify(item.customizations).slice(0, 500),
+    const line_items = await Promise.all(
+      items.map(async (item) => {
+        const description = describeForStripe(item.customizations) || "Custom favor";
+        const { quantity, unitAmount } = await priceLine(item);
+        return {
+          price_data: {
+            currency: "cad",
+            product_data: {
+              name: item.productName,
+              images: item.image && item.image.startsWith("https://") ? [item.image] : undefined,
+              // Stripe caps product descriptions at 500 chars
+              description: description.slice(0, 500),
+              metadata: {
+                productId: item.productId,
+                customizations: JSON.stringify(item.customizations).slice(0, 500),
+              },
             },
+            unit_amount: unitAmount,
           },
-          unit_amount: Math.round((item.price || 0) * 100),
-        },
-        quantity: item.quantity,
-      };
-    });
+          quantity,
+        };
+      }),
+    );
 
-    const session = await stripe.checkout.sessions.create({
+    const session = await getStripe().checkout.sessions.create({
       payment_method_types: ["card"],
       line_items,
       mode: "payment",
       success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/cart`,
+      cancel_url: `${origin}/shop`,
       shipping_address_collection: {
-        allowed_countries: ["US", "CA", "GB"], // Expand as needed
+        allowed_countries: ["CA", "US"],
       },
+      phone_number_collection: { enabled: true },
       metadata: {
         orderType: "custom_gift",
       },

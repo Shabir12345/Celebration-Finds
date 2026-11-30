@@ -72,7 +72,7 @@ export default function EventDetailModal({ event, onClose }: EventDetailModalPro
                 <span className="px-3 py-1 bg-secondary/10 text-secondary text-[8px] font-bold uppercase tracking-[0.2em] rounded-full">
                   Design Case Study
                 </span>
-                <p className="text-[9px] font-bold uppercase tracking-[0.35em] text-slate-400">
+                <p className="text-xs font-bold uppercase tracking-[0.35em] text-slate-600">
                   {DESIGN_CATEGORY_LABELS[event.category]} · {event.date && new Date(event.date).getFullYear()}
                 </p>
               </div>
@@ -85,7 +85,7 @@ export default function EventDetailModal({ event, onClose }: EventDetailModalPro
               {/* Description */}
               {event.description && (
                 <div className="space-y-4">
-                   <p className="text-[10px] font-bold uppercase tracking-widest text-slate-300">The Concept</p>
+                   <p className="text-xs font-bold uppercase tracking-widest text-slate-600">The Concept</p>
                    <p className="text-base text-slate-600 leading-relaxed max-w-prose">
                       {event.description}
                    </p>
@@ -105,14 +105,14 @@ export default function EventDetailModal({ event, onClose }: EventDetailModalPro
               {/* Products featured */}
               {event.productsUsed && event.productsUsed.length > 0 && (
                 <div className="space-y-4">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                  <p className="text-xs font-bold uppercase tracking-widest text-slate-600">
                     Artisanal Units
                   </p>
                   <div className="flex flex-wrap gap-3">
                     {event.productsUsed.map((product) => (
                       <span
                         key={product}
-                        className="px-4 py-2 bg-slate-50 border border-slate-100 text-[10px] font-bold uppercase tracking-widest text-slate-500"
+                        className="px-4 py-2 bg-slate-50 border border-slate-100 text-xs font-bold uppercase tracking-widest text-slate-500"
                       >
                         {product}
                       </span>
@@ -125,7 +125,7 @@ export default function EventDetailModal({ event, onClose }: EventDetailModalPro
               <div className="pt-6">
                 <a
                   href="/wholesale"
-                  className="inline-flex items-center gap-4 px-10 py-5 bg-accent text-white text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-primary transition-all shadow-xl hover:-translate-y-1 group"
+                  className="inline-flex items-center gap-4 px-10 py-5 bg-accent text-white text-xs font-bold uppercase tracking-[0.2em] hover:bg-primary transition-all shadow-xl hover:-translate-y-1 group"
                 >
                   Inquire About Custom Design
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

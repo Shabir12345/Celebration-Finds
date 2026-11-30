@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "Our Story | Celebration Finds",
+  title: "Our Story: Handmade Favors in the GTA",
   description: "Celebration Finds is a Toronto-based, female-founded studio crafting handmade custom party favors and luxury gifts for life's most meaningful moments.",
   alternates: { canonical: "/about" },
 };
@@ -52,12 +52,12 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-slate-900/60 to-slate-900/90" />
         <div className="relative z-10 container mx-auto px-4 md:px-6 flex flex-col items-center text-center space-y-8 max-w-4xl">
           <Breadcrumb items={[{ label: "Our Story" }]} light />
-          <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold)]">Our Story</p>
+          <p className="text-xs font-bold uppercase tracking-[0.4em] text-[#E5C765]">Our Story</p>
           <h1 className="font-serif text-5xl md:text-8xl font-bold tracking-tighter leading-none">
             Made With Love,{" "}
-            <span className="italic font-light text-[var(--color-accent-gold)]">One Favor at a Time.</span>
+            <span className="italic font-light text-[#E5C765]">One Favor at a Time.</span>
           </h1>
-          <p className="font-sans text-sm md:text-lg text-slate-300 max-w-2xl font-light tracking-wide leading-relaxed">
+          <p className="font-sans text-sm md:text-lg text-slate-600 max-w-2xl font-light tracking-wide leading-relaxed">
             Khatira couldn&apos;t find beautiful custom favors in Toronto. So she made them herself. Now she makes them for everyone.
           </p>
         </div>
@@ -83,9 +83,9 @@ export default function AboutPage() {
           {/* Story text */}
           <div className="space-y-8">
             <div className="space-y-3">
-              <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold)]">The Beginning</p>
+              <p className="text-xs font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold-text)]">The Beginning</p>
               <h2 className="font-serif text-4xl font-bold text-slate-800 tracking-tight leading-tight">
-                Born From a Problem <span className="italic text-[var(--color-accent-gold)]">We Lived Ourselves.</span>
+                Born From a Problem <span className="italic text-[var(--color-accent-gold-text)]">We Lived Ourselves.</span>
               </h2>
             </div>
 
@@ -105,22 +105,22 @@ export default function AboutPage() {
             </div>
 
             <div className="pt-2">
-              <p className="font-serif text-lg italic text-[var(--color-accent-gold)]">
+              <p className="font-serif text-lg italic text-[var(--color-accent-gold-text)]">
                 &ldquo;I went looking for something beautiful and couldn&apos;t find it anywhere in Canada. So I made it myself. Now I make it for everyone.&rdquo;
               </p>
-              <p className="text-sm text-slate-400 font-medium mt-2">— Khatira Noori, Founder & Lead Designer</p>
+              <p className="text-sm text-slate-600 font-medium mt-2">— Khatira Noori, Founder & Lead Designer</p>
             </div>
 
             <div className="flex gap-6 pt-6 border-t border-slate-100">
               <Link
                 href="/shop"
-                className="px-8 py-4 bg-slate-900 text-white font-bold uppercase tracking-widest text-[10px] hover:bg-[var(--color-accent-gold)] transition-all"
+                className="px-8 py-4 bg-slate-900 text-white font-bold uppercase tracking-widest text-xs hover:bg-[var(--color-accent-gold)] transition-all"
               >
                 Shop the Collection
               </Link>
               <Link
                 href="/wholesale"
-                className="px-8 py-4 border border-slate-200 text-slate-700 font-bold uppercase tracking-widest text-[10px] hover:border-slate-900 transition-all"
+                className="px-8 py-4 border border-slate-200 text-slate-700 font-bold uppercase tracking-widest text-xs hover:border-slate-900 transition-all"
               >
                 Partner With Us
               </Link>
@@ -133,14 +133,14 @@ export default function AboutPage() {
       <section className="py-32 bg-slate-50 border-y border-slate-100">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-20">
-            <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold)] mb-4">Simple by Design</p>
+            <p className="text-xs font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold-text)] mb-4">Simple by Design</p>
             <h2 className="font-serif text-4xl md:text-6xl font-bold text-slate-800 tracking-tighter">Your Custom Favor Journey</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
             {PROCESS_STEPS.map((step) => (
               <div key={step.num} className="space-y-5 text-center md:text-left">
-                <div className="font-serif text-5xl font-bold text-slate-100 leading-none">{step.num}</div>
+                <div className="font-serif text-5xl font-bold text-slate-600 leading-none">{step.num}</div>
                 <h3 className="font-serif text-xl font-bold text-slate-800">{step.title}</h3>
                 <p className="text-sm text-slate-500 leading-relaxed font-medium">{step.body}</p>
               </div>
@@ -150,7 +150,7 @@ export default function AboutPage() {
           <div className="text-center mt-16">
             <Link
               href="/shop"
-              className="inline-block px-12 py-5 bg-slate-900 text-white font-bold uppercase tracking-widest text-[10px] hover:bg-[var(--color-accent-gold)] transition-all shadow-xl"
+              className="inline-block px-12 py-5 bg-slate-900 text-white font-bold uppercase tracking-widest text-xs hover:bg-[var(--color-accent-gold)] transition-all shadow-xl"
             >
               Start Personalizing →
             </Link>
@@ -161,7 +161,7 @@ export default function AboutPage() {
       {/* ── Section 4: Our Values ────────────────────────────────────── */}
       <section className="py-32 container mx-auto px-4 md:px-6">
         <div className="text-center mb-20">
-          <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold)] mb-4">What We Stand For</p>
+          <p className="text-xs font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold-text)] mb-4">What We Stand For</p>
           <h2 className="font-serif text-4xl md:text-5xl font-bold text-slate-800 tracking-tighter">Our Values</h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -178,21 +178,21 @@ export default function AboutPage() {
       {/* ── Section 5: CTA ──────────────────────────────────────────── */}
       <section className="py-32 bg-slate-900 text-white text-center">
         <div className="container mx-auto px-4 md:px-6 space-y-8 max-w-2xl">
-          <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold)]">Let&apos;s Create Together</p>
+          <p className="text-xs font-bold uppercase tracking-[0.4em] text-[#E5C765]">Let&apos;s Create Together</p>
           <h2 className="font-serif text-4xl md:text-6xl font-bold tracking-tighter">
             Ready to create something{" "}
-            <span className="italic font-light text-[var(--color-accent-gold)]">beautiful?</span>
+            <span className="italic font-light text-[#E5C765]">beautiful?</span>
           </h2>
           <div className="flex flex-col sm:flex-row gap-6 justify-center pt-4">
             <Link
               href="/shop"
-              className="px-12 py-5 bg-[var(--color-accent-gold)] text-white font-bold uppercase tracking-widest text-[10px] hover:bg-[var(--color-accent-gold)]/90 transition-all shadow-2xl"
+              className="px-12 py-5 bg-[var(--color-accent-gold-text)] text-white font-bold uppercase tracking-widest text-xs hover:bg-[var(--color-accent-gold)]/90 transition-all shadow-2xl"
             >
               Start Your Order
             </Link>
             <Link
               href="/#inquiry"
-              className="px-12 py-5 border border-white/20 text-white font-bold uppercase tracking-widest text-[10px] hover:border-white/60 transition-all"
+              className="px-12 py-5 border border-white/20 text-white font-bold uppercase tracking-widest text-xs hover:border-white/60 transition-all"
             >
               Get in Touch
             </Link>

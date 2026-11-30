@@ -95,10 +95,10 @@ export default function LookbookClientGrid({ entries }: LookbookClientGridProps)
             key={type}
             onClick={() => setActiveCategory(type)}
             className={cn(
-              "text-[10px] font-bold uppercase tracking-widest pb-0.5 transition-all outline-none",
+              "text-xs font-bold uppercase tracking-widest pb-0.5 transition-all outline-none",
               activeCategory === type
                 ? "text-accent border-b-2 border-accent"
-                : "text-slate-400 hover:text-slate-700 hover:border-b-2 hover:border-slate-200"
+                : "text-slate-600 hover:text-slate-700 hover:border-b-2 hover:border-slate-200"
             )}
           >
             {DESIGN_CATEGORY_LABELS[type]}
@@ -127,7 +127,7 @@ export default function LookbookClientGrid({ entries }: LookbookClientGridProps)
             </p>
             <button
               onClick={() => setActiveCategory("all")}
-              className="text-[10px] font-bold uppercase tracking-widest text-accent hover:underline"
+              className="text-xs font-bold uppercase tracking-widest text-accent hover:underline"
             >
               Show All Designs
             </button>

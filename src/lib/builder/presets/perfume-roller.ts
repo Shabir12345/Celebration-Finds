@@ -11,11 +11,12 @@ export const perfumeRollerPreset: ProductTypePreset = {
   tagline: "A keepsake bottle of fragrance, finished by hand.",
   defaultBasePrice: 5.5,
   defaultMinQuantity: 25,
+  // Owner pricing (Nov 2026): $5.50 each, $6.50 with vinyl writing, for up to
+  // 100 pieces. Volume discount only above 100.
   pricingTiers: [
     { minQty: 25,  discountPct: 0 },
-    { minQty: 50,  discountPct: 5 },
-    { minQty: 100, discountPct: 10 },
-    { minQty: 200, discountPct: 15 },
+    { minQty: 101, discountPct: 5 },
+    { minQty: 200, discountPct: 10 },
   ],
   steps: [
     {

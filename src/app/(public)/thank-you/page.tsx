@@ -25,7 +25,7 @@ export default function ThankYouPage() {
         {/* Confirmation */}
         <div className="space-y-6">
           <div className="w-20 h-20 bg-[var(--color-brand-blush)] rounded-full flex items-center justify-center mx-auto">
-            <CheckCircle2 className="w-10 h-10 text-[var(--color-accent-gold)]" />
+            <CheckCircle2 className="w-10 h-10 text-[var(--color-accent-gold-text)]" />
           </div>
           <div className="space-y-3">
             <h1 className="font-serif text-4xl md:text-5xl font-bold text-[var(--color-text-primary)] tracking-tight">
@@ -56,19 +56,19 @@ export default function ThankYouPage() {
               href={`https://wa.me/?text=${encodeURIComponent("I just ordered custom favors from Celebration Finds — perfect for weddings and events! celebrationfinds.com")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 py-3 px-5 bg-[#25D366] text-white text-[11px] font-bold uppercase tracking-widest rounded-lg text-center hover:brightness-110 transition-all"
+              className="flex-1 py-3 px-5 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest rounded-lg text-center hover:brightness-110 transition-all"
             >
               Share via WhatsApp
             </a>
             <a
               href={`mailto:?subject=${encodeURIComponent("Custom Favors for Your Event")}&body=${encodeURIComponent("I thought of you — Celebration Finds makes beautiful custom party favors: celebrationfinds.com")}`}
-              className="flex-1 py-3 px-5 bg-[var(--color-accent-navy)] text-white text-[11px] font-bold uppercase tracking-widest rounded-lg text-center hover:brightness-110 transition-all"
+              className="flex-1 py-3 px-5 bg-[var(--color-accent-navy)] text-white text-xs font-bold uppercase tracking-widest rounded-lg text-center hover:brightness-110 transition-all"
             >
               Send via Email
             </a>
             <button
               onClick={handleCopy}
-              className="flex-1 py-3 px-5 border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] text-[11px] font-bold uppercase tracking-widest rounded-lg flex items-center justify-center gap-2 hover:border-[var(--color-accent-gold)] transition-all"
+              className="flex-1 py-3 px-5 border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] text-xs font-bold uppercase tracking-widest rounded-lg flex items-center justify-center gap-2 hover:border-[var(--color-accent-gold)] transition-all"
             >
               {copied ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
               {copied ? "Copied!" : "Copy Link"}
@@ -78,19 +78,19 @@ export default function ThankYouPage() {
 
         {/* Explore While You Wait */}
         <div className="w-full space-y-4">
-          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--color-text-tertiary)]">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-[var(--color-text-tertiary)]">
             Explore While You Wait
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Link
               href="/shop"
-              className="py-5 px-8 border border-[var(--color-border-subtle)] rounded-xl text-[var(--color-text-primary)] font-serif text-lg font-bold hover:border-[var(--color-accent-gold)] hover:text-[var(--color-accent-gold)] transition-all text-center"
+              className="py-5 px-8 border border-[var(--color-border-subtle)] rounded-xl text-[var(--color-text-primary)] font-serif text-lg font-bold hover:border-[var(--color-accent-gold)] hover:text-[var(--color-accent-gold-text)] transition-all text-center"
             >
               Browse Our Shop →
             </Link>
             <Link
               href="/portfolio"
-              className="py-5 px-8 border border-[var(--color-border-subtle)] rounded-xl text-[var(--color-text-primary)] font-serif text-lg font-bold hover:border-[var(--color-accent-gold)] hover:text-[var(--color-accent-gold)] transition-all text-center"
+              className="py-5 px-8 border border-[var(--color-border-subtle)] rounded-xl text-[var(--color-text-primary)] font-serif text-lg font-bold hover:border-[var(--color-accent-gold)] hover:text-[var(--color-accent-gold-text)] transition-all text-center"
             >
               View the Lookbook →
             </Link>

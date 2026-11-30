@@ -51,13 +51,13 @@ export default function WholesalePage() {
                   className="max-w-4xl mx-auto space-y-8"
               >
                   <div className="space-y-4">
-                      <h2 className="text-secondary font-sans text-xs md:text-sm font-bold uppercase tracking-[0.3em] drop-shadow-md">
+                      <p className="text-secondary font-sans text-xs md:text-sm font-bold uppercase tracking-[0.3em] drop-shadow-md">
                           Partnerships & Wholesale
-                      </h2>
+                      </p>
                       <h1 className="text-4xl md:text-7xl font-serif font-bold text-white tracking-tight leading-tight">
                           Give Your Clients <span className="italic text-secondary">the Best</span>
                       </h1>
-                      <p className="text-slate-300 font-sans text-sm md:text-lg max-w-2xl mx-auto font-medium tracking-wide leading-relaxed">
+                      <p className="text-slate-600 font-sans text-sm md:text-lg max-w-2xl mx-auto font-medium tracking-wide leading-relaxed">
                           Partner with Celebration Finds to bring beautiful, custom luxury to your corporate events, big weddings, and VIP gifting.
                       </p>
                   </div>
@@ -82,7 +82,7 @@ export default function WholesalePage() {
                               <div className="w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center text-accent group-hover:bg-primary group-hover:text-white transition-all duration-300 transform group-hover:-translate-y-2 group-hover:shadow-xl">
                                   <Icon className="w-6 h-6" />
                               </div>
-                              <h3 className="font-serif text-xl font-bold text-accent tracking-tight">{prop.title}</h3>
+                              <h2 className="font-serif text-xl font-bold text-accent tracking-tight">{prop.title}</h2>
                               <p className="text-slate-500 text-sm font-medium tracking-wide leading-relaxed">{prop.description}</p>
                           </motion.div>
                       );
@@ -113,17 +113,17 @@ export default function WholesalePage() {
                               { t: "Step 4: Safe Arrival", d: "We ship your insured gifts directly to your venue so you have zero stress." }
                           ].map((step, idx) => (
                               <div key={idx} className="flex space-x-6 items-start group">
-                                  <span className="font-serif text-2xl font-bold text-slate-200 group-hover:text-primary transition-colors italic">0{idx + 1}</span>
+                                  <span className="font-serif text-2xl font-bold text-slate-600 group-hover:text-primary transition-colors italic">0{idx + 1}</span>
                                   <div className="space-y-1">
-                                      <h4 className="font-serif text-lg font-bold text-accent tracking-tight">{step.t}</h4>
-                                      <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">{step.d}</p>
+                                      <h3 className="font-serif text-lg font-bold text-accent tracking-tight">{step.t}</h3>
+                                      <p className="text-xs font-bold uppercase tracking-widest text-slate-600">{step.d}</p>
                                   </div>
                               </div>
                           ))}
                       </div>
 
                       <div className="p-8 bg-white border border-slate-100 shadow-sm space-y-2">
-                           <p className="text-[10px] font-bold uppercase tracking-widest text-primary">Need a rapid quote?</p>
+                           <p className="text-xs font-bold uppercase tracking-widest text-primary">Need a rapid quote?</p>
                            <p className="font-serif text-lg font-bold text-accent tracking-tight underline">wholesale@celebrationfinds.com</p>
                       </div>
                   </div>
