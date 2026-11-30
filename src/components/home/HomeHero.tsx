@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FAVORS, getDesign } from "@/lib/catalog";
+import { PERFUME_RANGE } from "@/lib/perfume-pricing";
 
 // Server-rendered hero: no animation library, real product photos, plain links.
 // The headline paints immediately, which keeps LCP fast on phones.
@@ -20,8 +21,8 @@ export default function HomeHero() {
           </h1>
           <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed max-w-xl">
             A keepsake perfume bottle on a card printed with your names and date, made by hand for weddings, showers
-            and every celebration. ${main.fromPrice.toFixed(2)} each, or ${(main.fromPrice + 1).toFixed(2)} with the name
-            on the bottle. Free design proof in 24 hours.
+            and every celebration. {PERFUME_RANGE} each, with or without the name on the bottle. The more you order, the less
+            each costs. Free design proof in 24 hours.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <Link

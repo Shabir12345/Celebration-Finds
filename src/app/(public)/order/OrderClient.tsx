@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
+import { PERFUME_TIERS } from "@/lib/perfume-pricing";
 import { DESIGNS, FAVORS, ORDER_COLOURS, ORDER_OCCASIONS, estimate, getDesign, getFavor, type FavorId } from "@/lib/catalog";
 
 const money = (n: number) => `$${n.toFixed(2)}`;
@@ -146,7 +147,7 @@ export default function OrderClient({ lockedFavor }: Props = {}) {
                   <div className="p-4">
                     <p className="font-semibold text-[var(--color-text-primary)]">{f.shortName}</p>
                     <p className="text-sm text-[var(--color-text-secondary)]">
-                      from {money(f.fromPrice)} each · min {f.minQuantity}
+                      {f.id === "perfume" ? `${money(PERFUME_TIERS[PERFUME_TIERS.length - 1].plain)}–${money(PERFUME_TIERS[0].vinyl)}` : `from ${money(f.fromPrice)}`} each · min {f.minQuantity}
                     </p>
                   </div>
                 </label>
@@ -251,8 +252,8 @@ export default function OrderClient({ lockedFavor }: Props = {}) {
               <p className={label} id="finish-label">Finish</p>
               <div className="grid sm:grid-cols-2 gap-3" role="radiogroup" aria-labelledby="finish-label">
                 {[
-                  { v: false, title: "Printed card", sub: `${money(favor.fromPrice)} each` },
-                  { v: true, title: "Card + name on the bottle", sub: `${money(favor.fromPrice + 1)} each (vinyl lettering)` },
+                  { v: true, title: "Personalized", sub: `Name on the bottle in vinyl · ${money(estimate(favor, quantity, true).unit)} each` },
+                  { v: false, title: "Plain", sub: `Printed card only · ${money(estimate(favor, quantity, false).unit)} each` },
                 ].map((o) => (
                   <label
                     key={o.title}
@@ -298,7 +299,9 @@ export default function OrderClient({ lockedFavor }: Props = {}) {
               />
               {est.next && (
                 <p className="text-xs text-[var(--color-text-secondary)] mt-1.5">
-                  Order {est.next.minQty}+ to save {est.next.discountPct}%.
+                  {est.nextUnit !== undefined
+                    ? `Order ${est.next.minQty}+ and pay ${money(est.nextUnit)} each.`
+                    : `Order ${est.next.minQty}+ to save ${Math.round(est.next.discountPct)}%.`}
                 </p>
               )}
             </div>
@@ -349,9 +352,20 @@ export default function OrderClient({ lockedFavor }: Props = {}) {
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between"><dt className="text-[var(--color-text-secondary)]">Favor</dt><dd className="text-right">{favor.shortName}</dd></div>
           <div className="flex justify-between"><dt className="text-[var(--color-text-secondary)]">Quantity</dt><dd>{est.qty}</dd></div>
-          <div className="flex justify-between"><dt className="text-[var(--color-text-secondary)]">Per favor</dt><dd>{money(est.unit)}{est.discountPct ? ` (−${est.discountPct}%)` : ""}</dd></div>
-          <div className="flex justify-between border-t border-[var(--color-border-subtle)] pt-3 text-base font-semibold"><dt>Estimated total</dt><dd>{money(est.total)} CAD</dd></div>
-          <div className="flex justify-between text-[var(--color-text-secondary)]"><dt>Deposit to confirm (50%)</dt><dd>{money(est.deposit)}</dd></div>
+          {est.quote ? (
+            <div className="border-t border-[var(--color-border-subtle)] pt-3 text-base font-semibold">
+              300+ favors get a custom quote. We&apos;ll send it with your proof.
+            </div>
+          ) : (
+            <>
+              <div className="flex justify-between"><dt className="text-[var(--color-text-secondary)]">Per favor</dt><dd>{money(est.unit)}</dd></div>
+              <div className="flex justify-between border-t border-[var(--color-border-subtle)] pt-3 text-base font-semibold"><dt>Estimated total</dt><dd>{money(est.total)} CAD</dd></div>
+              <div className="flex justify-between text-[var(--color-text-secondary)]"><dt>Deposit to confirm (50%)</dt><dd>{money(est.deposit)}</dd></div>
+            </>
+          )}
+          {est.perk && !est.quote && (
+            <div className="rounded-lg bg-[var(--color-bg-secondary)] px-3 py-2 text-[var(--color-accent-emerald)] font-medium">🎁 Included: {est.perk}</div>
+          )}
         </dl>
         <button
           type="submit"

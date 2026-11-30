@@ -124,8 +124,9 @@ export async function POST(req: NextRequest) {
     ["Colours", colour?.name || "Not given"],
     ["Vinyl name on bottle", favor.id === "perfume" ? (vinyl ? "Yes (+$1.00 each)" : "No") : "N/A"],
     ["Quantity", String(est.qty)],
-    ["Estimate", `$${est.total.toFixed(2)} CAD ($${est.unit.toFixed(2)} each${est.discountPct ? `, ${est.discountPct}% volume discount` : ""})`],
-    ["Deposit (50%)", `$${est.deposit.toFixed(2)} CAD`],
+    ["Estimate", est.quote ? "300+ favors: send a custom quote" : `$${est.total.toFixed(2)} CAD ($${est.unit.toFixed(2)} each)`],
+    ["Deposit (50%)", est.quote ? "With quote" : `$${est.deposit.toFixed(2)} CAD`],
+    ["Included perk", est.perk || "None"],
     ["Delivery", delivery === "ship" ? "Ship to me" : "Pick up in Aurora / GTA"],
     ["Name", name],
     ["Email", email],
@@ -175,7 +176,7 @@ export async function POST(req: NextRequest) {
           <li>You ask for any changes until it is just right.</li>
           <li>A 50% deposit confirms your order. The balance is due at pick-up or before shipping.</li>
         </ol>
-        <p style="line-height:1.7"><strong>Your estimate:</strong> ${est.qty} × ${esc(favor.name)}, about $${est.total.toFixed(2)} CAD.</p>
+        <p style="line-height:1.7"><strong>Your estimate:</strong> ${est.qty} × ${esc(favor.name)}, ${est.quote ? "custom quote to follow" : `about $${est.total.toFixed(2)} CAD`}.${est.perk ? ` Includes: ${esc(est.perk)}.` : ""}</p>
         <p style="font-size:13px;color:#8C8681">Reference: ${referenceId}</p>
         <p style="line-height:1.7">With love,<br><strong>The Celebration Finds team</strong></p>
       </div>

@@ -3,21 +3,17 @@ import { PALETTES } from "../options/colors";
 import { SCENTS } from "../options/scents";
 import { OCCASIONS } from "../options/occasions";
 import { FONTS } from "../options/fonts";
+import { PERFUME_PCT_TIERS, PERFUME_TIERS, PERFUME_VINYL_ADDON } from "../../perfume-pricing";
 
 export const perfumeRollerPreset: ProductTypePreset = {
   productType: "perfume_roller",
   label: "Perfume Roller Favor",
   shortLabel: "Perfume Roller",
   tagline: "A keepsake bottle of fragrance, finished by hand.",
-  defaultBasePrice: 5.5,
-  defaultMinQuantity: 25,
-  // Owner pricing (Nov 2026): $5.50 each, $6.50 with vinyl writing, for up to
-  // 100 pieces. Volume discount only above 100.
-  pricingTiers: [
-    { minQty: 25,  discountPct: 0 },
-    { minQty: 101, discountPct: 5 },
-    { minQty: 200, discountPct: 10 },
-  ],
+  // Owner-approved price list lives in src/lib/perfume-pricing.ts
+  defaultBasePrice: PERFUME_TIERS[0].plain,
+  defaultMinQuantity: PERFUME_TIERS[0].min,
+  pricingTiers: PERFUME_PCT_TIERS,
   steps: [
     {
       id: "occasion",
@@ -113,10 +109,10 @@ export const perfumeRollerPreset: ProductTypePreset = {
           required: false,
           placeholder: "e.g. Emma  ·  2026",
           previewSlot: "vinyl",
-          priceAddon: 1.0,
+          priceAddon: PERFUME_VINYL_ADDON,
           priceAddonLabel: "Vinyl writing",
           validation: { maxLength: 20 },
-          helper: "+$1.00 per bottle · blank = no vinyl",
+          helper: `+$${PERFUME_VINYL_ADDON.toFixed(2)} per bottle · blank = no vinyl`,
         },
       ],
     },

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PERFUME_LOW } from "@/lib/perfume-pricing";
 import Link from "next/link";
 import type { Metadata } from "next";
 import HomeHero from "@/components/home/HomeHero";
@@ -13,7 +14,7 @@ import { ORDER_FAQ, faqJsonLd } from "@/lib/faq";
 export const metadata: Metadata = {
   title: { absolute: "Personalized Perfume Favors & Party Favors | Celebration Finds" },
   description:
-    "Personalized perfume favors from $5.50 for weddings, showers and celebrations. Free design proof in 24 hours. Handmade in the GTA, shipped across Canada.",
+    `Personalized perfume favors from $${PERFUME_LOW.toFixed(2)} for weddings, showers and celebrations. Free design proof in 24 hours. Handmade in the GTA, shipped across Canada.`,
   alternates: { canonical: "/" },
 };
 

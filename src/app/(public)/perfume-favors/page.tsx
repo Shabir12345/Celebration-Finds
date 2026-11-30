@@ -6,6 +6,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { FAQSection } from "@/components/ui/FAQSection";
 import { DESIGNS, FAVORS, PERFUME_PACKS } from "@/lib/catalog";
 import { faqJsonLd } from "@/lib/faq";
+import { PERFUME_HIGH, PERFUME_LOW, PERFUME_QUOTE_FROM, PERFUME_TIERS } from "@/lib/perfume-pricing";
 import { absoluteUrl } from "@/lib/site";
 import KeyedOrderForm from "./KeyedOrderForm";
 
@@ -14,12 +15,14 @@ import KeyedOrderForm from "./KeyedOrderForm";
 // piece, plain vs. name-on-bottle, minimum, volume pricing and the order form.
 
 const perfume = FAVORS[0];
-const vinylPrice = perfume.fromPrice + 1;
+const top = PERFUME_TIERS[0];
+const low = PERFUME_TIERS[PERFUME_TIERS.length - 1];
+const m = (n: number) => `$${n.toFixed(2)}`;
 const gallery = DESIGNS.filter((d) => d.favor === "perfume").slice(0, 8);
 
 export const metadata: Metadata = {
-  title: { absolute: "Personalized Perfume Favors from $5.50 | Celebration Finds" },
-  description: `Custom perfume bottle favors with your names and date, from $${perfume.fromPrice.toFixed(2)} each (min ${perfume.minQuantity}). Add the name on the bottle for $${vinylPrice.toFixed(2)}. Free design proof in 24 hours.`,
+  title: { absolute: `Personalized Perfume Favors from ${m(PERFUME_LOW)} | Celebration Finds` },
+  description: `Custom perfume bottle favors with your names and date, ${m(PERFUME_LOW)}–${m(PERFUME_HIGH)} each (min ${perfume.minQuantity}). The more you order, the less each costs. Free design proof in 24 hours.`,
   alternates: { canonical: "/perfume-favors" },
   openGraph: {
     title: "Personalized Perfume Favors | Celebration Finds",
@@ -32,7 +35,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     question: "How much are perfume favors?",
-    answer: `$${perfume.fromPrice.toFixed(2)} each with a custom printed card, or $${vinylPrice.toFixed(2)} each with the name written on the bottle in vinyl lettering, for orders of ${perfume.minQuantity} to 100. Orders over 100 get volume pricing.`,
+    answer: `For ${top.min} to ${top.max} favors: ${m(top.plain)} each with a printed card, or ${m(top.vinyl)} with the name on the bottle in vinyl lettering. The price drops as you order more, down to ${m(low.plain)} (or ${m(low.vinyl)}) at ${low.min}+. Orders of 150+ include a free welcome sign, and 200+ include free Ontario shipping and a full-size bottle for the couple. ${PERFUME_QUOTE_FROM}+ favors get a custom quote.`,
   },
   {
     question: "What is the minimum order?",
@@ -96,14 +99,14 @@ export default function PerfumeFavorsPage() {
             </p>
             <div className="grid grid-cols-2 gap-3 max-w-md">
               <div className="rounded-xl bg-white border border-[var(--color-border-subtle)] p-4">
-                <p className="text-sm text-[var(--color-text-secondary)]">Printed card</p>
-                <p className="font-serif text-3xl text-[var(--color-text-primary)]">${perfume.fromPrice.toFixed(2)}</p>
-                <p className="text-sm text-[var(--color-text-secondary)]">per favor</p>
+                <p className="text-sm text-[var(--color-text-secondary)]">Plain (printed card)</p>
+                <p className="font-serif text-3xl text-[var(--color-text-primary)]">{m(low.plain)}</p>
+                <p className="text-sm text-[var(--color-text-secondary)]">to {m(top.plain)} per favor</p>
               </div>
               <div className="rounded-xl bg-white border-2 border-[var(--color-accent-emerald)] p-4">
-                <p className="text-sm text-[var(--color-text-secondary)]">+ Name on bottle</p>
-                <p className="font-serif text-3xl text-[var(--color-text-primary)]">${vinylPrice.toFixed(2)}</p>
-                <p className="text-sm text-[var(--color-text-secondary)]">per favor</p>
+                <p className="text-sm text-[var(--color-text-secondary)]">Personalized bottle</p>
+                <p className="font-serif text-3xl text-[var(--color-text-primary)]">{m(low.vinyl)}</p>
+                <p className="text-sm text-[var(--color-text-secondary)]">to {m(top.vinyl)} per favor</p>
               </div>
             </div>
             <p className="text-sm text-[var(--color-text-secondary)]">
@@ -114,7 +117,7 @@ export default function PerfumeFavorsPage() {
                 Get my free design proof
               </a>
               <a href="#pricing" className="inline-flex justify-center rounded-full border border-[var(--color-text-primary)] text-[var(--color-text-primary)] font-semibold px-8 py-4 hover:bg-white">
-                See pack prices
+                See prices
               </a>
             </div>
           </div>
@@ -127,49 +130,67 @@ export default function PerfumeFavorsPage() {
       {/* Pricing */}
       <section id="pricing" className="py-16 px-4 md:px-6 bg-white border-y border-[var(--color-border-subtle)] scroll-mt-24">
         <div className="max-w-[1000px] mx-auto">
-          <h2 className="font-serif text-3xl md:text-4xl text-[var(--color-text-primary)] mb-2">Pack prices</h2>
+          <h2 className="font-serif text-3xl md:text-4xl text-[var(--color-text-primary)] mb-2">Prices per favor</h2>
           <p className="text-[var(--color-text-secondary)] mb-8">
-            Any quantity from {perfume.minQuantity} works. These are our most popular sizes. Prices in CAD.
+            The more you order, the less each favor costs. Personalized means the name is written on the bottle in vinyl
+            lettering. Prices in CAD.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm sm:text-base">
-              <caption className="sr-only">Perfume favor pack prices</caption>
+              <caption className="sr-only">Perfume favor prices by quantity</caption>
               <thead>
                 <tr className="border-b border-[var(--color-border-subtle)]">
-                  <th scope="col" className="py-3 pr-4 font-semibold">Pack</th>
-                  <th scope="col" className="py-3 pr-4 font-semibold">Printed card</th>
-                  <th scope="col" className="py-3 pr-4 font-semibold">+ Name on bottle</th>
+                  <th scope="col" className="py-3 pr-3 font-semibold">Quantity</th>
+                  <th scope="col" className="py-3 pr-3 font-semibold">Personalized</th>
+                  <th scope="col" className="py-3 pr-3 font-semibold">Plain</th>
+                  <th scope="col" className="py-3 font-semibold hidden sm:table-cell">Included</th>
                 </tr>
               </thead>
               <tbody>
-                {plain.map((p, i) => (
-                  <tr key={p.id} className="border-b border-[var(--color-border-subtle)]">
-                    <th scope="row" className="py-4 pr-3 font-semibold">{p.qty} favors</th>
-                    <td className="py-4 pr-3">
-                      <Link href={`/perfume-favors?pack=${p.id}#order`} className="text-[var(--color-accent-emerald)] font-semibold underline underline-offset-4">
-                        ${p.total.toFixed(2)}
-                      </Link>
-                      <span className="block text-sm text-[var(--color-text-secondary)]">${p.unit.toFixed(2)} each</span>
-                    </td>
-                    <td className="py-4 pr-3">
-                      <Link href={`/perfume-favors?pack=${vinyl[i].id}#order`} className="text-[var(--color-accent-emerald)] font-semibold underline underline-offset-4">
-                        ${vinyl[i].total.toFixed(2)}
-                      </Link>
-                      <span className="block text-sm text-[var(--color-text-secondary)]">${vinyl[i].unit.toFixed(2)} each</span>
-                    </td>
+                {PERFUME_TIERS.map((t) => (
+                  <tr key={t.min} className={`border-b border-[var(--color-border-subtle)] ${t.badge ? "bg-[var(--color-bg-secondary)]" : ""}`}>
+                    <th scope="row" className="py-4 pr-3 font-semibold align-top">
+                      {t.max ? `${t.min}–${t.max}` : `${t.min}+`}
+                      {t.badge && (
+                        <span className="block mt-1 w-fit rounded-full bg-[var(--color-accent-emerald)] text-white text-xs font-semibold px-2 py-0.5">{t.badge}</span>
+                      )}
+                    </th>
+                    <td className="py-4 pr-3 align-top font-semibold">{m(t.vinyl)}</td>
+                    <td className="py-4 pr-3 align-top">{m(t.plain)}</td>
+                    <td className="py-4 align-top text-[var(--color-text-secondary)] hidden sm:table-cell">{t.perk ?? "Free design proof"}</td>
                   </tr>
                 ))}
                 <tr>
-                  <th scope="row" className="py-4 pr-3 font-semibold">101–199 favors</th>
-                  <td className="py-4 pr-3" colSpan={2}>5% off per favor</td>
-                </tr>
-                <tr>
-                  <th scope="row" className="py-4 pr-3 font-semibold">200+ favors</th>
-                  <td className="py-4 pr-3" colSpan={2}>10% off per favor</td>
+                  <th scope="row" className="py-4 pr-3 font-semibold">{PERFUME_QUOTE_FROM}+</th>
+                  <td className="py-4" colSpan={3}>Custom quote, sent with your proof</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <ul className="mt-4 space-y-1 text-sm text-[var(--color-text-secondary)] sm:hidden">
+            {PERFUME_TIERS.filter((t) => t.perk).map((t) => (
+              <li key={t.min}>🎁 {t.min}+ favors: {t.perk}</li>
+            ))}
+          </ul>
+
+          <h3 className="font-serif text-2xl text-[var(--color-text-primary)] mt-12 mb-4">Popular packs</h3>
+          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {vinyl.map((p, i) => (
+              <li key={p.id} className="rounded-xl border border-[var(--color-border-subtle)] p-4">
+                <p className="font-semibold text-[var(--color-text-primary)]">{p.qty} favors</p>
+                <p className="mt-1">
+                  <Link href={`/perfume-favors?pack=${p.id}#order`} className="text-[var(--color-accent-emerald)] font-semibold underline underline-offset-4">
+                    Personalized {m(p.total)}
+                  </Link>
+                </p>
+                <p className="mt-1">
+                  <Link href={`/perfume-favors?pack=${plain[i].id}#order`} className="text-[var(--color-accent-emerald)] underline underline-offset-4">
+                    Plain {m(plain[i].total)}
+                  </Link>
+                </p>
+              </li>
+            ))}
+          </ul>
           <ul className="mt-8 grid sm:grid-cols-2 gap-2 text-[var(--color-text-secondary)]">
             {perfume.includes.map((x) => (
               <li key={x}>✓ {x}</li>

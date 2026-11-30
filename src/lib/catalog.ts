@@ -11,6 +11,7 @@
 
 import { PRESETS } from "./builder/presets";
 import type { ProductType } from "./builder/types";
+import { PERFUME_QUOTE_FROM, PERFUME_TIERS, PERFUME_VINYL_ADDON, perfumeTierFor } from "./perfume-pricing";
 
 const SANITY_PROJECT = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "vae4tg27";
 const SANITY_DATASET = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
@@ -184,11 +185,23 @@ export function estimate(favor: Favor, quantity: number, vinyl = false) {
   const qty = Math.max(favor.minQuantity, Math.floor(quantity || 0));
   const tier = [...favor.tiers].sort((a, b) => b.minQty - a.minQty).find((t) => qty >= t.minQty);
   const discountPct = tier?.discountPct ?? 0;
-  const vinylAddon = vinyl && favor.id === "perfume" ? 1 : 0;
-  const unit = favor.fromPrice * (1 - discountPct / 100) + vinylAddon; // same maths as the builder/checkout
+  const vinylAddon = vinyl && favor.id === "perfume" ? PERFUME_VINYL_ADDON : 0;
+  let unit = favor.fromPrice * (1 - discountPct / 100) + vinylAddon; // same maths as the builder/checkout
+  let perk: string | undefined;
+  if (favor.id === "perfume") {
+    const t = perfumeTierFor(qty);
+    unit = vinyl ? t.vinyl : t.plain;
+    perk = t.perk;
+  }
+  const quote = favor.id === "perfume" && qty >= PERFUME_QUOTE_FROM;
+  unit = Math.round(unit * 100) / 100;
   const total = Math.round(unit * qty * 100) / 100;
   const next = [...favor.tiers].sort((a, b) => a.minQty - b.minQty).find((t) => t.minQty > qty);
-  return { qty, unit: Math.round(unit * 100) / 100, total, discountPct, deposit: Math.round(total * 50) / 100, next };
+  const nextUnit =
+    favor.id === "perfume" && next
+      ? (vinyl ? perfumeTierFor(next.minQty).vinyl : perfumeTierFor(next.minQty).plain)
+      : undefined;
+  return { qty, unit, total, discountPct, deposit: Math.round(total * 50) / 100, next, nextUnit, perk, quote };
 }
 
 /**

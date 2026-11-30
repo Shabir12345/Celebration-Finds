@@ -1,3 +1,4 @@
+import { PERFUME_PRICE_SUMMARY } from "./perfume-pricing";
 // Shared ordering FAQs. Keep the visible FAQ and the FAQPage JSON-LD in sync by
 // rendering both from this list.
 
@@ -19,7 +20,7 @@ export const ORDER_FAQ: FaqItem[] = [
   },
   {
     question: "What is the minimum order?",
-    answer: "25 favors. Perfume favors are $5.50 each, or $6.50 with the name written on the bottle, for up to 100 pieces. Orders over 100 get volume pricing.",
+    answer: `25 favors. ${PERFUME_PRICE_SUMMARY}`,
   },
   {
     question: "Can you match my colours, theme or language?",

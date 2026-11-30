@@ -15,9 +15,16 @@ export interface ProductInput {
  * Build a runtime schema from a product. The product type's preset is the
  * default; product-level fields (price, name, tiers) override the preset.
  */
-export function resolveSchema(input: ProductInput): ResolvedSchema {
-  const productType: ProductType = input.productType ?? "perfume_roller";
+// Product types whose prices are set in code (owner-approved price list), so a
+// stale price in the CMS can't undercut them on the product page or at checkout.
+const CODE_PRICED_TYPES: ProductType[] = ["perfume_roller"];
+
+export function resolveSchema(rawInput: ProductInput): ResolvedSchema {
+  const productType: ProductType = rawInput.productType ?? "perfume_roller";
   const preset = getPreset(productType);
+  const input: ProductInput = CODE_PRICED_TYPES.includes(productType)
+    ? { ...rawInput, basePrice: undefined, minQuantity: undefined, pricingTiers: undefined }
+    : rawInput;
 
   const minQuantity = input.minQuantity ?? preset.defaultMinQuantity;
 

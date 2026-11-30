@@ -9,6 +9,7 @@ import { resolveSchema } from "@/lib/builder/resolveSchema";
 import { computePrice, resolveAddons } from "@/lib/builder/pricing";
 import { getPreset } from "@/lib/builder/presets";
 import type { BuilderValues, ProductType } from "@/lib/builder/types";
+import { PERFUME_QUOTE_FROM } from "@/lib/perfume-pricing";
 
 type PricedProduct = { basePrice?: number; minQuantity?: number; pricingTiers?: { minQty: number; discountPct: number }[] } | null;
 
@@ -38,6 +39,9 @@ async function priceLine(item: CartItem) {
     pricingTiers: product?.pricingTiers ?? undefined,
   });
   const quantity = Math.max(schema.minQuantity, Math.floor(Number(item.quantity) || 0));
+  if (productType === "perfume_roller" && quantity >= PERFUME_QUOTE_FROM) {
+    throw new Error(`Orders of ${PERFUME_QUOTE_FROM}+ perfume favors get a custom quote. Please use the order form at /order and we'll send it with your proof.`);
+  }
   const fields = getPreset(productType).steps.flatMap((s) => s.fields);
   const addons = resolveAddons(fields, (item.customizations ?? {}) as BuilderValues, quantity);
   const price = computePrice(schema.basePrice, quantity, schema.pricingTiers, addons);

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FAVORS } from "@/lib/catalog";
+import { PERFUME_LOW } from "@/lib/perfume-pricing";
 
 /** The three favors you can order online, with real photos and "from" prices. */
 export default function FavorCards() {
@@ -15,7 +16,7 @@ export default function FavorCards() {
             <h3 className="font-serif text-2xl text-[var(--color-text-primary)]">{f.name}</h3>
             <p className="text-[var(--color-text-secondary)] leading-relaxed">{f.tagline}</p>
             <p className="text-sm text-[var(--color-text-secondary)]">
-              From <strong className="text-[var(--color-text-primary)]">${f.fromPrice.toFixed(2)}</strong> each · minimum {f.minQuantity}
+              From <strong className="text-[var(--color-text-primary)]">${(f.id === "perfume" ? PERFUME_LOW : f.fromPrice).toFixed(2)}</strong> each · minimum {f.minQuantity}
             </p>
             <Link
               href={f.id === "perfume" ? "/perfume-favors" : `/order?favor=${f.id}`}

@@ -4,11 +4,12 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import OrderClient from "./OrderClient";
 import { FAVORS } from "@/lib/catalog";
 import { absoluteUrl } from "@/lib/site";
+import { PERFUME_LOW, PERFUME_PRICE_SUMMARY } from "@/lib/perfume-pricing";
 
 export const metadata: Metadata = {
   title: "Order Personalized Perfume Favors Online",
   description:
-    "Order personalized perfume favors from $5.50 in 4 quick steps. Free design proof in 24 hours, no payment upfront. Handmade in the GTA, shipped across Canada.",
+    `Order personalized perfume favors from $${PERFUME_LOW.toFixed(2)} in 4 quick steps. Free design proof in 24 hours, no payment upfront. Handmade in the GTA, shipped across Canada.`,
   alternates: { canonical: "/order" },
   openGraph: {
     title: "Order Custom Party Favors | Celebration Finds",
@@ -28,7 +29,7 @@ const FAQ = [
   },
   {
     q: "What is the minimum order?",
-    a: "25 favors. Perfume favors are $5.50 each, or $6.50 with the name on the bottle, up to 100 pieces. Orders over 100 get volume pricing.",
+    a: `25 favors. ${PERFUME_PRICE_SUMMARY}`,
   },
   {
     q: "Do you ship outside the GTA?",
@@ -53,7 +54,7 @@ export default function OrderPage() {
         offers: {
           "@type": "Offer",
           priceCurrency: "CAD",
-          price: f.fromPrice.toFixed(2),
+          price: (f.id === "perfume" ? PERFUME_LOW : f.fromPrice).toFixed(2),
           availability: "https://schema.org/InStock",
           url: absoluteUrl(`/order?favor=${f.id}`),
           eligibleQuantity: { "@type": "QuantitativeValue", minValue: f.minQuantity },
