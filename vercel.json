@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "claude/order-flow-seo-lighthouse": false
+    }
+  }
+}
