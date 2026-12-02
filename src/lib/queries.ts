@@ -29,8 +29,13 @@ export const PRODUCT_BY_SLUG_QUERY = groq`*[_type == "product" && slug.current =
   minQuantity,
   "pricingTiers": pricingTiers[] { minQty, discountPct },
   "images": images[].asset->url,
-  "category": category->name
+  "category": category->name,
+  metaTitle,
+  metaDescription
 }`;
+
+// Slugs for static generation of product pages
+export const PRODUCT_SLUGS_QUERY = groq`*[_type == "product" && isActive != false && defined(slug.current)].slug.current`;
 
 // Portfolio Entries
 export const PORTFOLIO_ENTRIES_QUERY = groq`*[_type == "portfolioEntry"] {

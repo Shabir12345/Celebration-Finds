@@ -15,6 +15,16 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Pre-render every post at build time (SSG); posts published later render on first visit.
+export async function generateStaticParams() {
+  try {
+    const slugs: string[] = await client.fetch(`*[_type == "blogPost" && defined(slug.current)].slug.current`);
+    return slugs.map((slug) => ({ slug }));
+  } catch {
+    return [];
+  }
+}
+
 function estimateReadTime(body: any[]): number {
   if (!body) return 1;
   const text = body
@@ -33,9 +43,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   try {
     post = await client.fetch(BLOG_POST_BY_SLUG_QUERY, { slug });
   } catch {}
-  if (!post) return { title: "Blog Post | Celebration Finds" };
+  if (!post) return { title: "Post not found", robots: { index: false } };
   return {
-    title: `${post.metaTitle || post.title} | Celebration Finds`,
+    // The root layout template appends "| Celebration Finds".
+    title: post.metaTitle ? { absolute: post.metaTitle.includes("Celebration Finds") ? post.metaTitle : `${post.metaTitle} | Celebration Finds` } : post.title,
     description:
       post.metaDescription ||
       post.excerpt ||
@@ -90,13 +101,13 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
               { label: post.title },
             ]}
           />
-          <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-[#D4AF37]">
+          <p className="text-xs font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold-text)]">
             ✦ {post.categories?.[0]?.title ?? "Story"}
           </p>
           <h1 className="font-serif text-4xl md:text-6xl font-bold text-[#2D2B2A] tracking-tight leading-tight max-w-3xl mx-auto">
             {post.title}
           </h1>
-          <p className="text-[#8C8681] text-[10px] uppercase tracking-[0.2em]">
+          <p className="text-[#8C8681] text-xs uppercase tracking-[0.2em]">
             {new Date(post.publishedAt).toLocaleDateString("en-US", {
               month: "long",
               day: "numeric",
@@ -146,12 +157,12 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
           <div className="absolute top-0 right-0 w-48 h-48 rounded-full bg-[#D4AF37]/10 translate-x-1/3 -translate-y-1/3 pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-32 h-32 rounded-full bg-white/5 -translate-x-1/3 translate-y-1/3 pointer-events-none" />
           <div className="relative z-10 space-y-5">
-            <p className="text-[9px] font-bold uppercase tracking-[0.4em] text-[#D4AF37]">
+            <p className="text-xs font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold-text)]">
               ✦ Ready to Create Yours?
             </p>
             <h3 className="font-serif text-3xl md:text-4xl font-bold text-white leading-tight">
               Make Every Guest Feel{" "}
-              <em className="italic text-[#D4AF37]">Truly Celebrated.</em>
+              <em className="italic text-[var(--color-accent-gold-text)]">Truly Celebrated.</em>
             </h3>
             <p className="text-white/70 text-sm leading-relaxed max-w-md mx-auto">
               Browse our full collection of handmade custom favors — soy candles, chocolate cards,
@@ -159,7 +170,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
             </p>
             <Link
               href="/shop"
-              className="inline-block mt-4 bg-[#D4AF37] text-white text-[9px] font-bold uppercase tracking-[0.3em] px-10 py-4 hover:bg-white hover:text-[#1A4338] transition-colors"
+              className="inline-block mt-4 bg-[#D4AF37] text-white text-xs font-bold uppercase tracking-[0.3em] px-10 py-4 hover:bg-white hover:text-[#1A4338] transition-colors"
             >
               Shop the Collection
             </Link>
@@ -170,7 +181,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
         <div className="mt-12 text-center">
           <Link
             href="/blog"
-            className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#5C5856] border-b border-[#E5DFD5] pb-0.5 hover:text-[#2D2B2A] transition-colors"
+            className="text-xs font-bold uppercase tracking-[0.3em] text-[#5C5856] border-b border-[#E5DFD5] pb-0.5 hover:text-[#2D2B2A] transition-colors"
           >
             ← Back to The Celebration Journal
           </Link>

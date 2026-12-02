@@ -28,13 +28,13 @@ export default function RootError({
       <div className="flex flex-col sm:flex-row gap-6">
         <button
           onClick={() => reset()}
-          className="px-12 py-6 bg-accent text-white font-bold uppercase tracking-widest text-[10px] hover:bg-primary transition-all shadow-2xl hover:-translate-y-1"
+          className="px-12 py-6 bg-accent text-white font-bold uppercase tracking-widest text-xs hover:bg-primary transition-all shadow-2xl hover:-translate-y-1"
         >
           Try Again
         </button>
         <Link
           href="/"
-          className="px-12 py-6 bg-white text-accent border border-slate-200 font-bold uppercase tracking-widest text-[10px] hover:border-accent transition-all shadow-sm hover:-translate-y-1"
+          className="px-12 py-6 bg-white text-accent border border-slate-200 font-bold uppercase tracking-widest text-xs hover:border-accent transition-all shadow-sm hover:-translate-y-1"
         >
           Back to Home
         </Link>

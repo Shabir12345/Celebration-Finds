@@ -40,7 +40,7 @@ const components: PortableTextComponents = {
       </p>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="border-l-4 border-primary pl-8 my-12 py-4 italic font-serif text-2xl text-slate-400 leading-snug">
+      <blockquote className="border-l-4 border-primary pl-8 my-12 py-4 italic font-serif text-2xl text-slate-600 leading-snug">
         {children}
       </blockquote>
     ),

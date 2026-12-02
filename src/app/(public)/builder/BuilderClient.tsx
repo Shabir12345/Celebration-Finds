@@ -1,19 +1,23 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import type { ProductType, ProductTypePreset } from "@/lib/builder/types";
 import { resolveSchema } from "@/lib/builder/resolveSchema";
 import { AdaptiveBuilder } from "@/components/builder/AdaptiveBuilder";
 import { cn } from "@/lib/utils";
 
 interface Props {
-  initialType: ProductType;
   presets: ProductTypePreset[];
   /** productType → image URL from Sanity, passed down for the photo toggle */
   productImages?: Record<string, string>;
 }
 
-export function BuilderClient({ initialType, presets, productImages }: Props) {
+export function BuilderClient({ presets, productImages }: Props) {
+  // Read ?type= on the client so the page itself can be pre-rendered (SSG).
+  const params = useSearchParams();
+  const requested = params.get("type");
+  const initialType = (presets.find((p) => p.productType === requested)?.productType ?? "perfume_roller") as ProductType;
   const [productType, setProductType] = useState<ProductType>(initialType);
 
   const schema = useMemo(

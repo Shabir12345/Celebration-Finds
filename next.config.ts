@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
     root: import.meta.dirname,
   },
   experimental: {
+    // Inline the (small, ~17 KB) Tailwind CSS into the HTML so it isn't a
+    // render-blocking request. Big win for mobile First/Largest Contentful Paint.
+    inlineCss: true,
     optimizePackageImports: ["lucide-react", "framer-motion", "@sanity/ui"],
   },
   images: {

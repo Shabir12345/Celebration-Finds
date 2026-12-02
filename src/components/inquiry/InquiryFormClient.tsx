@@ -36,7 +36,7 @@ function FloatingInput({
 }) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+      <label htmlFor={id} className="text-xs font-bold uppercase tracking-widest text-slate-500">
         {label} {required && <span className="text-[#1A4338]">*</span>}
       </label>
       <input
@@ -45,13 +45,13 @@ function FloatingInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className={cn(
-          "w-full h-12 px-4 border bg-white text-sm text-slate-800 placeholder:text-slate-300 outline-none transition-all",
+          "w-full h-12 px-4 border bg-white text-sm text-slate-800 placeholder:text-slate-600 outline-none transition-all",
           error
             ? "border-red-400 focus:border-red-500 ring-1 ring-red-200"
             : "border-slate-200 focus:border-[#1A4338] focus:ring-1 focus:ring-[#1A4338]/20"
         )}
       />
-      {error && <p className="text-[11px] text-red-500 font-medium">{error}</p>}
+      {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
     </div>
   );
 }
@@ -64,7 +64,7 @@ function FloatingTextarea({
 }) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+      <label htmlFor={id} className="text-xs font-bold uppercase tracking-widest text-slate-500">
         {label} {required && <span className="text-[#1A4338]">*</span>}
       </label>
       <textarea
@@ -73,11 +73,11 @@ function FloatingTextarea({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className={cn(
-          "w-full px-4 py-3 border bg-white text-sm text-slate-800 placeholder:text-slate-300 outline-none transition-all resize-none",
+          "w-full px-4 py-3 border bg-white text-sm text-slate-800 placeholder:text-slate-600 outline-none transition-all resize-none",
           error ? "border-red-400" : "border-slate-200 focus:border-[#1A4338] focus:ring-1 focus:ring-[#1A4338]/20"
         )}
       />
-      {error && <p className="text-[11px] text-red-500 font-medium">{error}</p>}
+      {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
     </div>
   );
 }
@@ -90,7 +90,7 @@ function SelectInput({
 }) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+      <label htmlFor={id} className="text-xs font-bold uppercase tracking-widest text-slate-500">
         {label} {required && <span className="text-[#1A4338]">*</span>}
       </label>
       <select
@@ -105,7 +105,7 @@ function SelectInput({
         <option value="">Select…</option>
         {options.map((opt) => (<option key={opt} value={opt}>{opt}</option>))}
       </select>
-      {error && <p className="text-[11px] text-red-500 font-medium">{error}</p>}
+      {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
     </div>
   );
 }
@@ -209,7 +209,7 @@ export default function InquiryFormClient() {
             We&rsquo;ll be in touch within 24 hours. In the meantime, feel free to browse our collection.
           </p>
         </div>
-        <a href="/shop" className="px-8 py-4 bg-[#1A4338] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#1A4338]/90 transition-all">
+        <a href="/shop" className="px-8 py-4 bg-[#1A4338] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1A4338]/90 transition-all">
           Browse Collection
         </a>
       </motion.div>
@@ -225,7 +225,7 @@ export default function InquiryFormClient() {
             key={type}
             onClick={() => setData((prev) => ({ ...emptyForm(), type }))}
             className={cn(
-              "px-5 py-3 text-[10px] font-bold uppercase tracking-widest transition-all border",
+              "px-5 py-3 text-xs font-bold uppercase tracking-widest transition-all border",
               data.type === type
                 ? "bg-[#1A4338] text-white border-[#1A4338]"
                 : "bg-white text-slate-500 border-slate-200 hover:border-[#1A4338] hover:text-[#1A4338]"
@@ -259,7 +259,7 @@ export default function InquiryFormClient() {
           {/* Step 0 — Contact Info */}
           {step === 0 && (
             <>
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">Step 1 of {TOTAL_STEPS} — Contact Info</p>
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-slate-600">Step 1 of {TOTAL_STEPS} — Contact Info</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <FloatingInput id="firstName" label="First Name" value={data.firstName} onChange={set("firstName")} required error={errors.firstName} />
                 <FloatingInput id="lastName" label="Last Name" value={data.lastName} onChange={set("lastName")} required error={errors.lastName} />
@@ -275,7 +275,7 @@ export default function InquiryFormClient() {
           {/* Step 1 — Event / Project Details */}
           {step === 1 && (
             <>
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">Step 2 of {TOTAL_STEPS} — Event Details</p>
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-slate-600">Step 2 of {TOTAL_STEPS} — Event Details</p>
               {visible.includes("eventType") && (
                 <FloatingInput id="eventType" label="Event Type" value={data.eventType ?? ""} onChange={set("eventType")} />
               )}
@@ -294,7 +294,7 @@ export default function InquiryFormClient() {
           {/* Step 2 — Budget & Timeline */}
           {step === 2 && (
             <>
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">Step 3 of {TOTAL_STEPS} — Budget & Timeline</p>
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-slate-600">Step 3 of {TOTAL_STEPS} — Budget & Timeline</p>
               {visible.includes("budgetRange") && (
                 <SelectInput id="budget" label="Approximate Budget" value={data.budgetRange ?? ""} onChange={set("budgetRange")} options={BUDGET_RANGES} />
               )}
@@ -313,7 +313,7 @@ export default function InquiryFormClient() {
         <button
           onClick={() => setStep((s) => Math.max(s - 1, 0))}
           disabled={step === 0}
-          className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-slate-800 transition-colors disabled:opacity-0"
+          className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-600 hover:text-slate-800 transition-colors disabled:opacity-0"
         >
           <ChevronLeft className="w-4 h-4" />
           Back
@@ -322,7 +322,7 @@ export default function InquiryFormClient() {
         {step < TOTAL_STEPS - 1 ? (
           <button
             onClick={goNext}
-            className="flex items-center gap-2 px-8 py-4 bg-[#1A4338] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#1A4338]/90 transition-all shadow-lg hover:-translate-y-0.5"
+            className="flex items-center gap-2 px-8 py-4 bg-[#1A4338] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1A4338]/90 transition-all shadow-lg hover:-translate-y-0.5"
           >
             Next <ChevronRight className="w-4 h-4" />
           </button>
@@ -330,14 +330,14 @@ export default function InquiryFormClient() {
           <button
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="flex items-center gap-2 px-8 py-4 bg-[#1A4338] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#1A4338]/90 transition-all shadow-lg hover:-translate-y-0.5 disabled:opacity-60"
+            className="flex items-center gap-2 px-8 py-4 bg-[#1A4338] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1A4338]/90 transition-all shadow-lg hover:-translate-y-0.5 disabled:opacity-60"
           >
             {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
             {isSubmitting ? "Sending…" : "Send Enquiry"}
           </button>
         )}
       </div>
-      <p className="text-[9px] text-slate-400 text-center mt-3 font-medium">
+      <p className="text-xs text-slate-600 text-center mt-3 font-medium">
         🔒 Your information is private and never shared.
       </p>
     </div>

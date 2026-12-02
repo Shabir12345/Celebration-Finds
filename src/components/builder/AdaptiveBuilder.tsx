@@ -52,12 +52,14 @@ export function AdaptiveBuilder({ schema, productImage, hidePreview }: Props) {
     builder.setStatus("submitting");
     // GA4: wizard completion
     if (typeof window !== "undefined" && (window as any).gtag) {
-      (window as any).gtag("event", "purchase", { event_category: "Product", item_name: schema.productName });
+      // add_to_cart, not purchase: a purchase event here inflated conversions in GA4 / Google Ads.
+      (window as any).gtag("event", "add_to_cart", { currency: "CAD", value: price.total, items: [{ item_name: schema.productName, quantity: price.quantity }] });
     }
     addItem({
       productId:   schema.productId ?? schema.productType,
       productName: schema.productName,
-      price:       price.unitPrice * (1 - price.discountPct / 100),
+      // Per-piece price including add-ons (e.g. vinyl lettering). The server recomputes it at checkout.
+      price:       Math.round((price.total / price.quantity) * 100) / 100,
       quantity:    price.quantity,
       image:       productImage ?? "",
       customizations: { ...builder.values, productType: schema.productType },
@@ -81,7 +83,7 @@ export function AdaptiveBuilder({ schema, productImage, hidePreview }: Props) {
             type="button"
             onClick={() => setPreviewTab("animated")}
             className={cn(
-              "flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-md text-[10px] font-bold uppercase tracking-widest luxury-transition",
+              "flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-md text-xs font-bold uppercase tracking-widest luxury-transition",
               previewTab === "animated"
                 ? "bg-white text-[var(--color-text-primary)] shadow-sm"
                 : "text-[var(--color-text-tertiary)] hover:text-[var(--color-text-secondary)]",
@@ -94,7 +96,7 @@ export function AdaptiveBuilder({ schema, productImage, hidePreview }: Props) {
             type="button"
             onClick={() => setPreviewTab("photo")}
             className={cn(
-              "flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-md text-[10px] font-bold uppercase tracking-widest luxury-transition",
+              "flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-md text-xs font-bold uppercase tracking-widest luxury-transition",
               previewTab === "photo"
                 ? "bg-white text-[var(--color-text-primary)] shadow-sm"
                 : "text-[var(--color-text-tertiary)] hover:text-[var(--color-text-secondary)]",
@@ -187,7 +189,7 @@ export function AdaptiveBuilder({ schema, productImage, hidePreview }: Props) {
                 className="space-y-8"
               >
                 <header className="space-y-2">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--color-text-tertiary)]">
+                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-[var(--color-text-tertiary)]">
                     Step {builder.stepIndex + 1} of {stepCount}
                   </p>
                   <h2 className="font-serif text-3xl text-[var(--color-text-primary)] tracking-tight">
@@ -232,7 +234,7 @@ export function AdaptiveBuilder({ schema, productImage, hidePreview }: Props) {
                 type="button"
                 onClick={builder.goBack}
                 disabled={builder.stepIndex === 0 && !builder.isReview}
-                className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] luxury-transition disabled:opacity-0 disabled:pointer-events-none"
+                className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] luxury-transition disabled:opacity-0 disabled:pointer-events-none"
               >
                 <ChevronLeft className="w-4 h-4" />
                 <span>Back</span>
@@ -243,7 +245,7 @@ export function AdaptiveBuilder({ schema, productImage, hidePreview }: Props) {
                   type="button"
                   onClick={handleAddToBag}
                   disabled={builder.isSubmitting}
-                  className="flex items-center gap-2 px-7 py-3.5 bg-[var(--color-accent-emerald)] text-white text-[11px] font-bold uppercase tracking-widest rounded-md luxury-transition shadow-sm hover:brightness-110 disabled:opacity-60"
+                  className="flex items-center gap-2 px-7 py-3.5 bg-[var(--color-accent-emerald)] text-white text-xs font-bold uppercase tracking-widest rounded-md luxury-transition shadow-sm hover:brightness-110 disabled:opacity-60"
                 >
                   <Check className="w-4 h-4" />
                   <span>Add to Bag · {price.quantity} pcs</span>
@@ -252,7 +254,7 @@ export function AdaptiveBuilder({ schema, productImage, hidePreview }: Props) {
                 <button
                   type="button"
                   onClick={builder.goNext}
-                  className="flex items-center gap-2 px-7 py-3.5 bg-[var(--color-accent-emerald)] text-white text-[11px] font-bold uppercase tracking-widest rounded-md luxury-transition shadow-sm hover:brightness-110"
+                  className="flex items-center gap-2 px-7 py-3.5 bg-[var(--color-accent-emerald)] text-white text-xs font-bold uppercase tracking-widest rounded-md luxury-transition shadow-sm hover:brightness-110"
                 >
                   <span>{builder.isLastStep ? "Review Order" : "Next"}</span>
                   {builder.isLastStep ? <Check className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
@@ -278,14 +280,14 @@ export function AdaptiveBuilder({ schema, productImage, hidePreview }: Props) {
       {!builder.isSuccess && (
         <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[var(--color-border-subtle)] shadow-[0_-6px_18px_rgba(28,42,58,0.08)] px-4 py-3 flex items-center justify-between gap-3">
           <div>
-            <p className="text-[10px] uppercase tracking-widest text-[var(--color-text-tertiary)]">Total</p>
+            <p className="text-xs uppercase tracking-widest text-[var(--color-text-tertiary)]">Total</p>
             <p className="font-serif text-xl text-[var(--color-text-primary)]">${price.total.toFixed(2)}</p>
           </div>
           {builder.isReview ? (
             <button
               type="button"
               onClick={handleAddToBag}
-              className="px-6 py-3 bg-[var(--color-accent-emerald)] text-white text-[11px] font-bold uppercase tracking-widest rounded-md"
+              className="px-6 py-3 bg-[var(--color-accent-emerald)] text-white text-xs font-bold uppercase tracking-widest rounded-md"
             >
               Add to Bag
             </button>
@@ -293,7 +295,7 @@ export function AdaptiveBuilder({ schema, productImage, hidePreview }: Props) {
             <button
               type="button"
               onClick={builder.goNext}
-              className="px-6 py-3 bg-[var(--color-accent-emerald)] text-white text-[11px] font-bold uppercase tracking-widest rounded-md"
+              className="px-6 py-3 bg-[var(--color-accent-emerald)] text-white text-xs font-bold uppercase tracking-widest rounded-md"
             >
               {builder.isLastStep ? "Review" : "Next"}
             </button>

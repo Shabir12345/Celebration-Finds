@@ -3,7 +3,7 @@ import AuthGuard from "@/components/auth/AuthGuard";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "My Account | Celebration Finds",
+  title: "My Account",
   description: "Manage your Celebration Finds orders and account settings.",
 };
 
@@ -14,7 +14,7 @@ export default function AccountPage() {
         <div className="container mx-auto px-4 md:px-6 max-w-3xl space-y-16">
           {/* Header */}
           <div className="space-y-3">
-            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#1A4338]">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#1A4338]">
               Account Dashboard
             </p>
             <h1 className="font-serif text-4xl font-bold text-slate-800 tracking-tight">
@@ -38,7 +38,7 @@ export default function AccountPage() {
                 <h2 className="font-serif text-xl font-medium text-slate-800 group-hover:text-[#1A4338] transition-colors">
                   {link.label}
                 </h2>
-                <p className="text-xs text-slate-400">{link.desc}</p>
+                <p className="text-xs text-slate-600">{link.desc}</p>
               </Link>
             ))}
           </div>

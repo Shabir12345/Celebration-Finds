@@ -8,7 +8,7 @@ import { Metadata } from "next";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Corporate Gift Favors | Branded & Luxury | Celebration Finds",
+  title: "Corporate Gift Favors, Branded & Custom",
   description: "Premium branded corporate favors and gift sets for events, galas, and VIP clients. Custom logo personalization. Toronto-based. Bulk pricing available.",
   alternates: { canonical: "/shop/corporate" },
 };
@@ -56,7 +56,7 @@ export default async function CorporateGiftsPage() {
         <div className="container mx-auto px-4 md:px-6 flex flex-col items-center justify-center text-center space-y-6">
           <Breadcrumb items={[{ label: "Shop", href: "/shop" }, { label: "Corporate Gifts" }]} />
           <div className="space-y-4 max-w-3xl">
-            <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold)]">Corporate Gifts & Event Favors</p>
+            <p className="text-xs font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold-text)]">Corporate Gifts & Event Favors</p>
             <h1 className="font-serif text-5xl md:text-7xl font-bold text-[var(--color-text-primary)] tracking-tighter leading-none">
               Luxury Corporate Gift Favors
             </h1>
@@ -100,7 +100,7 @@ export default async function CorporateGiftsPage() {
           <div className="mt-12 p-8 bg-[var(--color-bg-secondary)] rounded-2xl text-center space-y-4">
             <p className="font-serif text-xl font-bold text-[var(--color-text-primary)]">Ready to elevate your corporate gifting?</p>
             <p className="text-sm text-[var(--color-text-secondary)]">Tell us about your event, your brand, and your budget. We will create a proposal that fits perfectly.</p>
-            <Link href="/wholesale" className="inline-block px-8 py-3 bg-[var(--color-text-primary)] text-white text-[11px] font-bold uppercase tracking-widest hover:bg-[var(--color-accent-gold)] transition-all">
+            <Link href="/wholesale" className="inline-block px-8 py-3 bg-[var(--color-text-primary)] text-white text-xs font-bold uppercase tracking-widest hover:bg-[var(--color-accent-gold)] transition-all">
               Apply for a Partnership →
             </Link>
           </div>

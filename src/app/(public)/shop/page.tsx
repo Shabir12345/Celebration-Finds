@@ -5,7 +5,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Shop All Gifts | Celebration Finds",
+  title: "Shop Custom Party Favors",
   description:
     "See our beautiful collection of custom party favors. Soft, elegant, and ready for your big day.",
   alternates: { canonical: "/shop" },
@@ -28,7 +28,7 @@ export default async function ShopPage() {
         <div className="container mx-auto px-4 md:px-6 flex flex-col items-center justify-center text-center space-y-8">
           <Breadcrumb items={[{ label: "Shop" }]} />
           <div className="space-y-4 max-w-4xl">
-            <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-[var(--color-accent-emerald)]">
+            <p className="text-xs font-bold uppercase tracking-[0.4em] text-[var(--color-accent-emerald)]">
               Made for You
             </p>
             <h1 className="font-serif text-5xl md:text-8xl font-bold text-[var(--color-text-primary)] tracking-tighter leading-none">
@@ -51,7 +51,7 @@ export default async function ShopPage() {
           <div className="space-y-6 max-w-2xl text-center lg:text-left">
             <h2 className="font-serif text-4xl md:text-6xl font-bold tracking-tight">
               Give Your Clients{" "}
-              <span className="italic text-[var(--color-accent-gold)]">the Best.</span>
+              <span className="italic text-[var(--color-accent-gold-text)]">the Best.</span>
             </h2>
             <p className="text-white/80 font-sans text-sm md:text-base tracking-wide leading-relaxed font-light">
               Partner with Celebration Finds to bring beautiful, custom luxury to your corporate
@@ -60,7 +60,7 @@ export default async function ShopPage() {
           </div>
           <a
             href="/wholesale"
-            className="px-12 py-6 bg-white text-[var(--color-text-primary)] font-bold uppercase tracking-widest text-[10px] hover:bg-[var(--color-accent-gold)] hover:text-white luxury-transition shadow-2xl hover:-translate-y-1 shrink-0"
+            className="px-12 py-6 bg-white text-[var(--color-text-primary)] font-bold uppercase tracking-widest text-xs hover:bg-[var(--color-accent-gold)] hover:text-white luxury-transition shadow-2xl hover:-translate-y-1 shrink-0"
           >
             Learn About Partnerships
           </a>

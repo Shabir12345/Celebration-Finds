@@ -50,7 +50,7 @@ export function PaletteSelector({ options, value, onChange }: Props) {
             </div>
             <p className="font-serif text-sm text-[var(--color-text-primary)] leading-tight">{p.name}</p>
             {p.description && (
-              <p className="text-[11px] text-[var(--color-text-tertiary)] mt-1 leading-snug line-clamp-2">
+              <p className="text-xs text-[var(--color-text-tertiary)] mt-1 leading-snug line-clamp-2">
                 {p.description}
               </p>
             )}

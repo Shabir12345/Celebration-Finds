@@ -1,33 +1,24 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-const TRUST_STATS = [
-  { value: "250+", label: "Orders Delivered" },
-  { value: "★ 4.9", label: "Average Rating" },
-  { value: "100%", label: "Handmade in Toronto" },
-  { value: "25+", label: "Min. Order · Ships Across Canada" },
+const TRUST_POINTS = [
+  { value: "24 hours", label: "Free design proof" },
+  { value: "Approve first", label: "We start after your OK" },
+  { value: "25+", label: "Favor minimum" },
+  { value: "Canada-wide", label: "Shipping · GTA pick-up" },
 ];
 
 export const TrustBanner = ({ className }: { className?: string }) => {
   return (
-    <div className={cn("w-full py-10 bg-[var(--color-bg-secondary)]/50 border-b border-[var(--color-border-subtle)]/50 overflow-hidden", className)}>
-      <div className="container mx-auto px-6">
-        <p className="text-center text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--color-text-tertiary)] mb-8">
-          Trusted by Brides &amp; Event Planners Across Canada
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-12 md:gap-20">
-          {TRUST_STATS.map((stat) => (
-            <div key={stat.value} className="flex flex-col items-center gap-1">
-              <span className="font-serif text-2xl font-bold text-[var(--color-accent-gold)]">
-                {stat.value}
-              </span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-text-tertiary)]">
-                {stat.label}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+    <div className={cn("w-full py-8 bg-white border-y border-[var(--color-border-subtle)]", className)}>
+      <ul className="max-w-[1280px] mx-auto px-4 md:px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        {TRUST_POINTS.map((p) => (
+          <li key={p.label} className="flex flex-col gap-1">
+            <span className="font-serif text-2xl text-[var(--color-accent-emerald)]">{p.value}</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[var(--color-text-secondary)]">{p.label}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };

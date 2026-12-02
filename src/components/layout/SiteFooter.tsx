@@ -1,156 +1,101 @@
-"use client";
-
 import Link from "next/link";
-import { Instagram, Facebook, Mail, MapPin, Phone } from "lucide-react";
+import { Instagram, Facebook, Mail, MapPin } from "lucide-react";
 
+// Server component: no JavaScript shipped. Every link points to a page that exists.
 const shopLinks = [
-  { name: "Shop", href: "/shop" },
-  { name: "The Lookbook", href: "/portfolio" },
-  { name: "Wholesale & Partners", href: "/wholesale" },
-  { name: "Our Story", href: "/about" },
-  { name: "FAQ", href: "/faq" },
+  { name: "Perfume Favors", href: "/perfume-favors" },
+  { name: "Order Online", href: "/order" },
+  { name: "Shop All", href: "/shop" },
+  { name: "Wedding Favors", href: "/shop/weddings" },
+  { name: "Baby Shower Favors", href: "/shop/baby-showers" },
 ];
 
-const brandLinks = [
+const companyLinks = [
   { name: "Our Story", href: "/about" },
-  { name: "Lookbook", href: "/portfolio" },
-  { name: "Wholesale & B2B", href: "/wholesale" },
-  { name: "Partnerships", href: "/partnerships" },
+  { name: "Portfolio", href: "/portfolio" },
+  { name: "Planner Partnerships", href: "/wholesale" },
   { name: "Blog", href: "/blog" },
 ];
 
-const supportLinks = [
-  { name: "FAQ", href: "/faq" },
-  { name: "Shipping & Returns", href: "/shipping" },
-  { name: "Contact Us", href: "/contact" },
+const helpLinks = [
+  { name: "Shipping, Returns & Terms", href: "/terms" },
   { name: "Privacy Policy", href: "/privacy" },
-  { name: "Terms of Service", href: "/terms" },
 ];
 
 export default function SiteFooter() {
   return (
-    <footer className="w-full bg-[var(--color-accent-navy)] text-white pt-24 pb-10 border-t border-white/5 relative overflow-hidden">
-      {/* Decorative background element */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-white/5 to-transparent pointer-events-none" />
-      
-      <div className="container mx-auto px-6 relative z-10">
-        
-        {/* Newsletter / Lead Capture */}
-        <div className="flex flex-col md:flex-row items-center justify-between bg-white/5 border border-white/10 rounded-2xl p-8 md:p-12 mb-20 backdrop-blur-sm">
-          <div className="max-w-xl mb-8 md:mb-0">
-            <h2 className="font-serif text-3xl font-bold text-white mb-3">Join the Private Ledger</h2>
-            <p className="text-white/60 font-light text-sm leading-relaxed max-w-md">
-              Receive exclusive access to limited-edition collections, sophisticated gifting advice, and 10% off your initial bespoke curation.
-            </p>
+    <footer className="w-full bg-[var(--color-accent-navy)] text-white pt-16 pb-10">
+      <div className="container mx-auto px-6">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-white/5 border border-white/15 rounded-2xl p-8 mb-14">
+          <div>
+            <h2 className="font-serif text-3xl text-white mb-2">Ready to design your favors?</h2>
+            <p className="text-white/85">Order online in 2 minutes. Free design proof by email within 24 hours.</p>
           </div>
-          <form className="w-full md:w-auto flex flex-col sm:flex-row gap-4" onSubmit={(e) => e.preventDefault()}>
-            <input 
-              type="email" 
-              placeholder="Email Address" 
-              required
-              className="bg-transparent border border-white/20 text-white placeholder:text-white/40 px-6 py-4 rounded-sm focus:outline-none focus:border-white/60 focus:ring-1 focus:ring-white/60 min-w-[280px] luxury-transition"
-            />
-            <button 
-              type="submit"
-              className="bg-white text-[var(--color-accent-navy)] px-8 py-4 uppercase tracking-[0.2em] text-[10px] font-bold hover:bg-white/90 luxury-transition rounded-sm"
-            >
-              Subscribe
-            </button>
-          </form>
+          <Link href="/order" className="shrink-0 rounded-full bg-white text-[var(--color-accent-navy)] font-semibold px-8 py-4 hover:bg-white/90">
+            Start my order
+          </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-16 mb-20">
-          {/* Brand Info */}
-          <div className="lg:col-span-2 space-y-8">
-            <Link href="/" className="inline-block group">
-              <span className="font-serif text-3xl font-bold tracking-tight text-white group-hover:gold-foil-text transition-all duration-300">
-                Celebration Finds
-              </span>
-            </Link>
-            <p className="text-white/60 text-sm leading-relaxed max-w-sm font-light">
-              We believe that every celebration should have a little bit of magic. Our beautiful handmade gifts and premium party favors are made to turn your big days into happy, lifelong memories.
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
+          <div className="space-y-5">
+            <Link href="/" className="font-serif text-3xl text-white">Celebration Finds</Link>
+            <p className="text-white/85 text-sm leading-relaxed max-w-sm">
+              Personalized perfume, chocolate and candle favors, handmade in the Greater Toronto Area for weddings,
+              showers and every celebration.
             </p>
-            <div className="flex items-center space-x-5">
-              <Link href="https://www.instagram.com/celebrationfinds" target="_blank" rel="noopener noreferrer" className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-white/10 hover:border-white/30 transition-all duration-300" aria-label="Instagram">
-                <Instagram className="w-4 h-4" />
-              </Link>
-              <Link href="https://www.facebook.com/profile.php?id=61588363525726" target="_blank" rel="noopener noreferrer" className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-white/10 hover:border-white/30 transition-all duration-300" aria-label="Facebook">
-                <Facebook className="w-4 h-4" />
-              </Link>
-              <Link href="mailto:hello@celebrationfinds.com" className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-white/10 hover:border-white/30 transition-all duration-300" aria-label="Email us">
-                <Mail className="w-4 h-4" />
-              </Link>
+            <div className="flex items-center gap-3">
+              <a href="https://www.instagram.com/celebrationfinds" target="_blank" rel="noopener noreferrer" className="w-10 h-10 border border-white/30 rounded-full flex items-center justify-center hover:bg-white/10" aria-label="Instagram">
+                <Instagram className="w-4 h-4" aria-hidden="true" />
+              </a>
+              <a href="https://www.facebook.com/profile.php?id=61588363525726" target="_blank" rel="noopener noreferrer" className="w-10 h-10 border border-white/30 rounded-full flex items-center justify-center hover:bg-white/10" aria-label="Facebook">
+                <Facebook className="w-4 h-4" aria-hidden="true" />
+              </a>
+              <a href="mailto:hello@celebrationfinds.com" className="w-10 h-10 border border-white/30 rounded-full flex items-center justify-center hover:bg-white/10" aria-label="Email us">
+                <Mail className="w-4 h-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-8">
-            <h3 className="font-sans text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">Navigation</h3>
-            <ul className="space-y-4">
-              {shopLinks.map((link) => (
-                <li key={link.name}>
-                  <Link href={link.href} className="text-white/70 hover:text-white hover:translate-x-1 inline-block transition-all duration-200 font-light text-sm">
-                    {link.name}
-                  </Link>
+          {[
+            { title: "Shop", links: shopLinks },
+            { title: "Company", links: companyLinks },
+          ].map((col) => (
+            <div key={col.title} className="space-y-4">
+              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">{col.title}</h3>
+              <ul className="space-y-3">
+                {col.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-white/90 hover:text-white hover:underline text-sm">
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          <div className="space-y-4">
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">Contact & help</h3>
+            <ul className="space-y-3 text-sm text-white/90">
+              <li className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Greater Toronto Area, Ontario, Canada</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Mail className="w-4 h-4" aria-hidden="true" />
+                <a href="mailto:hello@celebrationfinds.com" className="hover:underline">hello@celebrationfinds.com</a>
+              </li>
+              {helpLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="hover:underline">{link.name}</Link>
                 </li>
               ))}
             </ul>
           </div>
-
-          {/* Brand/B2B */}
-          <div className="space-y-8">
-            <h3 className="font-sans text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">Business</h3>
-            <ul className="space-y-4">
-              {brandLinks.map((link) => (
-                <li key={link.name}>
-                  <Link href={link.href} className="text-white/70 hover:text-white hover:translate-x-1 inline-block transition-all duration-200 font-light text-sm">
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Support */}
-          <div className="space-y-8">
-            <h3 className="font-sans text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">Our Studio</h3>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3 text-white/60 text-sm font-light">
-                <MapPin className="w-4 h-4 text-[var(--color-accent-gold)] shrink-0 mt-0.5" />
-                <span>Toronto, Ontario, Canada</span>
-              </li>
-              <li className="flex items-center gap-3 text-white/60 text-sm font-light">
-                <Mail className="w-4 h-4 text-[var(--color-accent-gold)]" />
-                <span>hello@celebrationfinds.com</span>
-              </li>
-              <li className="pt-4">
-                 <Link href="/faq" className="text-[var(--color-accent-gold)] text-xs font-semibold tracking-widest uppercase hover:underline underline-offset-4">
-                   View Help Center →
-                 </Link>
-              </li>
-            </ul>
-          </div>
         </div>
 
-        {/* Bottom Banner */}
-        <div className="border-t border-white/10 pt-10 flex flex-col lg:flex-row items-center justify-between text-[10px] text-white/40 uppercase tracking-[0.2em] gap-6">
-          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
-            <p>© {new Date().getFullYear()} Celebration Finds. Handcrafted with Care.</p>
-            <div className="flex items-center gap-4">
-              <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-              <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
-            </div>
-          </div>
-          <div className="flex items-center space-x-8">
-            <div className="flex items-center space-x-2">
-              <span className="w-1 h-1 bg-[var(--color-accent-gold)] rounded-full animate-pulse"></span>
-              <span>Safe Checkout</span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <span className="w-1 h-1 bg-[var(--color-accent-gold)] rounded-full animate-pulse"></span>
-              <span>Global Logistics</span>
-            </div>
-          </div>
+        <div className="border-t border-white/15 pt-8 text-sm text-white/80">
+          <p>© {new Date().getFullYear()} Celebration Finds. Handmade with care in the GTA.</p>
         </div>
       </div>
     </footer>

@@ -30,7 +30,7 @@ function FreeShippingBar({ total }: { total: number }) {
           transition={transitions.normal}
         />
       </div>
-      <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 text-center">
+      <p className="text-xs font-bold uppercase tracking-widest text-slate-500 text-center">
         {pct >= 100 ? (
           <span className="text-[#1A4338]">🎉 You&apos;ve unlocked free shipping!</span>
         ) : (
@@ -76,7 +76,7 @@ function CartItemRow({
           </p>
           <button
             onClick={() => onSoftRemove(item.id)}
-            className="shrink-0 text-slate-300 hover:text-red-400 transition-colors"
+            className="shrink-0 text-slate-600 hover:text-red-400 transition-colors"
             aria-label="Remove item"
           >
             <Trash2 className="w-4 h-4" />
@@ -87,7 +87,7 @@ function CartItemRow({
         {isStale && (
           <div className="flex items-center gap-1 text-amber-600">
             <AlertTriangle className="w-3 h-3" />
-            <span className="text-[9px] font-bold uppercase tracking-widest">
+            <span className="text-xs font-bold uppercase tracking-widest">
               Price may have changed
             </span>
           </div>
@@ -99,7 +99,7 @@ function CartItemRow({
             {describeCartItem(item.customizations).slice(0, 4).map((line) => (
               <li
                 key={line.key}
-                className="flex items-center gap-2 text-[10px] text-slate-500"
+                className="flex items-center gap-2 text-xs text-slate-500"
               >
                 {line.swatch && (
                   <span
@@ -108,7 +108,7 @@ function CartItemRow({
                   />
                 )}
                 <span className="truncate">
-                  <span className="text-slate-400 uppercase tracking-wider">{line.label}: </span>
+                  <span className="text-slate-600 uppercase tracking-wider">{line.label}: </span>
                   {line.display}
                 </span>
               </li>
@@ -217,10 +217,10 @@ export default function CartDrawer() {
             <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <ShoppingBag className="w-5 h-5 text-[#1A4338]" />
-                <span className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-800">
+                <span className="font-sans text-xs font-bold uppercase tracking-widest text-slate-800">
                   Your Bag
                   {items.length > 0 && (
-                    <span className="ml-2 inline-flex items-center justify-center w-5 h-5 bg-[#1A4338] text-white text-[9px] rounded-full">
+                    <span className="ml-2 inline-flex items-center justify-center w-5 h-5 bg-[#1A4338] text-white text-xs rounded-full">
                       {items.length}
                     </span>
                   )}
@@ -228,7 +228,7 @@ export default function CartDrawer() {
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-2 text-slate-400 hover:text-slate-800 transition-colors"
+                className="p-2 text-slate-600 hover:text-slate-800 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -254,7 +254,7 @@ export default function CartDrawer() {
                     </span>
                     <button
                       onClick={() => undo(id)}
-                      className="flex items-center gap-1.5 text-[#D4AF37] font-bold uppercase tracking-widest text-[10px] hover:underline"
+                      className="flex items-center gap-1.5 text-[var(--color-accent-gold-text)] font-bold uppercase tracking-widest text-xs hover:underline"
                     >
                       <Undo2 className="w-3.5 h-3.5" />
                       Undo
@@ -268,14 +268,14 @@ export default function CartDrawer() {
             <div className="flex-grow overflow-y-auto px-6">
               {items.filter(i => !pendingIds.includes(i.id)).length === 0 && !pendingIds.length ? (
                 <div className="flex flex-col items-center justify-center h-full space-y-6 text-center">
-                  <ShoppingBag className="w-12 h-12 text-slate-200" />
+                  <ShoppingBag className="w-12 h-12 text-slate-600" />
                   <div className="space-y-2">
                     <p className="font-serif text-xl text-slate-600">Your bag is empty.</p>
-                    <p className="text-xs text-slate-400">Explore our collections to find the perfect custom gift.</p>
+                    <p className="text-xs text-slate-600">Explore our collections to find the perfect custom gift.</p>
                   </div>
                   <button
                     onClick={() => setIsOpen(false)}
-                    className="px-6 py-3 border border-[#1A4338] text-[#1A4338] text-[10px] font-bold uppercase tracking-widest hover:bg-[#1A4338] hover:text-white transition-all"
+                    className="px-6 py-3 border border-[#1A4338] text-[#1A4338] text-xs font-bold uppercase tracking-widest hover:bg-[#1A4338] hover:text-white transition-all"
                   >
                     Browse Shop
                   </button>
@@ -302,22 +302,22 @@ export default function CartDrawer() {
               <div className="px-6 py-6 border-t border-slate-100 space-y-4">
                 {/* Order total */}
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                  <span className="text-xs font-bold uppercase tracking-widest text-slate-500">
                     Subtotal
                   </span>
                   <span className="font-serif text-2xl font-medium text-slate-800">
                     ${Number(totalPrice || 0).toFixed(2)}
                   </span>
                 </div>
-                <p className="text-[9px] text-slate-400 uppercase tracking-widest font-bold">
+                <p className="text-xs text-slate-600 uppercase tracking-widest font-bold">
                   Taxes and shipping calculated at checkout
                 </p>
 
                 {checkoutError && (
-                  <p className="text-[10px] text-red-500 font-medium text-center">{checkoutError}</p>
+                  <p className="text-xs text-red-500 font-medium text-center">{checkoutError}</p>
                 )}
                 <button
-                  className="w-full py-5 bg-[#1A4338] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#1A4338]/90 transition-all shadow-xl hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-5 bg-[#1A4338] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1A4338]/90 transition-all shadow-xl hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   onClick={handleCheckout}
                   disabled={isCheckingOut}
                 >
@@ -333,7 +333,7 @@ export default function CartDrawer() {
 
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="w-full py-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-800 transition-colors"
+                  className="w-full py-3 text-xs font-bold uppercase tracking-widest text-slate-600 hover:text-slate-800 transition-colors"
                 >
                   Continue Shopping
                 </button>

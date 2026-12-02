@@ -77,7 +77,7 @@ export default function BelowFoldSections({ lookbookItems }: BelowFoldSectionsPr
       <section className="below-fold py-24 px-6 bg-white border-t border-[var(--color-border-subtle)]/50">
         <div className="max-w-[1440px] mx-auto">
           <div className="text-center mb-12">
-            <span className="text-xs font-semibold tracking-[0.3em] uppercase text-[var(--color-accent-gold)] mb-4 block">
+            <span className="text-xs font-semibold tracking-[0.3em] uppercase text-[var(--color-accent-gold-text)] mb-4 block">
               @celebrationfinds
             </span>
             <h2 className="text-h2 font-serif text-[var(--color-text-primary)] mb-3">
@@ -100,7 +100,7 @@ export default function BelowFoldSections({ lookbookItems }: BelowFoldSectionsPr
                   sizes="(max-width: 768px) 50vw, 25vw"
                 />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-300 flex items-center justify-center">
-                  <span className="text-white text-[10px] font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span className="text-white text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     {photo.alt}
                   </span>
                 </div>
@@ -113,7 +113,7 @@ export default function BelowFoldSections({ lookbookItems }: BelowFoldSectionsPr
               href="https://www.instagram.com/celebrationfinds"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-widest text-[var(--color-text-primary)] hover:text-[var(--color-accent-gold)] luxury-transition group"
+              className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-[var(--color-text-primary)] hover:text-[var(--color-accent-gold-text)] luxury-transition group"
             >
               <span>Follow our journey → @celebrationfinds</span>
               <div className="w-8 h-px bg-current group-hover:w-14 luxury-transition" />

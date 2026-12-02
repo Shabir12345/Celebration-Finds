@@ -31,7 +31,7 @@ export default function RibbonSelector({
           {label} {required && <span className="text-primary">*</span>}
         </label>
         {description && (
-          <p className="text-[11px] text-slate-400 font-medium">{description}</p>
+          <p className="text-xs text-slate-600 font-medium">{description}</p>
         )}
       </div>
 
@@ -70,21 +70,21 @@ export default function RibbonSelector({
                     {opt.icon}
                   </span>
                 )}
-                <span className="block text-[11px] font-bold uppercase tracking-widest">
+                <span className="block text-xs font-bold uppercase tracking-widest">
                   {opt.label}
                 </span>
                 {opt.priceModifier && opt.priceModifier > 0 && (
                   <span
                     className={cn(
-                      "block text-[10px] font-medium mt-1",
-                      isSelected ? "text-white/70" : "text-slate-400"
+                      "block text-xs font-medium mt-1",
+                      isSelected ? "text-white/70" : "text-slate-600"
                     )}
                   >
                     +${opt.priceModifier}
                   </span>
                 )}
                 {isOutOfStock && (
-                  <span className="absolute top-1 right-1 text-[9px] font-bold text-slate-400 uppercase">
+                  <span className="absolute top-1 right-1 text-xs font-bold text-slate-600 uppercase">
                     Sold out
                   </span>
                 )}
@@ -97,7 +97,7 @@ export default function RibbonSelector({
           <motion.p
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-[11px] font-medium text-red-500"
+            className="text-xs font-medium text-red-500"
           >
             {error}
           </motion.p>

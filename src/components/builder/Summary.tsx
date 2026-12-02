@@ -40,7 +40,7 @@ export function Summary({ schema, values, onEditField, isSuccess }: Props) {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--color-accent-emerald)]">
+        <p className="text-xs font-bold uppercase tracking-[0.3em] text-[var(--color-accent-emerald)]">
           Review &amp; Confirm
         </p>
         <h2 className="font-serif text-3xl text-[var(--color-text-primary)] tracking-tight">
@@ -59,7 +59,7 @@ export function Summary({ schema, values, onEditField, isSuccess }: Props) {
           return (
             <div key={line.key} className="flex items-start justify-between gap-4 py-4">
               <div className="space-y-1">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--color-text-tertiary)]">
+                <p className="text-xs font-bold uppercase tracking-widest text-[var(--color-text-tertiary)]">
                   {line.label}
                 </p>
                 <div className="flex items-center gap-3">
@@ -75,7 +75,7 @@ export function Summary({ schema, values, onEditField, isSuccess }: Props) {
               <button
                 type="button"
                 onClick={() => onEditField(stepIndex)}
-                className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-[var(--color-text-tertiary)] hover:text-[var(--color-accent-emerald)] luxury-transition"
+                className="flex items-center gap-1 text-xs font-bold uppercase tracking-widest text-[var(--color-text-tertiary)] hover:text-[var(--color-accent-emerald)] luxury-transition"
               >
                 <Edit3 className="w-3 h-3" />
                 Edit

@@ -29,7 +29,7 @@ export default function HowItWorks() {
       
       <div className="container relative z-10 mx-auto px-4 md:px-6 text-center space-y-20">
         <div className="space-y-4 max-w-2xl mx-auto">
-          <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary">The Process</p>
+          <p className="text-xs font-bold uppercase tracking-[0.4em] text-primary">The Process</p>
           <h2 className="font-serif text-4xl md:text-6xl font-bold text-accent tracking-tighter leading-none">
             From Vision to <span className="italic text-primary">Celebration</span>
           </h2>
@@ -42,7 +42,7 @@ export default function HowItWorks() {
           {steps.map((step, idx) => (
             <div key={idx} className="relative group text-center space-y-8">
               <div className="relative">
-                <p className="absolute -top-10 left-1/2 -translate-x-1/2 font-serif text-8xl md:text-9xl font-bold text-slate-100/60 group-hover:text-primary/10 transition-colors duration-500">
+                <p className="absolute -top-10 left-1/2 -translate-x-1/2 font-serif text-8xl md:text-9xl font-bold text-slate-600/60 group-hover:text-primary/10 transition-colors duration-500">
                   {step.step}
                 </p>
                 <div className="relative z-10 w-24 h-24 mx-auto bg-white rounded-full flex items-center justify-center shadow-xl group-hover:-translate-y-2 transition-transform duration-500">
@@ -54,7 +54,7 @@ export default function HowItWorks() {
                 <h3 className="font-serif text-2xl font-bold text-accent group-hover:text-primary transition-colors">
                   {step.title}
                 </h3>
-                <p className="text-sm text-slate-400 font-medium leading-relaxed max-w-[250px] mx-auto tracking-wide">
+                <p className="text-sm text-slate-600 font-medium leading-relaxed max-w-[250px] mx-auto tracking-wide">
                   {step.description}
                 </p>
               </div>

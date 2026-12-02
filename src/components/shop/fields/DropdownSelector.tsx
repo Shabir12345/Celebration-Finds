@@ -36,7 +36,7 @@ export default function DropdownSelector({
           {label} {required && <span className="text-primary">*</span>}
         </label>
         {description && (
-          <p className="text-[11px] text-slate-400 font-medium">{description}</p>
+          <p className="text-xs text-slate-600 font-medium">{description}</p>
         )}
       </div>
 
@@ -51,7 +51,7 @@ export default function DropdownSelector({
           onBlur={onBlur}
           className={cn(
             "w-full appearance-none bg-white border px-4 py-4 pr-10 text-sm font-medium outline-none transition-all cursor-pointer",
-            value ? "text-slate-800" : "text-slate-400",
+            value ? "text-slate-800" : "text-slate-600",
             error
               ? "border-red-400 focus:border-red-500 ring-1 ring-red-200"
               : "border-slate-200 focus:border-[#1A4338] focus:ring-1 focus:ring-[#1A4338]/20"
@@ -74,13 +74,13 @@ export default function DropdownSelector({
         </select>
 
         {/* Chevron icon */}
-        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600 pointer-events-none" />
 
         {error && (
           <motion.p
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-[11px] font-medium text-red-500 mt-2"
+            className="text-xs font-medium text-red-500 mt-2"
           >
             {error}
           </motion.p>

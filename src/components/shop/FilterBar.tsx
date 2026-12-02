@@ -60,7 +60,7 @@ export default function FilterBar({
             <button
               onClick={() => dispatch({ type: "SET_CATEGORY", payload: null })}
               className={cn(
-                "text-[10px] font-bold uppercase tracking-widest shrink-0 pb-0.5 transition-all luxury-transition",
+                "text-xs font-bold uppercase tracking-widest shrink-0 pb-0.5 transition-all luxury-transition",
                 !state.category
                   ? "text-[var(--color-accent-emerald)] border-b-2 border-[var(--color-accent-emerald)]"
                   : "text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]"
@@ -79,7 +79,7 @@ export default function FilterBar({
                   })
                 }
                 className={cn(
-                  "text-[10px] font-bold uppercase tracking-widest shrink-0 pb-0.5 transition-all luxury-transition",
+                  "text-xs font-bold uppercase tracking-widest shrink-0 pb-0.5 transition-all luxury-transition",
                   state.category === cat
                     ? "text-[var(--color-accent-emerald)] border-b-2 border-[var(--color-accent-emerald)]"
                     : "text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)]"
@@ -108,7 +108,7 @@ export default function FilterBar({
             {searchVal && (
               <button
                 onClick={() => handleSearch("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-700"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -118,6 +118,7 @@ export default function FilterBar({
           {/* Sort dropdown */}
           <div className="relative">
             <select
+              aria-label="Sort products"
               value={state.sortBy}
               onChange={(e) =>
                 dispatch({ type: "SET_SORT", payload: e.target.value as SortOption })
@@ -137,11 +138,11 @@ export default function FilterBar({
           {activeFilterCount > 0 && (
             <button
               onClick={onReset}
-              className="flex items-center gap-2 h-11 px-5 border border-dashed border-[var(--color-border-subtle)] text-[10px] font-bold uppercase tracking-widest text-[var(--color-text-secondary)] hover:border-red-400 hover:text-[var(--color-status-error)] transition-all shrink-0"
+              className="flex items-center gap-2 h-11 px-5 border border-dashed border-[var(--color-border-subtle)] text-xs font-bold uppercase tracking-widest text-[var(--color-text-secondary)] hover:border-red-400 hover:text-[var(--color-status-error)] transition-all shrink-0"
             >
               <X className="w-3.5 h-3.5" />
               Clear{" "}
-              <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] text-[9px]">
+              <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] text-xs">
                 {activeFilterCount}
               </span>
             </button>

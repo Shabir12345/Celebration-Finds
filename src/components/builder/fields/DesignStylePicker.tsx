@@ -43,7 +43,7 @@ export function DesignStylePicker({ options, value, onChange }: Props) {
             <div className="p-3 space-y-0.5">
               <p className="font-serif text-sm text-[var(--color-text-primary)] leading-tight">{d.name}</p>
               {d.description && (
-                <p className="text-[11px] text-[var(--color-text-tertiary)] leading-snug">{d.description}</p>
+                <p className="text-xs text-[var(--color-text-tertiary)] leading-snug">{d.description}</p>
               )}
             </div>
           </motion.button>

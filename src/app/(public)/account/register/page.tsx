@@ -3,7 +3,7 @@ import RegisterForm from "@/components/auth/RegisterForm";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Create Account | Celebration Finds",
+  title: "Create Account",
   description: "Create your Celebration Finds account to save designs and manage orders.",
 };
 
@@ -18,7 +18,7 @@ export default function RegisterPage() {
               Celebration Finds
             </span>
           </Link>
-          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-slate-600">
             Create an Account
           </p>
         </div>

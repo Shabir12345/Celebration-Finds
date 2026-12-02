@@ -3,7 +3,7 @@ import LoginForm from "@/components/auth/LoginForm";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Sign In | Celebration Finds",
+  title: "Sign In",
   description: "Sign in to your Celebration Finds account to manage your orders and customisations.",
 };
 
@@ -18,7 +18,7 @@ export default function LoginPage() {
               Celebration Finds
             </span>
           </Link>
-          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-slate-600">
             Welcome Back
           </p>
         </div>
@@ -28,7 +28,7 @@ export default function LoginPage() {
           <LoginForm />
         </div>
 
-        <p className="text-center text-[10px] font-bold uppercase tracking-widest text-slate-400">
+        <p className="text-center text-xs font-bold uppercase tracking-widest text-slate-600">
           <Link href="/shop" className="hover:text-[#1A4338] transition-colors">
             Continue as Guest →
           </Link>

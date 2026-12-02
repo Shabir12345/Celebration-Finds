@@ -95,7 +95,7 @@ export function GiftBoxPreview({ values }: Props) {
           >
             <div className="absolute inset-2 flex flex-col items-center justify-center text-center px-2">
               {occasion && (
-                <p className="text-[9px] uppercase tracking-widest mb-1" style={{ color: accent, fontWeight: 700 }}>
+                <p className="text-xs uppercase tracking-widest mb-1" style={{ color: accent, fontWeight: 700 }}>
                   {occasion.emoji} {occasion.name}
                 </p>
               )}

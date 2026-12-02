@@ -91,7 +91,7 @@ export const TextEngravingInput = React.forwardRef<HTMLInputElement, TextEngravi
             className={cn(
               "absolute left-0 cursor-text luxury-transition font-sans pointer-events-none",
               isFocused || (value && value !== "")
-                ? "-top-4 text-[12px] font-medium text-[var(--color-accent-gold)] uppercase tracking-wider" 
+                ? "-top-4 text-[12px] font-medium text-[var(--color-accent-gold-text)] uppercase tracking-wider" 
                 : "top-4 text-[16px] text-[var(--color-text-tertiary)] peer-placeholder-shown:top-4 peer-placeholder-shown:text-[16px]",
               error && "text-[var(--color-status-error)]"
             )}

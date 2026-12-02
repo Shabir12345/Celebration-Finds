@@ -53,7 +53,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               className={cn(
                 "absolute left-0 cursor-text luxury-transition font-sans pointer-events-none",
                 isFocused || (props.value && props.value !== "") || props.type === "date"
-                  ? "-top-3 text-[12px] font-medium text-[var(--color-accent-gold)]"
+                  ? "-top-3 text-[12px] font-medium text-[var(--color-accent-gold-text)]"
                   : "top-3 text-[16px] text-[var(--color-text-tertiary)] peer-placeholder-shown:top-3 peer-placeholder-shown:text-[16px]",
                 error && "text-[var(--color-status-error)]"
               )}

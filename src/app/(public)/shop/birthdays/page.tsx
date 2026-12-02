@@ -8,7 +8,7 @@ import { Metadata } from "next";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Birthday Party Favors | Custom & Personalized | Celebration Finds",
+  title: "Personalized Birthday Party Favors",
   description: "Make every birthday memorable with custom party favors. Personalized candles, gift boxes, and more. Handcrafted in Toronto. Minimum 25 items.",
   alternates: { canonical: "/shop/birthdays" },
 };
@@ -56,7 +56,7 @@ export default async function BirthdayFavorsPage() {
         <div className="container mx-auto px-4 md:px-6 flex flex-col items-center justify-center text-center space-y-6">
           <Breadcrumb items={[{ label: "Shop", href: "/shop" }, { label: "Birthday Favors" }]} />
           <div className="space-y-4 max-w-3xl">
-            <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold)]">Birthday Party Favors</p>
+            <p className="text-xs font-bold uppercase tracking-[0.4em] text-[var(--color-accent-gold-text)]">Birthday Party Favors</p>
             <h1 className="font-serif text-5xl md:text-7xl font-bold text-[var(--color-text-primary)] tracking-tighter leading-none">
               Custom Birthday Party Favors
             </h1>
@@ -97,7 +97,7 @@ export default async function BirthdayFavorsPage() {
           <div className="mt-12 p-8 bg-[var(--color-bg-secondary)] rounded-2xl text-center space-y-4">
             <p className="font-serif text-xl font-bold text-[var(--color-text-primary)]">Planning something unique?</p>
             <p className="text-sm text-[var(--color-text-secondary)]">We create fully custom birthday favors for every theme, age, and aesthetic. Tell us your vision.</p>
-            <Link href="/#inquiry" className="inline-block px-8 py-3 bg-[var(--color-text-primary)] text-white text-[11px] font-bold uppercase tracking-widest hover:bg-[var(--color-accent-gold)] transition-all">
+            <Link href="/#inquiry" className="inline-block px-8 py-3 bg-[var(--color-text-primary)] text-white text-xs font-bold uppercase tracking-widest hover:bg-[var(--color-accent-gold)] transition-all">
               Get in Touch →
             </Link>
           </div>

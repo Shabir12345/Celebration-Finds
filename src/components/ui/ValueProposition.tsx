@@ -19,7 +19,7 @@ export const ValueProposition = () => {
           className="flex flex-col items-center text-center space-y-6"
         >
           <div className="w-16 h-16 rounded-full bg-[var(--color-bg-secondary)] flex items-center justify-center border border-[var(--color-border-subtle)]">
-            <ShieldCheck className="w-6 h-6 text-[var(--color-accent-gold)]" />
+            <ShieldCheck className="w-6 h-6 text-[var(--color-accent-gold-text)]" />
           </div>
           <div className="space-y-3">
             <h3 className="text-h3 font-serif text-[var(--color-text-primary)] tracking-tight">Artisanal Craftsmanship</h3>
@@ -37,7 +37,7 @@ export const ValueProposition = () => {
           className="flex flex-col items-center text-center space-y-6"
         >
           <div className="w-16 h-16 rounded-full bg-[var(--color-bg-secondary)] flex items-center justify-center border border-[var(--color-border-subtle)]">
-            <Zap className="w-6 h-6 text-[var(--color-accent-gold)]" />
+            <Zap className="w-6 h-6 text-[var(--color-accent-gold-text)]" />
           </div>
           <div className="space-y-3">
             <h3 className="text-h3 font-serif text-[var(--color-text-primary)] tracking-tight">Seamless Personalization</h3>
@@ -55,7 +55,7 @@ export const ValueProposition = () => {
           className="flex flex-col items-center text-center space-y-6"
         >
           <div className="w-16 h-16 rounded-full bg-[var(--color-bg-secondary)] flex items-center justify-center border border-[var(--color-border-subtle)]">
-            <Sparkles className="w-6 h-6 text-[var(--color-accent-gold)]" />
+            <Sparkles className="w-6 h-6 text-[var(--color-accent-gold-text)]" />
           </div>
           <div className="space-y-3">
             <h3 className="text-h3 font-serif text-[var(--color-text-primary)] tracking-tight">Curated for Milestones</h3>

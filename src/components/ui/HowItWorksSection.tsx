@@ -1,75 +1,39 @@
 import Link from "next/link";
 
 const STEPS = [
-  {
-    num: "01",
-    icon: "🔍",
-    title: "Browse & Choose",
-    body: "Explore our collections and choose the favor that matches your event's style and vision.",
-  },
-  {
-    num: "02",
-    icon: "🎨",
-    title: "Customize the Details",
-    body: "Select your ribbon colors, scents, personalization text, and quantity using our easy design tool.",
-  },
-  {
-    num: "03",
-    icon: "✋",
-    title: "We Handcraft Your Order",
-    body: "Our Toronto studio crafts every piece by hand using premium materials within 2–3 weeks.",
-  },
-  {
-    num: "04",
-    icon: "📦",
-    title: "Delivered to Your Celebration",
-    body: "Your insured order ships directly to your venue or door, perfectly packaged and ready to wow.",
-  },
+  { num: "1", title: "Pick your favor", body: "Perfume, chocolate or candle. Start from one of our real designs." },
+  { num: "2", title: "Add your details and pay", body: "Names, date, colours and quantity. See your price, then pay securely by card." },
+  { num: "3", title: "Approve your free proof", body: "We email a design proof within 24 hours and adjust it until you love it." },
+  { num: "4", title: "We make it by hand", body: "We start once you approve. Pick up in the GTA or we ship across Canada." },
 ];
 
 export function HowItWorksSection() {
   return (
-    <section className="py-24 px-6 bg-white border-t border-[var(--color-border-subtle)]/50">
-      <div className="max-w-[1440px] mx-auto">
-        <div className="text-center mb-16">
-          <span className="text-xs font-semibold tracking-[0.3em] uppercase text-[var(--color-accent-gold)] mb-3 block">
-            Simple by Design
-          </span>
-          <h2 className="text-h2 font-serif text-[var(--color-text-primary)] mb-4">
-            Your Custom Favor Journey
+    <section className="py-24 px-4 md:px-6 bg-white border-y border-[var(--color-border-subtle)]" aria-labelledby="how-it-works">
+      <div className="max-w-[1280px] mx-auto">
+        <div className="text-center mb-14 space-y-3">
+          <h2 id="how-it-works" className="font-serif text-4xl md:text-5xl text-[var(--color-text-primary)]">
+            Ordering takes about 2 minutes
           </h2>
+          <p className="text-[var(--color-text-secondary)]">We start making your favors only after you approve your design.</p>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
-          {STEPS.map((step, i) => (
-            <div key={step.num} className="flex flex-col items-center text-center lg:items-start lg:text-left space-y-4">
-              <div className="flex items-center gap-4 w-full">
-                <span className="text-3xl">{step.icon}</span>
-                {i < STEPS.length - 1 && (
-                  <div className="hidden lg:block flex-1 h-px bg-[var(--color-border-subtle)]" />
-                )}
-              </div>
-              <div className="space-y-2">
-                <p className="font-sans text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--color-text-tertiary)]">
-                  Step {step.num}
-                </p>
-                <h3 className="font-serif text-xl font-bold text-[var(--color-text-primary)]">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed font-light">
-                  {step.body}
-                </p>
-              </div>
-            </div>
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          {STEPS.map((step) => (
+            <li key={step.num} className="space-y-3">
+              <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-accent-emerald)] text-white font-semibold" aria-hidden="true">
+                {step.num}
+              </span>
+              <h3 className="font-serif text-xl text-[var(--color-text-primary)]">{step.title}</h3>
+              <p className="text-[var(--color-text-secondary)] leading-relaxed">{step.body}</p>
+            </li>
           ))}
-        </div>
-
+        </ol>
         <div className="text-center">
           <Link
-            href="/shop"
-            className="inline-flex items-center gap-3 px-10 py-4 bg-[var(--color-text-primary)] text-white text-[11px] font-bold uppercase tracking-widest hover:bg-[var(--color-accent-gold)] luxury-transition shadow-lg hover:-translate-y-0.5"
+            href="/order"
+            className="inline-flex items-center justify-center rounded-full bg-[var(--color-accent-emerald)] text-white font-semibold px-10 py-4 hover:opacity-90 transition-opacity"
           >
-            Start Personalizing →
+            Start my order
           </Link>
         </div>
       </div>

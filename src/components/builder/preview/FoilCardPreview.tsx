@@ -90,7 +90,7 @@ export function FoilCardPreview({ values }: Props) {
           className="absolute bottom-4 right-4 bg-white/85 backdrop-blur-md px-3 py-2 border rounded-sm"
           style={{ borderColor: `${foilHex}55` }}
         >
-          <p className="text-[9px] uppercase tracking-widest font-bold" style={{ color: foilHex }}>
+          <p className="text-xs uppercase tracking-widest font-bold" style={{ color: foilHex }}>
             Foil
           </p>
           <p className="font-serif text-sm italic text-[var(--color-text-primary)]">{foil.name}</p>

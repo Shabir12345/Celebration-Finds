@@ -38,7 +38,7 @@ export function GenericSelect({ options, value, onChange }: Props) {
                 )}
               </div>
               {o.priceModifier ? (
-                <span className="shrink-0 text-[11px] tracking-wider text-[var(--color-accent-emerald)]">
+                <span className="shrink-0 text-xs tracking-wider text-[var(--color-accent-emerald)]">
                   +${o.priceModifier.toFixed(2)}
                 </span>
               ) : null}

@@ -67,7 +67,7 @@ export default function RegisterForm({ redirectTo = "/account" }: RegisterFormPr
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+          <label className="text-xs font-bold uppercase tracking-widest text-slate-500">
             First Name <span className="text-[#1A4338]">*</span>
           </label>
           <input
@@ -79,7 +79,7 @@ export default function RegisterForm({ redirectTo = "/account" }: RegisterFormPr
           />
         </div>
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+          <label className="text-xs font-bold uppercase tracking-widest text-slate-500">
             Last Name <span className="text-[#1A4338]">*</span>
           </label>
           <input
@@ -93,7 +93,7 @@ export default function RegisterForm({ redirectTo = "/account" }: RegisterFormPr
       </div>
 
       <div className="space-y-1.5">
-        <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+        <label className="text-xs font-bold uppercase tracking-widest text-slate-500">
           Email Address <span className="text-[#1A4338]">*</span>
         </label>
         <input
@@ -107,7 +107,7 @@ export default function RegisterForm({ redirectTo = "/account" }: RegisterFormPr
       </div>
 
       <div className="space-y-1.5">
-        <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+        <label className="text-xs font-bold uppercase tracking-widest text-slate-500">
           Password <span className="text-[#1A4338]">*</span>
         </label>
         <div className="relative">
@@ -122,7 +122,7 @@ export default function RegisterForm({ redirectTo = "/account" }: RegisterFormPr
           <button
             type="button"
             onClick={() => setShowPw((s) => !s)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-700"
           >
             {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
@@ -136,7 +136,7 @@ export default function RegisterForm({ redirectTo = "/account" }: RegisterFormPr
               <div className={cn("flex-1 rounded-full", strength >= 2 ? "bg-green-400" : "bg-slate-200")} />
               <div className={cn("flex-1 rounded-full", strength >= 3 ? "bg-[#1A4338]" : "bg-slate-200")} />
             </div>
-            <div className="flex flex-col gap-1 text-[11px] text-slate-500">
+            <div className="flex flex-col gap-1 text-xs text-slate-500">
               <span className={isLength ? "text-[#1A4338]" : ""}>
                 <Check className="w-3 h-3 inline mr-1" /> At least 8 characters
               </span>
@@ -152,7 +152,7 @@ export default function RegisterForm({ redirectTo = "/account" }: RegisterFormPr
       </div>
 
       {error && (
-        <p className="text-[11px] text-red-500 font-medium bg-red-50 border border-red-100 px-4 py-3">
+        <p className="text-xs text-red-500 font-medium bg-red-50 border border-red-100 px-4 py-3">
           {error}
         </p>
       )}
@@ -160,7 +160,7 @@ export default function RegisterForm({ redirectTo = "/account" }: RegisterFormPr
       <button
         type="submit"
         disabled={loading}
-        className="w-full h-14 bg-[#1A4338] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#1A4338]/90 transition-all shadow-lg disabled:opacity-60 flex items-center justify-center gap-2"
+        className="w-full h-14 bg-[#1A4338] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1A4338]/90 transition-all shadow-lg disabled:opacity-60 flex items-center justify-center gap-2"
       >
         {loading && <Loader2 className="w-4 h-4 animate-spin" />}
         {loading ? "Creating Account…" : "Create Account"}

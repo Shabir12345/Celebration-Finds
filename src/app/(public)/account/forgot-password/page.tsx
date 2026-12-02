@@ -3,7 +3,7 @@ import ForgotPasswordForm from "@/components/auth/ForgotPasswordForm";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Forgot Password | Celebration Finds",
+  title: "Forgot Password",
   description: "Reset your Celebration Finds account password.",
 };
 
@@ -18,7 +18,7 @@ export default function ForgotPasswordPage() {
               Celebration Finds
             </span>
           </Link>
-          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-slate-600">
             Reset Password
           </p>
         </div>
