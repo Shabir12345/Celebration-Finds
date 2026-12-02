@@ -42,8 +42,8 @@ const FAQ = [
     answer: `${perfume.minQuantity} perfume favors. Most customers order 50 to 150 for weddings and 25 to 60 for showers.`,
   },
   {
-    question: "Do I pay before I see my design?",
-    answer: "No. We send a free design proof within 24 hours. A 50% deposit confirms your order once you love it, and the balance is due at pick-up or before shipping.",
+    question: "When do I see my design?",
+    answer: "You pay online when you order, then we email a free design proof within 24 hours. We adjust it until you love it and start making your favors only after you approve it.",
   },
   {
     question: "Which events are perfume favors good for?",
@@ -110,11 +110,11 @@ export default function PerfumeFavorsPage() {
               </div>
             </div>
             <p className="text-sm text-[var(--color-text-secondary)]">
-              Minimum {perfume.minQuantity} · Free design proof in 24 hours · No payment until you approve
+              Minimum {perfume.minQuantity} · Pay online · Free design proof to approve before we start
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <a href="#order" className="inline-flex justify-center rounded-full bg-[var(--color-accent-emerald)] text-white font-semibold px-8 py-4 hover:opacity-90">
-                Get my free design proof
+                Order now
               </a>
               <a href="#pricing" className="inline-flex justify-center rounded-full border border-[var(--color-text-primary)] text-[var(--color-text-primary)] font-semibold px-8 py-4 hover:bg-white">
                 See prices
@@ -217,7 +217,7 @@ export default function PerfumeFavorsPage() {
       <section id="order" className="py-16 px-4 md:px-6 bg-[var(--color-bg-secondary)] scroll-mt-24">
         <div className="max-w-[1200px] mx-auto">
           <h2 className="font-serif text-3xl md:text-4xl text-[var(--color-text-primary)] mb-2">Order your perfume favors</h2>
-          <p className="text-[var(--color-text-secondary)] mb-10">Takes about 2 minutes. You&apos;ll get a free design proof within 24 hours.</p>
+          <p className="text-[var(--color-text-secondary)] mb-10">Takes about 2 minutes. Pay securely online, then approve your free design proof by email.</p>
           <Suspense fallback={<div className="min-h-[900px]" aria-hidden="true" />}>
             <KeyedOrderForm />
           </Suspense>

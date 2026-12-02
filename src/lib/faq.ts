@@ -16,7 +16,7 @@ export const ORDER_FAQ: FaqItem[] = [
   {
     question: "Will I see my design before I pay?",
     answer:
-      "Yes. We send a free design proof within 24 hours of your request and adjust it until you love it. A 50% deposit confirms the order and the balance is due at pick-up or before shipping.",
+      "Yes. After you order and pay online, we email a free design proof within 24 hours and adjust it until you love it. We start making your favors only after you approve it.",
   },
   {
     question: "What is the minimum order?",

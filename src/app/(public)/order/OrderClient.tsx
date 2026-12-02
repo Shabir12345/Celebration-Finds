@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { PERFUME_TIERS } from "@/lib/perfume-pricing";
+import { PROVINCES, shippingFee } from "@/lib/quick-order";
 import { DESIGNS, FAVORS, ORDER_COLOURS, ORDER_OCCASIONS, estimate, getDesign, getFavor, type FavorId } from "@/lib/catalog";
 
 const money = (n: number) => `$${n.toFixed(2)}`;
@@ -39,9 +40,14 @@ export default function OrderClient({ lockedFavor }: Props = {}) {
   const n = (step: number) => (lockedFavor ? step - 1 : step);
   const [colour, setColour] = useState<string>("ivory_gold");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [delivery, setDelivery] = useState<"pickup" | "ship">("pickup");
+  const [province, setProvince] = useState("ON");
+  const cancelled = params.get("cancelled") === "1";
 
   const designs = useMemo(() => DESIGNS.filter((d) => d.favor === favorId), [favorId]);
   const est = estimate(favor, quantity, vinyl);
+  const shipping = shippingFee(favorId, est.qty, delivery, province);
+  const total = est.total + shipping;
 
   function chooseFavor(id: FavorId) {
     setFavorId(id);
@@ -65,7 +71,9 @@ export default function OrderClient({ lockedFavor }: Props = {}) {
       line1: fd.get("line1"),
       line2: fd.get("line2"),
       notes: fd.get("notes"),
-      delivery: fd.get("delivery"),
+      delivery,
+      province: delivery === "ship" ? province : "",
+      returnPath: lockedFavor ? "/perfume-favors" : "/order",
       name: fd.get("name"),
       email: fd.get("email"),
       phone: fd.get("phone"),
@@ -74,19 +82,23 @@ export default function OrderClient({ lockedFavor }: Props = {}) {
     };
     setStatus({ kind: "sending" });
     try {
-      const res = await fetch("/api/order-request", {
+      // 300+ favors: quote request. Everything else: pay now on Stripe.
+      const res = await fetch(est.quote ? "/api/order-request" : "/api/order-checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.error || "Something went wrong.");
-      setStatus({ kind: "done", ref: data.referenceId });
-      if (typeof window !== "undefined") {
-        const w = window as unknown as { gtag?: (...a: unknown[]) => void };
-        w.gtag?.("event", "generate_lead", { currency: "CAD", value: est.total, favor: favorId });
-        window.scrollTo({ top: 0, behavior: "smooth" });
+      const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+      if (data.url) {
+        w.gtag?.("event", "begin_checkout", { currency: "CAD", value: total, favor: favorId });
+        window.location.assign(data.url);
+        return;
       }
+      setStatus({ kind: "done", ref: data.referenceId });
+      w.gtag?.("event", "generate_lead", { currency: "CAD", favor: favorId });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       setStatus({ kind: "error", msg: err instanceof Error ? err.message : "Something went wrong." });
     }
@@ -96,10 +108,9 @@ export default function OrderClient({ lockedFavor }: Props = {}) {
     return (
       <div className="max-w-2xl mx-auto text-center bg-white border border-[var(--color-border-subtle)] rounded-2xl p-8 md:p-12 space-y-5" role="status">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-accent-emerald)]">Request received</p>
-        <h2 className="font-serif text-3xl md:text-4xl text-[var(--color-text-primary)]">Thank you! Your design proof is on its way.</h2>
+        <h2 className="font-serif text-3xl md:text-4xl text-[var(--color-text-primary)]">Thank you! Your quote is on its way.</h2>
         <p className="text-[var(--color-text-secondary)] leading-relaxed">
-          We&apos;ll send a free preview of your {favor.shortName.toLowerCase()} within 24 hours. Once you love it, a 50% deposit
-          ({money(est.deposit)}) confirms your order.
+          We&apos;ll email your custom price and a secure payment link within 24 hours. Your design proof follows once you pay.
         </p>
         <p className="text-sm text-[var(--color-text-secondary)]">Reference: <strong>{status.ref}</strong></p>
         <p className="text-sm text-[var(--color-text-secondary)]">
@@ -309,12 +320,23 @@ export default function OrderClient({ lockedFavor }: Props = {}) {
               <p className={label} id="delivery-label">Delivery</p>
               <div className="flex gap-2" role="radiogroup" aria-labelledby="delivery-label">
                 <label className="flex-1 flex items-center gap-2 rounded-lg border border-[var(--color-border-subtle)] bg-white px-3 py-3 text-sm cursor-pointer">
-                  <input type="radio" name="delivery" value="pickup" defaultChecked className="accent-[var(--color-accent-emerald)]" /> Pick up (GTA)
+                  <input type="radio" name="delivery" value="pickup" checked={delivery === "pickup"} onChange={() => setDelivery("pickup")} className="accent-[var(--color-accent-emerald)]" /> Pick up (GTA, free)
                 </label>
                 <label className="flex-1 flex items-center gap-2 rounded-lg border border-[var(--color-border-subtle)] bg-white px-3 py-3 text-sm cursor-pointer">
-                  <input type="radio" name="delivery" value="ship" className="accent-[var(--color-accent-emerald)]" /> Ship to me
+                  <input type="radio" name="delivery" value="ship" checked={delivery === "ship"} onChange={() => setDelivery("ship")} className="accent-[var(--color-accent-emerald)]" /> Ship to me
                 </label>
               </div>
+              {delivery === "ship" && (
+                <div className="mt-3">
+                  <label htmlFor="province" className={label}>Province</label>
+                  <select id="province" name="province" value={province} onChange={(e) => setProvince(e.target.value)} className={input}>
+                    {PROVINCES.map(([code, nm]) => (
+                      <option key={code} value={code}>{nm}</option>
+                    ))}
+                  </select>
+                  <p className="text-xs text-[var(--color-text-secondary)] mt-1.5">You add the full address on the payment page.</p>
+                </div>
+              )}
             </div>
             <div>
               <label htmlFor="name" className={label}>Your name</label>
@@ -348,19 +370,20 @@ export default function OrderClient({ lockedFavor }: Props = {}) {
 
       {/* Summary */}
       <aside className="lg:sticky lg:top-28 bg-white border border-[var(--color-border-subtle)] rounded-2xl p-6 space-y-5" aria-label="Order summary">
-        <h2 className="font-serif text-2xl text-[var(--color-text-primary)]">Your estimate</h2>
+        <h2 className="font-serif text-2xl text-[var(--color-text-primary)]">Your order</h2>
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between"><dt className="text-[var(--color-text-secondary)]">Favor</dt><dd className="text-right">{favor.shortName}</dd></div>
           <div className="flex justify-between"><dt className="text-[var(--color-text-secondary)]">Quantity</dt><dd>{est.qty}</dd></div>
           {est.quote ? (
             <div className="border-t border-[var(--color-border-subtle)] pt-3 text-base font-semibold">
-              300+ favors get a custom quote. We&apos;ll send it with your proof.
+              300+ favors get a custom quote. Send your details and we&apos;ll email it within 24 hours.
             </div>
           ) : (
             <>
               <div className="flex justify-between"><dt className="text-[var(--color-text-secondary)]">Per favor</dt><dd>{money(est.unit)}</dd></div>
-              <div className="flex justify-between border-t border-[var(--color-border-subtle)] pt-3 text-base font-semibold"><dt>Estimated total</dt><dd>{money(est.total)} CAD</dd></div>
-              <div className="flex justify-between text-[var(--color-text-secondary)]"><dt>Deposit to confirm (50%)</dt><dd>{money(est.deposit)}</dd></div>
+              <div className="flex justify-between"><dt className="text-[var(--color-text-secondary)]">Subtotal</dt><dd>{money(est.total)}</dd></div>
+              <div className="flex justify-between"><dt className="text-[var(--color-text-secondary)]">{delivery === "ship" ? "Shipping" : "Pick up (GTA)"}</dt><dd>{shipping ? money(shipping) : "Free"}</dd></div>
+              <div className="flex justify-between border-t border-[var(--color-border-subtle)] pt-3 text-base font-semibold"><dt>Total</dt><dd>{money(total)} CAD</dd></div>
             </>
           )}
           {est.perk && !est.quote && (
@@ -372,15 +395,18 @@ export default function OrderClient({ lockedFavor }: Props = {}) {
           disabled={status.kind === "sending"}
           className="w-full rounded-full bg-[var(--color-accent-emerald)] text-white font-semibold py-4 hover:opacity-90 disabled:opacity-60 transition-opacity"
         >
-          {status.kind === "sending" ? "Sending…" : "Get my free design proof"}
+          {status.kind === "sending" ? (est.quote ? "Sending…" : "Opening secure payment…") : est.quote ? "Request my quote" : `Continue to payment · ${money(total)}`}
         </button>
+        {cancelled && status.kind === "idle" && (
+          <p className="text-sm text-[var(--color-text-secondary)]" role="status">Payment was cancelled and nothing was charged. You can try again any time.</p>
+        )}
         {status.kind === "error" && (
           <p className="text-sm text-[var(--color-status-error)]" role="alert">{status.msg}</p>
         )}
         <ul className="text-sm text-[var(--color-text-secondary)] space-y-2">
-          <li>✓ No payment now. Free proof within 24 hours.</li>
-          <li>✓ Changes until you love it.</li>
-          <li>✓ 50% deposit confirms, balance at pick-up or before shipping.</li>
+          <li>✓ Secure card payment with Stripe.</li>
+          <li>✓ Free design proof by email within 24 hours.</li>
+          <li>✓ We start making your favors only after you approve it.</li>
           <li>✓ Handmade in the GTA. Ships across Canada.</li>
         </ul>
       </aside>

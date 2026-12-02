@@ -29,7 +29,7 @@ export default function SiteFooter() {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-white/5 border border-white/15 rounded-2xl p-8 mb-14">
           <div>
             <h2 className="font-serif text-3xl text-white mb-2">Ready to design your favors?</h2>
-            <p className="text-white/85">Free design proof in 24 hours. No payment until you approve.</p>
+            <p className="text-white/85">Order online in 2 minutes. Free design proof by email within 24 hours.</p>
           </div>
           <Link href="/order" className="shrink-0 rounded-full bg-white text-[var(--color-accent-navy)] font-semibold px-8 py-4 hover:bg-white/90">
             Start my order

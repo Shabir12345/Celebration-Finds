@@ -2,9 +2,9 @@ import Link from "next/link";
 
 const STEPS = [
   { num: "1", title: "Pick your favor", body: "Perfume, chocolate or candle. Start from one of our real designs." },
-  { num: "2", title: "Add your details", body: "Names, date, colours and quantity. See your price instantly." },
-  { num: "3", title: "Approve your free proof", body: "We send a preview within 24 hours and adjust it until you love it." },
-  { num: "4", title: "We make it by hand", body: "A 50% deposit confirms. Pick up in the GTA or we ship across Canada." },
+  { num: "2", title: "Add your details and pay", body: "Names, date, colours and quantity. See your price, then pay securely by card." },
+  { num: "3", title: "Approve your free proof", body: "We email a design proof within 24 hours and adjust it until you love it." },
+  { num: "4", title: "We make it by hand", body: "We start once you approve. Pick up in the GTA or we ship across Canada." },
 ];
 
 export function HowItWorksSection() {
@@ -15,7 +15,7 @@ export function HowItWorksSection() {
           <h2 id="how-it-works" className="font-serif text-4xl md:text-5xl text-[var(--color-text-primary)]">
             Ordering takes about 2 minutes
           </h2>
-          <p className="text-[var(--color-text-secondary)]">No payment until you&apos;ve seen and approved your design.</p>
+          <p className="text-[var(--color-text-secondary)]">We start making your favors only after you approve your design.</p>
         </div>
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           {STEPS.map((step) => (

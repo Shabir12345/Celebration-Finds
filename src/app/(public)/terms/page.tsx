@@ -3,7 +3,7 @@ import { PolicyPage } from "@/components/ui/PolicyPage";
 
 export const metadata: Metadata = {
   title: "Shipping, Returns & Terms",
-  description: "How ordering, deposits, shipping, pick-up and returns work for custom party favors from Celebration Finds.",
+  description: "How ordering, payment, design proofs, shipping, pick-up and returns work for custom party favors from Celebration Finds.",
   alternates: { canonical: "/terms" },
 };
 
@@ -18,22 +18,22 @@ export default function TermsPage() {
 
       <h2>Ordering and design proofs</h2>
       <ul>
-        <li>Send an order request on our website, or order and pay online through the gift builder.</li>
-        <li>For order requests we send a free digital design proof, usually within 24 hours, and make changes until you approve it.</li>
-        <li>Prices are in Canadian dollars. The price shown on the website is an estimate until we confirm it with your proof.</li>
+        <li>Order on our website and pay in full by card. Prices are in Canadian dollars.</li>
+        <li>After you pay, we email a free digital design proof, usually within 24 hours, and make changes until you approve it.</li>
+        <li>We start making your favors only after you approve the proof.</li>
+        <li>Orders of 300 or more perfume favors are priced by quote. We email the price and a payment link.</li>
       </ul>
 
-      <h2>Deposits and payment</h2>
+      <h2>Cancellations and refunds</h2>
       <ul>
-        <li>A 50% deposit confirms your order and reserves your production slot.</li>
-        <li>The balance is due at pick-up, or before your order ships.</li>
-        <li>If you cancel before we begin making your order, we refund your deposit. Once production has started, the deposit is non-refundable because every favor is personalized for you.</li>
+        <li>If you cancel before you approve your proof, we refund your payment in full.</li>
+        <li>Once you approve your proof and we begin making your order, it can&apos;t be cancelled or refunded, because every favor is personalized for you.</li>
       </ul>
 
       <h2>Pick-up and shipping</h2>
       <ul>
         <li>Pick-up in the Greater Toronto Area is free. We confirm the pick-up time and place with you.</li>
-        <li>We ship across Ontario and Canada. The shipping cost is quoted with your proof, before you pay.</li>
+        <li>We ship across Canada for a flat $20, shown before you pay. Perfume orders of 200 or more ship free within Ontario.</li>
         <li>We plan your order to be ready a few days before your event date. Two to three weeks of notice is ideal.</li>
       </ul>
 

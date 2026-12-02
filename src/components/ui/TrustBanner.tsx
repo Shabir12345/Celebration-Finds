@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 const TRUST_POINTS = [
   { value: "24 hours", label: "Free design proof" },
-  { value: "50%", label: "Deposit to confirm" },
+  { value: "Approve first", label: "We start after your OK" },
   { value: "25+", label: "Favor minimum" },
   { value: "Canada-wide", label: "Shipping · GTA pick-up" },
 ];

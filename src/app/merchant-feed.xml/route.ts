@@ -17,7 +17,7 @@ export function GET() {
   const items = PERFUME_PACKS.map((p) => {
     const description = `${p.qty} handmade perfume bottle favors, each tied with ribbon on a custom card printed with your names and date${
       p.vinyl ? ", plus the name written on every bottle in vinyl lettering" : ""
-    }. For weddings, Nikah, engagements, bridal and baby showers. Free design proof before you pay. Made in the GTA, ships across Canada.`;
+    }. For weddings, Nikah, engagements, bridal and baby showers. Free design proof to approve before we make them. Made in the GTA, ships across Canada.`;
     return `    <item>
       <g:id>cf-perfume-${p.id}</g:id>
       <g:item_group_id>cf-perfume-favor</g:item_group_id>

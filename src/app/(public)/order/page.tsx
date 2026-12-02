@@ -9,7 +9,7 @@ import { PERFUME_LOW, PERFUME_PRICE_SUMMARY } from "@/lib/perfume-pricing";
 export const metadata: Metadata = {
   title: "Order Personalized Perfume Favors Online",
   description:
-    `Order personalized perfume favors from $${PERFUME_LOW.toFixed(2)} in 4 quick steps. Free design proof in 24 hours, no payment upfront. Handmade in the GTA, shipped across Canada.`,
+    `Order personalized perfume favors from $${PERFUME_LOW.toFixed(2)} in 4 quick steps. Pay online, then approve your free design proof before we start. Handmade in the GTA, shipped across Canada.`,
   alternates: { canonical: "/order" },
   openGraph: {
     title: "Order Custom Party Favors | Celebration Finds",
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 
 const FAQ = [
   {
-    q: "Do I pay when I submit the order form?",
-    a: "No. You get a free design proof first. Once you love it, a 50% deposit confirms your order and the balance is due at pick-up or before shipping.",
+    q: "When do I pay, and when do I see my design?",
+    a: "You pay securely by card when you order. Within 24 hours we email a free design proof, adjust it until you love it, and start making your favors only after you approve it.",
   },
   {
     q: "How far ahead should I order?",

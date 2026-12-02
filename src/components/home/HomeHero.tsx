@@ -39,7 +39,7 @@ export default function HomeHero() {
             </Link>
           </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[var(--color-text-secondary)]">
-            <li>✓ No payment until you approve</li>
+            <li>✓ Free design proof to approve</li>
             <li>✓ 25 favor minimum</li>
             <li>✓ Ships across Canada</li>
           </ul>

@@ -175,14 +175,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
             <div>
               <h2 className="font-serif text-2xl text-[var(--color-text-primary)]">Want us to design it for you?</h2>
               <p className="text-[var(--color-text-secondary)]">
-                Send your names, date and colours. We&apos;ll email a free design proof within 24 hours. No payment until you approve.
+                Pick a design, add your names and date, and pay online. We email a free design proof within 24 hours and start once you approve.
               </p>
             </div>
             <Link
               href={`/order?favor=${orderFavor}`}
               className="shrink-0 inline-flex justify-center rounded-full bg-[var(--color-accent-emerald)] text-white font-semibold px-8 py-4 hover:opacity-90"
             >
-              Get a free design proof
+              Order online
             </Link>
           </div>
           <p className="text-center text-sm text-[var(--color-text-secondary)] mt-6">Or design it yourself below and check out online.</p>
