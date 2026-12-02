@@ -14,9 +14,9 @@ export interface PerfumeTier {
 export const PERFUME_TIERS: PerfumeTier[] = [
   { min: 25, max: 49, plain: 6.5, vinyl: 7.5 },
   { min: 50, max: 99, plain: 5.75, vinyl: 6.75 },
-  { min: 100, max: 149, plain: 5.25, vinyl: 6.25, badge: "Most popular" },
-  { min: 150, max: 199, plain: 4.95, vinyl: 5.95, perk: "Free welcome sign" },
-  { min: 200, max: 299, plain: 4.75, vinyl: 5.75, perk: "Free Ontario shipping + a full-size bottle for the couple" },
+  { min: 100, max: 149, plain: 5.25, vinyl: 6.25, badge: "Most popular", perk: "Free shipping" },
+  { min: 150, max: 199, plain: 4.95, vinyl: 5.95, perk: "Free shipping + a free welcome sign" },
+  { min: 200, max: 299, plain: 4.75, vinyl: 5.75, perk: "Free shipping + a full-size bottle for the couple" },
 ];
 
 /** Lowest and highest per-piece prices on the list, for "from" copy. */

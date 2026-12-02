@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     question: "How much are perfume favors?",
-    answer: `For ${top.min} to ${top.max} favors: ${m(top.plain)} each with a printed card, or ${m(top.vinyl)} with the name on the bottle in vinyl lettering. The price drops as you order more, down to ${m(low.plain)} (or ${m(low.vinyl)}) at ${low.min}+. Orders of 150+ include a free welcome sign, and 200+ include free Ontario shipping and a full-size bottle for the couple. ${PERFUME_QUOTE_FROM}+ favors get a custom quote.`,
+    answer: `For ${top.min} to ${top.max} favors: ${m(top.plain)} each with a printed card, or ${m(top.vinyl)} with the name on the bottle in vinyl lettering. The price drops as you order more, down to ${m(low.plain)} (or ${m(low.vinyl)}) at ${low.min}+. Orders of 100+ ship free anywhere in Canada, 150+ also include a free welcome sign, and 200+ include a full-size bottle for the couple. ${PERFUME_QUOTE_FROM}+ favors get a custom quote.`,
   },
   {
     question: "What is the minimum order?",

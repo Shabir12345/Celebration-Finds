@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getStripe } from "@/lib/stripe";
-import { parseQuickOrder, toStripeMetadata, STUDIO_EMAIL } from "@/lib/quick-order";
+import { getZone, parseQuickOrder, toStripeMetadata, STUDIO_EMAIL } from "@/lib/quick-order";
 
 // Pay-now checkout for the quick-order form (/order and /perfume-favors).
 //
@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
                 shipping_rate_data: {
                   type: "fixed_amount",
                   fixed_amount: { amount: Math.round(order.shipping * 100), currency: "cad" },
-                  display_name: order.shipping ? "Shipping in Canada" : "Free Ontario shipping",
+                  display_name: order.shipping ? `Shipping (${getZone(order.zone)?.label ?? "Canada"})` : "Free shipping",
                 },
               },
             ],

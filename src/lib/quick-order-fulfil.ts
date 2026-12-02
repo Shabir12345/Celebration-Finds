@@ -67,7 +67,7 @@ async function saveOrder(o: QuickOrder, paymentIntentId: string, notes: string, 
         colour: o.colourId,
         vinyl: o.vinyl,
         delivery: o.delivery,
-        province: o.province,
+        zone: o.zone,
         phone: o.phone,
         contactPref: o.contactPref,
         notes: o.notes,
@@ -109,8 +109,10 @@ export async function fulfilQuickOrder(sessionId: string): Promise<PaidOrderSumm
       ? ([["Ship to", [ship.name, ship.address.line1, ship.address.line2, ship.address.city, ship.address.state, ship.address.postal_code].filter(Boolean).join(", ")]] as [string, string][])
       : []),
   ];
-  if (ship?.address?.state && order.delivery === "ship" && ship.address.state !== order.province) {
-    extra.push(["⚠ Check shipping", `Customer chose ${order.province} on the form but the address is in ${ship.address.state}.`]);
+  // GTA postal codes start with M (Toronto) or L (surrounding regions).
+  const postal = (ship?.address?.postal_code ?? "").trim().toUpperCase();
+  if (order.delivery === "ship" && order.shipping > 0 && order.zone === "gta" && postal && !/^[ML]/.test(postal)) {
+    extra.push(["⚠ Check shipping zone", `Customer paid the GTA rate but the postal code is ${postal}.`]);
   }
   if (Math.abs(paid - order.total) > 0.01) {
     extra.push(["⚠ Check amount", `Form total ${order.total.toFixed(2)} vs paid ${paid.toFixed(2)}`]);

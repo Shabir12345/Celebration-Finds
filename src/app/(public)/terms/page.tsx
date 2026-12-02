@@ -33,7 +33,7 @@ export default function TermsPage() {
       <h2>Pick-up and shipping</h2>
       <ul>
         <li>Pick-up in the Greater Toronto Area is free. We confirm the pick-up time and place with you.</li>
-        <li>We ship across Canada for a flat $20, shown before you pay. Perfume orders of 200 or more ship free within Ontario.</li>
+        <li>We ship across Canada. Shipping is $10 within the GTA, $12 within about 200 km, $15 within about 500 km (for example Ottawa or Montreal) and $20 anywhere else, shown before you pay. Orders of 100 favors or more ship free.</li>
         <li>We plan your order to be ready a few days before your event date. Two to three weeks of notice is ideal.</li>
       </ul>
 

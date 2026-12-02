@@ -7,31 +7,24 @@ import { PERFUME_QUOTE_FROM } from "./perfume-pricing";
 
 export const STUDIO_EMAIL = "hello@celebrationfinds.com";
 
-/** Flat shipping anywhere in Canada, in CAD. Pick-up in the GTA is free. */
-export const SHIPPING_FLAT = 20;
-/** Perfume orders of this many or more ship free within Ontario (price-list perk). */
-export const FREE_ONTARIO_SHIPPING_FROM = 200;
-
-export const PROVINCES = [
-  ["ON", "Ontario"],
-  ["AB", "Alberta"],
-  ["BC", "British Columbia"],
-  ["MB", "Manitoba"],
-  ["NB", "New Brunswick"],
-  ["NL", "Newfoundland and Labrador"],
-  ["NS", "Nova Scotia"],
-  ["NT", "Northwest Territories"],
-  ["NU", "Nunavut"],
-  ["PE", "Prince Edward Island"],
-  ["QC", "Quebec"],
-  ["SK", "Saskatchewan"],
-  ["YT", "Yukon"],
+/** Shipping zones, measured from the GTA (owner's rates, Dec 2, 2026). Pick-up in the GTA is free. */
+export const SHIPPING_ZONES = [
+  { id: "gta", fee: 10, label: "GTA", examples: "Toronto, Mississauga, Brampton, Vaughan, Markham, Richmond Hill, Aurora, Oakville, Pickering, Ajax, Oshawa" },
+  { id: "near", fee: 12, label: "Within 200 km", examples: "Hamilton, Burlington, Barrie, Kitchener-Waterloo, Guelph, Niagara, Peterborough" },
+  { id: "mid", fee: 15, label: "Within 500 km", examples: "Ottawa, Montreal, Kingston, London, Windsor, Sudbury" },
+  { id: "far", fee: 20, label: "Rest of Canada", examples: "Anywhere else in Canada" },
 ] as const;
+export type ShippingZoneId = (typeof SHIPPING_ZONES)[number]["id"];
+/** Orders of this many favors or more ship free anywhere in Canada. */
+export const FREE_SHIPPING_FROM = 100;
 
-export function shippingFee(favorId: string, qty: number, delivery: "pickup" | "ship", province: string): number {
-  if (delivery === "pickup") return 0;
-  if (favorId === "perfume" && qty >= FREE_ONTARIO_SHIPPING_FROM && province === "ON") return 0;
-  return SHIPPING_FLAT;
+export function getZone(id: string) {
+  return SHIPPING_ZONES.find((z) => z.id === id);
+}
+
+export function shippingFee(qty: number, delivery: "pickup" | "ship", zone: string): number {
+  if (delivery === "pickup" || qty >= FREE_SHIPPING_FROM) return 0;
+  return getZone(zone)?.fee ?? SHIPPING_ZONES[SHIPPING_ZONES.length - 1].fee;
 }
 
 export function esc(v: unknown): string {
@@ -66,7 +59,7 @@ export interface QuickOrder {
   vinyl: boolean;
   notes: string;
   delivery: "pickup" | "ship";
-  province: string;
+  zone: string;
   qty: number;
   unit: number;
   subtotal: number;
@@ -86,8 +79,7 @@ export function parseQuickOrder(body: Record<string, unknown>): { order?: QuickO
   const line1 = clean(body.line1, 40);
   const eventDate = clean(body.eventDate, 20);
   const delivery = clean(body.delivery, 20) === "ship" ? "ship" : "pickup";
-  const provinceRaw = clean(body.province, 2).toUpperCase();
-  const province = PROVINCES.some(([c]) => c === provinceRaw) ? provinceRaw : "";
+  const zone = getZone(clean(body.zone, 10))?.id ?? "";
   const vinyl = body.vinyl === true || body.vinyl === "1" || body.vinyl === "true";
   const quantity = Number(body.quantity);
 
@@ -97,14 +89,14 @@ export function parseQuickOrder(body: Record<string, unknown>): { order?: QuickO
   if (!EMAIL_RE.test(email)) errors.push("Add a valid email.");
   if (!line1) errors.push("Add the names or text for your favor.");
   if (!eventDate) errors.push("Add your event date.");
-  if (delivery === "ship" && !province) errors.push("Choose the province we ship to.");
+  if (delivery === "ship" && !zone) errors.push("Choose where we ship to.");
   if (favor && (!Number.isFinite(quantity) || quantity < favor.minQuantity || quantity > 5000)) {
     errors.push(`Quantity must be at least ${favor.minQuantity}.`);
   }
   if (errors.length || !favor) return { errors };
 
   const est = estimate(favor, quantity, vinyl);
-  const shipping = shippingFee(favor.id, est.qty, delivery, province);
+  const shipping = shippingFee(est.qty, delivery, zone);
   return {
     errors,
     order: {
@@ -124,7 +116,7 @@ export function parseQuickOrder(body: Record<string, unknown>): { order?: QuickO
       vinyl: favor.id === "perfume" && vinyl,
       notes: clean(body.notes, 1000),
       delivery,
-      province,
+      zone,
       qty: est.qty,
       unit: est.unit,
       subtotal: est.total,
@@ -152,7 +144,7 @@ export function orderDetails(o: QuickOrder, ref: string, extra: [string, string]
     ["Name on bottle (vinyl)", o.favor.id === "perfume" ? (o.vinyl ? "Yes" : "No") : "N/A"],
     ["Quantity", String(o.qty)],
     ["Price", o.quote ? "300+ favors: send a custom quote" : `${m(o.subtotal)} (${m(o.unit)} each)`],
-    ["Shipping", o.delivery === "ship" ? `${o.shipping ? m(o.shipping) : "Free"} to ${o.province}` : "Pick up in the GTA (free)"],
+    ["Shipping", o.delivery === "ship" ? `${o.shipping ? m(o.shipping) : "Free"} (${getZone(o.zone)?.label ?? o.zone})` : "Pick up in the GTA (free)"],
     ["Total", o.quote ? "With quote" : `${m(o.total)} CAD`],
     ["Included perk", o.perk || "None"],
     ["Customer", o.name],
@@ -217,7 +209,7 @@ export function toStripeMetadata(raw: Record<string, unknown>, o: QuickOrder): R
     line1: o.line1,
     line2: o.line2,
     delivery: o.delivery,
-    province: o.province,
+    zone: o.zone,
     name: o.name,
     email: o.email,
     phone: o.phone,

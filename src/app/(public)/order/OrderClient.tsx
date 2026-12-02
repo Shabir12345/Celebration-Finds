@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { PERFUME_TIERS } from "@/lib/perfume-pricing";
-import { PROVINCES, shippingFee } from "@/lib/quick-order";
+import { FREE_SHIPPING_FROM, SHIPPING_ZONES, shippingFee } from "@/lib/quick-order";
 import { DESIGNS, FAVORS, ORDER_COLOURS, ORDER_OCCASIONS, estimate, getDesign, getFavor, type FavorId } from "@/lib/catalog";
 
 const money = (n: number) => `$${n.toFixed(2)}`;
@@ -41,12 +41,12 @@ export default function OrderClient({ lockedFavor }: Props = {}) {
   const [colour, setColour] = useState<string>("ivory_gold");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [delivery, setDelivery] = useState<"pickup" | "ship">("pickup");
-  const [province, setProvince] = useState("ON");
+  const [zone, setZone] = useState<string>("gta");
   const cancelled = params.get("cancelled") === "1";
 
   const designs = useMemo(() => DESIGNS.filter((d) => d.favor === favorId), [favorId]);
   const est = estimate(favor, quantity, vinyl);
-  const shipping = shippingFee(favorId, est.qty, delivery, province);
+  const shipping = shippingFee(est.qty, delivery, zone);
   const total = est.total + shipping;
 
   function chooseFavor(id: FavorId) {
@@ -72,7 +72,7 @@ export default function OrderClient({ lockedFavor }: Props = {}) {
       line2: fd.get("line2"),
       notes: fd.get("notes"),
       delivery,
-      province: delivery === "ship" ? province : "",
+      zone: delivery === "ship" ? zone : "",
       returnPath: lockedFavor ? "/perfume-favors" : "/order",
       name: fd.get("name"),
       email: fd.get("email"),
@@ -328,13 +328,18 @@ export default function OrderClient({ lockedFavor }: Props = {}) {
               </div>
               {delivery === "ship" && (
                 <div className="mt-3">
-                  <label htmlFor="province" className={label}>Province</label>
-                  <select id="province" name="province" value={province} onChange={(e) => setProvince(e.target.value)} className={input}>
-                    {PROVINCES.map(([code, nm]) => (
-                      <option key={code} value={code}>{nm}</option>
+                  <label htmlFor="zone" className={label}>Where are we shipping?</label>
+                  <select id="zone" name="zone" value={zone} onChange={(e) => setZone(e.target.value)} className={input}>
+                    {SHIPPING_ZONES.map((z) => (
+                      <option key={z.id} value={z.id}>{z.label} (${z.fee})</option>
                     ))}
                   </select>
-                  <p className="text-xs text-[var(--color-text-secondary)] mt-1.5">You add the full address on the payment page.</p>
+                  <p className="text-xs text-[var(--color-text-secondary)] mt-1.5">
+                    {est.qty >= FREE_SHIPPING_FROM
+                      ? `Free shipping on ${FREE_SHIPPING_FROM}+ favors. `
+                      : `e.g. ${SHIPPING_ZONES.find((z) => z.id === zone)?.examples}. Free on ${FREE_SHIPPING_FROM}+ favors. `}
+                    You add the full address on the payment page.
+                  </p>
                 </div>
               )}
             </div>
